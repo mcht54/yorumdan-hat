@@ -165,6 +165,18 @@ def metin_modelleri() -> list[str]:
     return _modeller
 
 
+def _nesne(v):
+    """2026-11-30: model bazen nesne yerine [ {...} ] döndürüyor → senaryo.denetle 'list has no attribute get' ile çöktü (web bölümü
+    üretilemedi). Listeyse içindeki ilk nesne alınır; nesne yoksa hata → sıradaki modele geçilir."""
+    if isinstance(v, dict):
+        return v
+    if isinstance(v, list):
+        for x in v:
+            if isinstance(x, dict):
+                return x
+    raise ValueError(f"JSON nesnesi bekleniyordu, {type(v).__name__} geldi")
+
+
 def json_sor(sistem: str, istem: str, sicaklik: float = 0.9) -> dict:
     son = None
     for model in metin_modelleri():
@@ -174,14 +186,14 @@ def json_sor(sistem: str, istem: str, sicaklik: float = 0.9) -> dict:
                                "generationConfig": {"temperature": sicaklik, "responseMimeType": "application/json"}})
             t = g["candidates"][0]["content"]["parts"][0]["text"]
             t = re.sub(r"^```(?:json)?\s*|\s*```$", "", t.strip())
-            return json.loads(t)
+            return _nesne(json.loads(t))
         except Kota as e:
             son = e; gunluk(str(e))
         except Exception as e:  # noqa: BLE001
             son = e; gunluk(f"gemini {model} olmadı: {str(e)[:200]}")
     g = groq_json(sistem, istem, sicaklik)  # Gemini düşünce ücretsiz Groq yedeği
     if g is not None:
-        return g
+        return _nesne(g)
     raise RuntimeError(f"metin üretilemedi: {son}")
 
 
