@@ -323,6 +323,8 @@ def bolum(tur: str, deneme: bool, bicim: str = "butce") -> dict | None:
         panel.fikir_sonuc(fikir_id, "planlandi", gun=dt.date.today().isoformat(), not_=f"{firma['firma']} için {'kartvizit' if tur == 'kartvizit' else 'web sitesi'} bölümü yapıldı")
     if canli:
         sec.kullanildi(firma["firma"])
+        if firma.get("kaynak") == "yedek":
+            sec.yedek_kullanildi(tur, firma["firma"])
     if s.get("_mizah"):
         mz = oku(f"{tur}-son-mizah.json", []); mz.append(s["_mizah"]); yaz(f"{tur}-son-mizah.json", mz[-10:])
     kc = oku(f"{tur}-son-kancalar.json", []); kc.append(str(s.get("kanca") or "")[:140]); yaz(f"{tur}-son-kancalar.json", kc[-20:])  # içerik stratejisti kural 7

@@ -1,7 +1,130 @@
 [
- {"firma": "Sakarya Promosyon", "sektor": "Promosyon ürünleri", "sehir": "Sakarya", "sektor_anahtar": "urun-katalogu", "kullanici": "", "yorum": "Promosyon ürünlerimiz için bir kartvizit lazım!"},
- {"firma": "Sakarya İş Elbiseleri", "sektor": "İş elbisesi", "sehir": "Sakarya", "sektor_anahtar": "e-ticaret", "kullanici": "", "yorum": "İş elbisesi satıyoruz, bize de yapın!"},
- {"firma": "Davetiyeler", "sektor": "Davetiye", "sehir": "Sakarya", "sektor_anahtar": "etkinlik-organizasyon", "kullanici": "davetiyeler.tr", "yorum": "Davetiyeciye kartvizit olur mu?"},
- {"firma": "Site Mucidi", "sektor": "Web sitesi kurma", "sehir": "Sakarya", "sektor_anahtar": "teknoloji-yazilim", "kullanici": "sitemucidi", "yorum": "Site yapan siteye site olur mu?"},
- {"firma": "MarkaKarnem", "sektor": "Marka analizi", "sehir": "Sakarya", "sektor_anahtar": "danismanlik", "kullanici": "markakarnem.com.tr", "yorum": "Markaların karnesini veriyoruz, bize de bir kart!"}
+ {
+  "firma": "Sakarya Promosyon",
+  "sektor": "Promosyon ürünleri",
+  "sehir": "Sakarya",
+  "sektor_anahtar": "urun-katalogu",
+  "kullanici": "",
+  "yorum": "Promosyon ürünlerimiz için bir kartvizit lazım!"
+ },
+ {
+  "firma": "Sakarya İş Elbiseleri",
+  "sektor": "İş elbisesi",
+  "sehir": "Sakarya",
+  "sektor_anahtar": "e-ticaret",
+  "kullanici": "",
+  "yorum": "İş elbisesi satıyoruz, bize de yapın!"
+ },
+ {
+  "firma": "Davetiyeler",
+  "sektor": "Davetiye",
+  "sehir": "Sakarya",
+  "sektor_anahtar": "etkinlik-organizasyon",
+  "kullanici": "davetiyeler.tr",
+  "yorum": "Davetiyeciye kartvizit olur mu?"
+ },
+ {
+  "firma": "Site Mucidi",
+  "sektor": "Web sitesi kurma",
+  "sehir": "Sakarya",
+  "sektor_anahtar": "teknoloji-yazilim",
+  "kullanici": "sitemucidi",
+  "yorum": "Site yapan siteye site olur mu?"
+ },
+ {
+  "firma": "MarkaKarnem",
+  "sektor": "Marka analizi",
+  "sehir": "Sakarya",
+  "sektor_anahtar": "danismanlik",
+  "kullanici": "markakarnem.com.tr",
+  "yorum": "Markaların karnesini veriyoruz, bize de bir kart!"
+ },
+ {
+  "firma": "Mchttasarım Reklam Ajansı",
+  "sektor": "Reklam ajansı",
+  "sehir": "Adapazarı",
+  "sektor_anahtar": "danismanlik",
+  "kullanici": "mchttasarim",
+  "yorum": "Reklam ajansına kartvizit, terziye elbise gibi bir şey!"
+ },
+ {
+  "firma": "Sakarya Temizlik Hizmetleri",
+  "sektor": "Temizlik hizmeti",
+  "sehir": "Sakarya",
+  "sektor_anahtar": "temizlik",
+  "kullanici": "",
+  "yorum": "Temizlik firmasıyız, bize de tertemiz bir tasarım!"
+ },
+ {
+  "firma": "Sakarya Matbaa",
+  "sektor": "Matbaa",
+  "sehir": "Sakarya",
+  "sektor_anahtar": "kurumsal-firma",
+  "kullanici": "",
+  "yorum": "Matbaacıya kartvizit tasarlamak cesaret ister, var mısınız?"
+ },
+ {
+  "firma": "Sapanca Güvenilir Bungalov",
+  "sektor": "Bungalov tatil rehberi",
+  "sehir": "Sapanca",
+  "sektor_anahtar": "turizm-konaklama",
+  "kullanici": "sapancaguvenilirbungalov",
+  "yorum": "Sapanca'da güvenilir bungalov anlatıyoruz, bize de olur mu?"
+ },
+ {
+  "firma": "Cüzdan Hocası",
+  "sektor": "Kişisel finans eğitimi",
+  "sehir": "Sakarya",
+  "sektor_anahtar": "egitim-kurs",
+  "kullanici": "cuzdanhocasi",
+  "yorum": "Bütçe hocasına da bir tasarım lazım!"
+ },
+ {
+  "firma": "Dijital Çırak",
+  "sektor": "Esnaf yazılımı",
+  "sehir": "Sakarya",
+  "sektor_anahtar": "teknoloji-yazilim",
+  "kullanici": "dijitalciragim",
+  "yorum": "Esnafın dijital çırağıyız, bize de yapar mısınız?"
+ },
+ {
+  "firma": "Kocaeli Davetiye",
+  "sektor": "Davetiye",
+  "sehir": "Kocaeli",
+  "sektor_anahtar": "etkinlik-organizasyon",
+  "kullanici": "",
+  "yorum": "Kocaeli'de davetiye basıyoruz, sıra bizde mi?"
+ },
+ {
+  "firma": "Sakarya Baskı",
+  "sektor": "Baskı ve matbaa",
+  "sehir": "Sakarya",
+  "sektor_anahtar": "kurumsal-firma",
+  "kullanici": "",
+  "yorum": "Baskı işi yapıyoruz, bize de bir kart!"
+ },
+ {
+  "firma": "MCHT Mağaza",
+  "sektor": "Online matbaa mağazası",
+  "sehir": "Sakarya",
+  "sektor_anahtar": "e-ticaret",
+  "kullanici": "",
+  "yorum": "Online baskı mağazamız var, bize de tasarlayın!"
+ },
+ {
+  "firma": "Web Tasarım Ajansı",
+  "sektor": "Web tasarım",
+  "sehir": "Sakarya",
+  "sektor_anahtar": "teknoloji-yazilim",
+  "kullanici": "",
+  "yorum": "Web tasarımcıya web sitesi olur mu?"
+ },
+ {
+  "firma": "Sakarya SEO",
+  "sektor": "SEO danışmanlığı",
+  "sehir": "Sakarya",
+  "sektor_anahtar": "danismanlik",
+  "kullanici": "",
+  "yorum": "Google'da öne çıkarıyoruz, bize de bir tasarım!"
+ }
 ]

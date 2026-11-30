@@ -85,15 +85,44 @@ def sec(hesap: str, yorumlar: list[dict], kendi_kullanici: str = "") -> dict | N
                        "begeni": int(y.get("like_count") or 0), "firma": a["firma"], "sektor": a["sektor"], "sehir": a.get("sehir", ""),
                        "sektor_anahtar": a["sektor_anahtar"], "kendisi": bool(a.get("kendisi"))}
     if not secilen:  # tohum sırası: kendi markalarımız (izin sorunu yok)
-        sira = json.loads((ICERIK / "yedek-firmalar.json").read_text())
-        for f in sira:
-            if normal(f["firma"]) not in kullanilan:
-                secilen = {"kaynak": "yedek", "yorum_id": None, "kullanici": f.get("kullanici", ""), "yorum": f.get("yorum", ""),
-                           "begeni": 0, **{k: f[k] for k in ("firma", "sektor", "sehir", "sektor_anahtar")}, "kendisi": True}
-                break
+        f = yedek_sec(hesap, kullanilan)
+        if f:
+            secilen = {"kaynak": "yedek", "yorum_id": None, "kullanici": f.get("kullanici", ""), "yorum": f.get("yorum", ""),
+                       "begeni": 0, **{k: f[k] for k in ("firma", "sektor", "sehir", "sektor_anahtar")}, "kendisi": True}
     if secilen:
         gunluk(f"{hesap}: günün firması → {secilen['firma']} ({secilen['sektor']}, {secilen['begeni']} beğeni, kaynak {secilen['kaynak']})")
     return secilen
+
+
+YEDEK_ARA = 21  # gün: aynı hesapta aynı kendi markamız en erken bu kadar sonra yeniden gelir
+
+
+def yedek_sec(hesap: str, kullanilan: set) -> dict | None:
+    """2026-11-30 HATA DERSİ: 5 tohum markanın hepsi kullanılınca (yorumlardan da uygun firma çıkmayınca) 29-30.11'de
+    kartvizit + web bölümü HİÇ üretilmedi ("firma bulunamadı"). Artık liste tükenmez: önce hiç kullanılmamış tohum, sonra
+    bu hesapta en uzun süredir kullanılmayan (≥ YEDEK_ARA gün), o da yoksa yine en eskisi — her gün bir bölüm çıkar."""
+    import datetime as _dt
+    sira = json.loads((ICERIK / "yedek-firmalar.json").read_text())
+    if not sira:
+        return None
+    son = oku(f"yedek-kullanim-{hesap}.json", {})
+    hic = [f for f in sira if normal(f["firma"]) not in kullanilan and f["firma"] not in son]
+    if hic:
+        return hic[0]
+    sinir = (_dt.date.today() - _dt.timedelta(days=YEDEK_ARA)).isoformat()
+    eski = sorted(sira, key=lambda f: (son.get(f["firma"], ""), sira.index(f)))
+    uygun = [f for f in eski if son.get(f["firma"], "") <= sinir]
+    secilen = (uygun or eski)[0]
+    if not uygun:
+        gunluk(f"{hesap}: tüm yedek markalar son {YEDEK_ARA} günde kullanıldı → en eskisi ({secilen['firma']}) yeniden")
+    return secilen
+
+
+def yedek_kullanildi(hesap: str, firma: str) -> None:
+    import datetime as _dt
+    son = oku(f"yedek-kullanim-{hesap}.json", {})
+    son[firma] = _dt.date.today().isoformat()
+    yaz(f"yedek-kullanim-{hesap}.json", son)
 
 
 def kullanildi(firma: str) -> None:
