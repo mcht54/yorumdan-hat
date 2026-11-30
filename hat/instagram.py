@@ -97,6 +97,16 @@ class Instagram:
             r = requests.post(kap["uri"], data=f, timeout=600, headers={
                 "Authorization": f"OAuth {self.anahtar}", "offset": "0", "file_size": str(video.stat().st_size)})
         if r.status_code >= 400:
+            # 2026-11-30 TANI: Cüzdan Hocası 17:30 "Kapışma" 28–30.11 her gün ProcessingFailedError; kök neden için kanıt topla
+            try:
+                import subprocess as _sp
+                st = self._istek("GET", kap["id"], fields="status_code,status")
+                fp = _sp.run(["ffprobe", "-v", "error", "-show_entries", "format=duration,size,bit_rate:stream=codec_name,width,height,r_frame_rate,sample_rate",
+                              "-of", "compact=p=0", str(video)], capture_output=True, text=True, timeout=30).stdout.replace("\n", " ; ")
+                gunluk(f"YÜKLEME TANI: http {r.status_code} yanıt={r.text[:400]} | kapsayıcı={st} | alanlar={ {k: v for k, v in alanlar.items() if k != 'caption'} } "
+                       f"| açıklama uzunluğu={len(alanlar.get('caption', ''))} | video={fp[:400]}")
+            except Exception as _e:  # noqa: BLE001
+                gunluk(f"YÜKLEME TANI alınamadı: {_e!r}"[:200])
             raise InstagramHatasi(f"yükleme {r.status_code}: {r.text[:300]}")
         for _ in range(60):
             d = self._istek("GET", kap["id"], fields="status_code,status")
