@@ -13,6 +13,7 @@ import random
 import subprocess
 import traceback
 
+import banka
 import kartvizit
 import panel
 import platform_ayar
@@ -148,6 +149,19 @@ def _platformlara_paylas(tur: str, kd: str, kayit: list, satir: dict, cikti, met
     return b
 
 
+def _yedek_yerine(tur: str, kd: str, kayit: list, gun: int, tarih: str, firma: dict, s: dict) -> tuple[dict, dict]:
+    """P0 (2026-12-01): Gemini+Groq yazamadı → kural tabanlı yedek senaryo YAYINLANMAZ. Onaylı banka öğesi varsa o; yoksa taslak."""
+    b = banka.al(tur)
+    if not b:
+        banka.taslak_kaydet(tur, kd, kayit, banka.taslak_satiri(gun, tarih, "yapay zekâ senaryosu yazılamadı; onaylı banka içeriği yok",
+                                                                firma=firma.get("firma"), sektor=firma.get("sektor"), kaynak=firma.get("kaynak"),
+                                                                senaryo_kaynak="yedek"))
+        raise banka.Taslak(tur)
+    gunluk(f"{tur}: yedek senaryo yerine onaylı banka içeriği → {b['id']}")
+    return b["senaryo"], ({**firma, **b["firma"], "kaynak": b["firma"].get("kaynak", "banka")} if b.get("firma") else firma)
+
+
+
 def bolum_para(deneme: bool, bicim: str = "butce") -> dict | None:
     """Cüzdan Hocası: butce (20:30) = yorumdan maaş/kira → bütçe planı; aliskanlik (12:30) = yorumdan alışkanlık → yıllık hesap.
     Bütün tutarları kod hesaplar → anlatımlı maskot videosu → paylaş."""
@@ -176,10 +190,27 @@ def bolum_para(deneme: bool, bicim: str = "butce") -> dict | None:
     tarih = dt.datetime.now().strftime("%Y%m%d-%H%M")
     on = {"butce": "para", "aliskanlik": "para-aliskanlik", "kapisma": "para-kapisma"}[bicim]
     is_dir = IS / f"{on}-{tarih}"; cikti = CIKTI / f"{on}-gun{gun:03d}-{tarih}.mp4"
+    hesap_b = f"para-{bicim}"
+
+    def _yedek_mi(s_, k_, kb_=None):
+        """P0 (2026-12-01): kural tabanlı yedek senaryo yayınlanmaz → onaylı banka öğesi ya da taslak."""
+        if s_.get("_kaynak") != "yedek":
+            return s_, k_, kb_
+        b_ = banka.al(hesap_b)
+        if not b_:
+            banka.taslak_kaydet(hesap_b, kd, kayit, banka.taslak_satiri(gun, tarih, "yapay zekâ senaryosu yazılamadı; onaylı banka içeriği yok",
+                                                                       bicim=bicim, maas=k_.get("maas"), kaynak=k_.get("kaynak"), senaryo_kaynak="yedek"))
+            raise banka.Taslak(hesap_b)
+        gunluk(f"{hesap_b}: yedek senaryo yerine onaylı banka içeriği → {b_['id']}")
+        return b_["senaryo"], {**k_, **(b_.get("kisi") or {})}, ({**(kb_ or {}), **(b_.get("kisi_b") or {})} if kb_ is not None else None)
+
     if bicim == "butce":
         k = para.sec(ylar, h.get("ig_kullanici", ""))
         p = butce.plan(k["maas"], k.get("kira"), k.get("konut", "kira"), k.get("hane", "bekar"), int(k.get("cocuk") or 0), int(k.get("borc") or 0))
         s = para.yaz_senaryo(k, p, gun)
+        if s.get("_kaynak") == "yedek":
+            s, k, _ = _yedek_mi(s, k)
+            p = butce.plan(k["maas"], k.get("kira"), k.get("konut", "kira"), k.get("hane", "bekar"), int(k.get("cocuk") or 0), int(k.get("borc") or 0))
         r = para.yap(k, p, s, gun, is_dir, cikti)
     elif bicim == "kapisma":
         if not ylar and not deneme and ig.hazir:   # kapışma maaş yorumlarını akşam bütçe videosundan da toplar
@@ -188,12 +219,18 @@ def bolum_para(deneme: bool, bicim: str = "butce") -> dict | None:
         ka, kb = karsilastirma.sec(ylar, h.get("ig_kullanici", ""))
         pa, pb = karsilastirma._plan(ka), karsilastirma._plan(kb)
         s = karsilastirma.yaz_senaryo(ka, kb, pa, pb, gun)
+        if s.get("_kaynak") == "yedek":
+            s, ka, kb = _yedek_mi(s, ka, kb)
+            pa, pb = karsilastirma._plan(ka), karsilastirma._plan(kb)
         r = para.yap(ka, None, s, gun, is_dir, cikti, karsilastirma.gorsel(ka, kb, pa, pb, s, gun))
         k, p = {**ka, "yorum_id": ka.get("yorum_id"), "_b": kb}, {"durum": f"{pa['durum']}/{pb['durum']}"}
     else:
         k = aliskanlik.sec(ylar, h.get("ig_kullanici", ""))
         p = aliskanlik.hesap(k)
         s = aliskanlik.yaz_senaryo(k, p, gun)
+        if s.get("_kaynak") == "yedek":
+            s, k, _ = _yedek_mi(s, k)
+            p = aliskanlik.hesap(k)
         r = para.yap(k, None, s, gun, is_dir, cikti, aliskanlik.gorsel(k, p, s, gun))
     sorun = kalite(cikti, r["sure"])
     if sorun:
@@ -211,6 +248,7 @@ def bolum_para(deneme: bool, bicim: str = "butce") -> dict | None:
     satir = {"gun": gun, "tarih": tarih, "bicim": bicim, "maas": k.get("maas"), "maas_b": (k.get("_b") or {}).get("maas"), "durum": p.get("durum"), "ne": k.get("ne"), "yil": p.get("yil"), "kaynak": k["kaynak"], "kullanici": k.get("kullanici"),
              "yorum_id": k.get("yorum_id"), "senaryo_kaynak": s.get("_kaynak"), "video": str(cikti), "medya_id": None}
     if canli:
+        banka.kullanildi(hesap_b, s.get("_banka_id"))
         ig = Instagram(tur)
         b = _platformlara_paylas(tur, kd, kayit, satir, cikti, metin, list(h.get("ortak", [])),
                                  ay.get("facebook_reels", True) and bool(env("META_PARA_PAGE_ID")), ay.get("youtube", True), h.get("ig_kullanici", ""))
@@ -275,6 +313,8 @@ def bolum(tur: str, deneme: bool, bicim: str = "butce") -> dict | None:
     if tur == "kartvizit":
         yil = senaryo.yildiz_sec(tur, firma["sektor_anahtar"])
         s = senaryo.yaz(tur, firma, gun, yil)
+        if s.get("_kaynak") == "yedek":
+            s, firma = _yedek_yerine(tur, kd, kayit, gun, tarih, firma, s)
         r = kartvizit.yap(firma, s, gun, yil, is_dir, cikti); ek = ""
     else:
         son_v = [b.get("varyant") for b in kayit[-2:]]   # tasarım çeşidi son 2 bölümde tekrar etmez
@@ -286,6 +326,11 @@ def bolum(tur: str, deneme: bool, bicim: str = "butce") -> dict | None:
         tercih = [x for x in uygun if x["kod"] not in son] or uygun
         yil = next((x for x in tercih if firma["sektor_anahtar"] in x["uygun"]), tercih[0])
         s = senaryo.yaz(tur, firma, gun, yil, web.SEKTOR_AD.get(bilgi["yanlis_sektor"], "başka bir sektör"))
+        if s.get("_kaynak") == "yedek":
+            s, yeni_f = _yedek_yerine(tur, kd, kayit, gun, tarih, firma, s)
+            if yeni_f is not firma:   # banka öğesi başka firma için yazıldıysa site o firmayla yeniden kurulur
+                firma = yeni_f
+                bilgi = web.site_uret(firma, is_dir / "site1", {"varyant": varyant})
         r = web.yap(firma, s, gun, yil, is_dir, cikti, bilgi)
         ek = web.yama_kaynak(r["yama"]) if r.get("yama") else ("Örnek görseller: Wikimedia Commons (CC BY / CC BY-SA), kaynakları sitemucidi.com.tr/gorsel-kaynaklari" if r.get("fotolar") else "")
     sorun = kalite(cikti, r["sure"])
@@ -322,6 +367,7 @@ def bolum(tur: str, deneme: bool, bicim: str = "butce") -> dict | None:
     if fikir_id:
         panel.fikir_sonuc(fikir_id, "planlandi", gun=dt.date.today().isoformat(), not_=f"{firma['firma']} için {'kartvizit' if tur == 'kartvizit' else 'web sitesi'} bölümü yapıldı")
     if canli:
+        banka.kullanildi(tur, s.get("_banka_id"))
         sec.kullanildi(firma["firma"])
         if firma.get("kaynak") == "yedek":
             sec.yedek_kullanildi(tur, firma["firma"])
@@ -353,6 +399,8 @@ def main():
             try:
                 r = bolum(tur, a.deneme, a.bicim)
                 gunluk(f"{tur}: sonuç {json.dumps(r, ensure_ascii=False) if r else 'yok'}")
+            except banka.Taslak as t:   # hata değil: yayınlanmadı, taslak kaydı düştü; diğer hesaplar sürer
+                gunluk(f"{tur}: sonuç taslak ({t}) — paylaşılmadı")
             except Exception as e:  # noqa: BLE001
                 gunluk(f"{tur}: HATA {e}\n{traceback.format_exc()[-1500:]}")
     finally:
