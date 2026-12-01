@@ -242,7 +242,7 @@ def yedek(k: dict, p: dict, gun: int) -> dict:
     sonuc = (f"Ayda {o['kenara_ay']} kenara. Yılda {o['kenara_yil']} eder." if p["kalan"] > 0 else f"Ayda {o['acik']} açık var. Önce bunu kapatalım.")
     kanca = kanca[:1].upper() + kanca[1:]
     return {"_kaynak": "yedek", "kanca": kanca, "teshis": tes, "kalemler": kal, "ipucu": ip, "sonuc": sonuc, "ipucu_kisa": "Önce kenara ayır, sonra harca",
-            "baslik": f"{butce.tl(p['maas']).replace(' ₺', '')} ₺ maaşa bütçe", "aciklama": f"{butce.tl(p['maas'])} maaşa bütçe planı – Bütçe Kliniği Gün {gun}\nYorumlardan gelen maaşa zarf zarf bütçe yaptık.",
+            "baslik": f"{butce.tl(p['maas']).replace(' ₺', '')} ₺ maaşa bütçe", "aciklama": f"{butce.tl(p['maas'])} maaşa bütçe planı – Bütçe Kliniği Gün {gun}\n" + ("Yorumlardan gelen maaşa" if k.get("kaynak") == "yorum" else "Bugünün örnek maaşına") + " zarf zarf bütçe yaptık.",
             "soru": "Sen olsan keyif mi birikim mi?", "etiketler": ["#bütçe", "#birikim", "#paratasarrufu", "#" + re.sub(r"\W", "", (k.get("sehir") or "türkiye").lower()), "#cüzdanhocası"]}
 
 

@@ -68,6 +68,33 @@ class GunlukYedekYerine(GeciciDurum):
         self.assertEqual((s["_kaynak"], s["_banka_id"], f["firma"], f["kaynak"]), ("banka", "w1", "Banka Firma", "banka"))
 
 
+class OrnekFirmaDurustlugu(unittest.TestCase):
+    def test_yedek_metin_durust(self):
+        import senaryo
+        for tur in ("kartvizit", "web"):
+            y = senaryo.yedek(tur, {"firma": "Lezzet", "sektor": "Dönerci", "kaynak": "yedek"}, 3, {"ad": "Gofre"})
+            self.assertNotIn("yorumlardan", (y["kanca"] + y["aciklama"]).lower())
+            y2 = senaryo.yedek(tur, {"firma": "Lezzet", "sektor": "Dönerci", "kaynak": "yorum"}, 3, {"ad": "Gofre"})
+            self.assertIn("yorumlardan", y2["kanca"].lower())
+
+    def test_denetim_yorum_iddiasini_yakalar(self):
+        import senaryo
+        f = {"firma": "L", "sektor": "D", "kaynak": "yedek"}
+        self.assertTrue(any("örnek firma" in x for x in senaryo.denetle("kartvizit", {"kanca": "Bugün yorumlardan bir dönerci geldi!"}, f)))
+        self.assertFalse(any("örnek firma" in x for x in senaryo.denetle("kartvizit", {"kanca": "Bugünün örnek firması!", "soru": "Yorumlara yaz",
+                                                                                      "etiketler": ["#yorumdantasarım"]}, f)))
+        self.assertFalse(any("örnek firma" in x for x in senaryo.denetle("kartvizit", {"kanca": "Bugün yorumlardan bir dönerci geldi!"},
+                                                                         {**f, "kaynak": "yorum"})))
+
+    def test_para_yedek_aciklama_durust(self):
+        import butce
+        import para
+        k = {"maas": 45000, "kira": 20000, "konut": "kira", "sehir": "İstanbul", "hane": "evli", "cocuk": 0, "borc": 0, "hedef": "", "kaynak": "yedek"}
+        p = butce.plan(45000, 20000, "kira", "evli", 0, 0)
+        self.assertNotIn("Yorumlardan", para.yedek(k, p, 1)["aciklama"])
+        self.assertIn("Yorumlardan", para.yedek({**k, "kaynak": "yorum"}, p, 1)["aciklama"])
+
+
 
 if __name__ == "__main__":
     unittest.main()

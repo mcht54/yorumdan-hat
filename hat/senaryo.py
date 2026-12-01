@@ -43,7 +43,7 @@ YASAK_KELIME = ["muhteşem", "inanılmaz", "haydi", "kaçırmayın", "keşfedeli
 
 SEMA = {
     "kartvizit": """{
- "kanca": "1 cümle. Firma adı + sektör + merak. (ör. 'Bugün yorumlardan bir dönerci geldi: Lezzet Durağı!')",
+ "kanca": "1 cümle. Firma adı + sektör + merak. (ör. yorumdan geldiyse 'Bugün yorumlardan bir dönerci geldi: Lezzet Durağı!'; örnek firmaysa 'Bugünün örnek firması bir dönerci: Lezzet Durağı!')",
  "tanitim": "1-2 kısa cümle, sıcak bir giriş esprisi (tasarımcının kendine takılması).",
  "font": ["'Önce yazı tipi.' gibi kısa cümle", "yanlış yazı tipi (Comic Sans) ekranda; bunun esprisi sektöre bağlı ('X değil Y sanılırdı' kalıbı YASAK)", "doğru yazı tipine geçişi anlatan kısa cümle"],
  "renk": ["'Renk...' gibi kısa cümle", "sektöre hiç uymayan renk ekranda (yanlis_renk_ad ile birebir aynı renk); espri yanlış fonttakinden FARKLI bir mekanizmayla", "doğru renkleri söyleyen kısa cümle"],
@@ -97,8 +97,17 @@ def _metinler(tur: str, s: dict) -> list[tuple[str, str]]:
     return out
 
 
-def denetle(tur: str, s: dict) -> list[str]:
+ORNEK_FIRMA_NOTU = ('BU FİRMA YORUMDAN GELMEDİ: bugünün ÖRNEK firması (vitrin tasarımı). "yorumlardan geldi", "yorum yazdı", '
+                    '"yorumunuz", "yorumdan seçtik" gibi ifadeler KULLANMA; "bugünün örnek firması" de.')
+YORUM_IDDIASI = r"yorumlar(?:ımız)?dan (?:bir |gel|seç)|yorumdan (?:gel|seç)|yorum(?:u|unu)? yaz(?:dı|mış)|yorumuyla seç"
+
+
+def denetle(tur: str, s: dict, firma: dict | None = None) -> list[str]:
     sorun = []
+    if firma is not None and firma.get("kaynak") != "yorum":   # P0 2026-12-01: örnek firma yorumdan gelmiş gibi sunulamaz
+        tum = " ".join(str(v) for k_, v in s.items() if not k_.startswith("_") and k_ not in ("etiketler", "soru") and isinstance(v, (str, list)))
+        if re.search(YORUM_IDDIASI, tum.lower()):
+            sorun.append("örnek firma yorumdan gelmiş gibi anlatılmış ('yorumlardan geldi' vb. YASAK; 'bugünün örnek firması' de)")
     metin = " ".join(c for _, c in _metinler(tur, s))
     kelime = len(metin.split()) - len(KAPANIS[tur].split())
     if not 55 <= kelime <= 85:
@@ -127,7 +136,7 @@ def yaz(tur: str, firma: dict, gun: int, yildiz: dict, yanlis_foto: str = "") ->
     mz = mizah_sec(tur)
     istem = f"""Tür: {'kartvizit' if tur == 'kartvizit' else 'web sitesi'} bölümü, Gün {gun}.
 Firma: {firma['firma']} · Sektör: {firma['sektor']} · Şehir: {firma.get('sehir') or '-'}
-{('HESAP SAHİBİNİN İSTEĞİ (öncelikli; bölümü bu isteğe göre kur, tema/özel gün/espri isteğini uygula): ' + firma['istek']) if firma.get('istek') else 'Seçilen yorum (@' + (firma.get('kullanici') or '-') + ', ' + str(firma.get('begeni', 0)) + ' beğeni): "' + firma.get('yorum', '') + '"'}
+{('HESAP SAHİBİNİN İSTEĞİ (öncelikli; bölümü bu isteğe göre kur, tema/özel gün/espri isteğini uygula): ' + firma['istek']) if firma.get('istek') else ('Seçilen yorum (@' + (firma.get('kullanici') or '-') + ', ' + str(firma.get('begeni', 0)) + ' beğeni): "' + firma.get('yorum', '') + '"' if firma.get('kaynak') == 'yorum' else ORNEK_FIRMA_NOTU)}
 Günün yıldızı: {yildiz['ad']} — açılış anı: {yildiz['acilis']}
 {('YANLIŞ_FOTO (espri için yanlışlıkla konan fotoğrafın sektörü): ' + yanlis_foto) if yanlis_foto else ''}
 ESPRİ SAYISI: en az 4-5 espri — tanıtımda, yanlış yazı tipinde, yanlış renk/fotoğrafta, perdah/özellikte ve kapanışta (açılışa geri dönüş).
@@ -146,7 +155,7 @@ Son bölümlerde kullanılan espriler (konusu da kalıbı da tekrar etmesin): {j
             s = json_sor(sistem, istem + ("" if deneme == 0 else f"\nÖnceki denemede sorunlar vardı, düzelt: {sorunlar}"), 0.95)
         except Exception as e:  # noqa: BLE001
             gunluk(f"senaryo yazılamadı: {e}"); break
-        sorunlar = denetle(tur, s)
+        sorunlar = denetle(tur, s, firma)
         if not sorunlar:
             s["_kaynak"] = "gemini"; s["_mizah"] = mz
             return s
@@ -157,8 +166,11 @@ Son bölümlerde kullanılan espriler (konusu da kalıbı da tekrar etmesin): {j
 
 def yedek(tur: str, firma: dict, gun: int, yildiz: dict, yanlis_foto: str = "") -> dict:
     f, sk = firma["firma"], firma["sektor"].lower()
+    yorumdan = firma.get("kaynak") == "yorum"
+    kanca = f"Bugün yorumlardan bir {sk} geldi: {f}!" if yorumdan else f"Bugünün örnek firması bir {sk}: {f}!"
+    kim = "Yorumlardan gelen firmaya" if yorumdan else "Bugünün örnek firmasına"
     if tur == "kartvizit":
-        return {"_kaynak": "yedek", "kanca": f"Bugün yorumlardan bir {sk} geldi: {f}!", "tanitim": "Kollarımızı sıvadık, kahvemizi koyduk. Başlıyoruz.",
+        return {"_kaynak": "yedek", "kanca": kanca, "tanitim": "Kollarımızı sıvadık, kahvemizi koyduk. Başlıyoruz.",
                 "font": ["Önce yazı tipi.", "Comic Sans mı? Yok, o kadar da rahat değiliz.", "Net, okunaklı, güven veren bir yazı tipi."],
                 "renk": ["Renk...", "Pembe-mor mu? Bu kartvizit değil, doğum günü balonu olur.", "Sektöre yakışan, sıcak ve sade renkler."],
                 "perdah": [f"Bugünün sürprizi: {yildiz['ad']}.", "Elinize alınca fark edeceksiniz, söz."],
@@ -166,14 +178,14 @@ def yedek(tur: str, firma: dict, gun: int, yildiz: dict, yanlis_foto: str = "") 
                 "maket": ["Ve işte, baskıya hazır!", "Kahvemiz soğudu ama kart sıcacık oldu."],
                 "slogan": "Güvenin adresi", "yanlis_renk_ad": "pembe-mor", "yanlis_renk": ["#ff4fd8", "#8a2be2"],
                 "dogru_renk": {"ana": "#14161c", "vurgu": "#d0021b", "yazi": "#ffffff"}, "font_stil": "modern",
-                "kapak_baslik": f"{firma['sektor']} kartviziti", "aciklama": f"{f} için {yildiz['ad']} kartvizit tasarımı – Gün {gun}\nYorumlardan gelen firmaya kartvizit tasarladık.",
+                "kapak_baslik": f"{firma['sektor']} kartviziti", "aciklama": f"{f} için {yildiz['ad']} kartvizit tasarımı – Gün {gun}\n{kim} kartvizit tasarladık.",
                 "etiketler": ["#kartvizit", "#kartvizittasarımı", "#" + re.sub(r"\W", "", sk), "#sakarya", "#yorumdantasarım"]}
-    return {"_kaynak": "yedek", "kanca": f"Bugün yorumlardan bir {sk} geldi: {f}!", "tanitim": "Ama bir sorun var: web sitesi yok. Hemen başlıyoruz.",
+    return {"_kaynak": "yedek", "kanca": kanca, "tanitim": "Ama bir sorun var: web sitesi yok. Hemen başlıyoruz.",
             "kapak": ["Önce kapak fotoğrafı.", f"Bu ne? Bir {yanlis_foto or 'başka sektör'} fotoğrafı mı? Yanlış dosya!", "İşte, tam sektöre uygun bir kapak."],
             "baslik": ["Başlığı yazıyoruz."], "icerik": ["Hizmetler tek tek diziliyor.", "Müşteri ne arıyorsa ilk bakışta görsün."],
             "ozellik": [f"Bugünün özelliği: {yildiz['ad']}.", "Tek dokunuşla iş tamam."], "cihaz": "Telefonda da hazır, bilgisayarda da!",
             "hazir": "Bu site, Site Mucidi'nde satışa hazır bekliyor.", "site_baslik": f"{f}", "site_alt": f"{firma.get('sehir') or 'Sakarya'}'da güvenilir {sk} hizmeti; bize ulaşın, yardımcı olalım.",
-            "kapak_baslik": f"{firma['sektor']} sitesi", "aciklama": f"{f} için {yildiz['ad']} web sitesi tasarımı – Gün {gun}\nYorumlardan gelen firmaya web sitesi yaptık.",
+            "kapak_baslik": f"{firma['sektor']} sitesi", "aciklama": f"{f} için {yildiz['ad']} web sitesi tasarımı – Gün {gun}\n{kim} web sitesi yaptık.",
             "etiketler": ["#websitesi", "#webtasarım", "#" + re.sub(r"\W", "", sk), "#sakarya", "#yorumdantasarım"]}
 
 
