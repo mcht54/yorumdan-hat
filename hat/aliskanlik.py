@@ -54,8 +54,10 @@ def sec(yorumlar: list[dict], kendi: str = "") -> dict:
                         "yorum_id": y["id"], "ne": c["ne"].strip()[:30], "fiyat": int(c["fiyat"]), "adet": max(1, int(c.get("adet") or 1)),
                         "siklik": c.get("siklik") if c.get("siklik") in SIKLIK else "gun"}
     liste = json.loads((ICERIK / "aliskanlik-yedek.json").read_text())
-    a = dict(liste[len(oku(KAYIT, [])) % len(liste)])
-    a.update({"kaynak": "yedek", "kullanici": "", "begeni": 0, "yorum": ""})
+    import para as _para
+    i, anahtar = _para.yedek_sira(liste, "aliskanlik", len(oku(KAYIT, [])))
+    a = dict(liste[i])
+    a.update({"kaynak": "yedek", "kullanici": "", "begeni": 0, "yorum": "", "_yedek_anahtar": anahtar})
     return a
 
 

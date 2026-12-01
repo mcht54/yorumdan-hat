@@ -57,10 +57,26 @@ def sec(yorumlar: list[dict], kendi: str = "") -> dict | None:
                         "sehir": c.get("sehir") or "", "hane": c.get("hane") or "bekar", "cocuk": int(c.get("cocuk") or 0), "borc": int(c.get("borc") or 0),
                         "hedef": c.get("hedef") or ""}
     liste = json.loads((ICERIK / "para-yedek.json").read_text())
-    sira = len(oku("para-bolumler.json", []))
-    p = dict(liste[sira % len(liste)])
-    p.update({"kaynak": "yedek", "kullanici": "", "begeni": 0})
+    i, anahtar = yedek_sira(liste, "butce", len(oku("para-bolumler.json", [])))
+    p = dict(liste[i])
+    p.update({"kaynak": "yedek", "kullanici": "", "begeni": 0, "_yedek_anahtar": anahtar})
     return p
+
+
+def yedek_sira(liste: list, bicim: str, sira: int, bugun: str | None = None, gun: int = 30) -> tuple[int, str]:
+    """Yedek örnek sırası: önceki günlerde (son `gun` gün) denenmiş öğe atlanır. 2026-12-01 hata dersi: Instagram reddedince
+    kayıt yazılmadığı için sıra ilerlemiyor, aynı yedek ertesi gün yeniden seçiliyordu."""
+    import datetime as _dt
+    bugun = bugun or _dt.date.today().strftime("%Y%m%d")
+    sinir = (_dt.datetime.strptime(bugun, "%Y%m%d") - _dt.timedelta(days=gun)).strftime("%Y%m%d")
+    denenen = {d.get("yedek_anahtar") for d in oku("para-denenen.json", []) or []
+               if d.get("bicim") == bicim and sinir <= str(d.get("tarih", "")) < bugun}
+    n = len(liste)
+    for j in range(n):
+        i = (sira + j) % n
+        if f"{bicim}:{i}" not in denenen:
+            return i, f"{bicim}:{i}"
+    return sira % n, f"{bicim}:{sira % n}"
 
 
 ASGARI = 28075   # 2026 net asgari ücret (ÇSGB 23.12.2025, Resmî Gazete 26.12.2025); 2027 açıklanınca güncelle

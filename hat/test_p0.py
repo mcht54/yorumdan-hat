@@ -95,6 +95,43 @@ class OrnekFirmaDurustlugu(unittest.TestCase):
         self.assertIn("Yorumlardan", para.yedek({**k, "kaynak": "yorum"}, p, 1)["aciklama"])
 
 
+class CuzdanTekrar(GeciciDurum):
+    def test_dun_denenen_yedek_atlanir_bugun_yeniden_denenebilir(self):
+        import para
+        liste = [1, 2, 3]
+        ortak.yaz("para-denenen.json", [{"tarih": "20261130", "bicim": "kapisma", "yedek_anahtar": "kapisma:0"}])
+        self.assertEqual(para.yedek_sira(liste, "kapisma", 0, bugun="20261201"), (1, "kapisma:1"))
+        ortak.yaz("para-denenen.json", [{"tarih": "20261201", "bicim": "kapisma", "yedek_anahtar": "kapisma:0"}])
+        self.assertEqual(para.yedek_sira(liste, "kapisma", 0, bugun="20261201"), (0, "kapisma:0"))   # aynı gün yeniden deneme serbest
+
+    def test_deneme_aninda_yorum_kullanildi(self):
+        import gunluk
+        gunluk.para_denendi("kapisma", {"yorum_id": "y1", "_yedek_anahtar": None}, {"yorum_id": "y2"}, "20261201-1730")
+        self.assertEqual(set(ortak.oku("para-kullanilan.json")), {"y1", "y2"})
+        self.assertEqual(ortak.oku("para-denenen.json")[-1]["tarih"], "20261201")
+
+    def test_ayni_maas_ayirici_etiket(self):
+        import karsilastirma as K
+        a = {"maas": 45000, "kira": 20000, "konut": "kira", "sehir": "İstanbul", "hane": "evli", "cocuk": 0, "borc": 0}
+        b = {"maas": 45000, "kira": 12000, "konut": "kira", "sehir": "Konya", "hane": "evli", "cocuk": 0, "borc": 0}
+        self.assertTrue(K.anlamli_fark(a, b))
+        self.assertNotEqual(K._etiket(a, b), K._etiket(b, a))
+        ayni = {**a}
+        self.assertFalse(K.anlamli_fark(a, ayni))   # birebir aynı bütçe kapışmaz
+
+    def test_yedek_cift_hep_anlamli(self):
+        import karsilastirma as K
+        for c in json.loads((pathlib.Path(__file__).resolve().parent.parent / "icerik" / "kapisma-yedek.json").read_text()):
+            self.assertTrue(K.anlamli_fark(c["a"], c["b"]), c)
+
+    def test_yedek_kanca_ayni_maasta_anlamli(self):
+        import karsilastirma as K
+        a = {"maas": 45000, "kira": 20000, "konut": "kira", "sehir": "İstanbul", "hane": "evli", "cocuk": 0, "borc": 0, "kaynak": "yedek"}
+        b = {**a, "kira": 12000, "sehir": "Konya"}
+        s = K.yedek(a, b, K._plan(a), K._plan(b), 3)
+        self.assertIn("Aynı maaş", s["kanca"])
+        self.assertIn("İstanbul", s["kanca"])
+
 
 if __name__ == "__main__":
     unittest.main()

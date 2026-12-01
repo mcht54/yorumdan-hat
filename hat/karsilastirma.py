@@ -27,18 +27,57 @@ def sec(yorumlar: list[dict], kendi: str = "") -> tuple[dict, dict]:
         if a.get("kaynak") == "yorum":
             kalan = [y for y in yorumlar if y["id"] != a.get("yorum_id")]
             b = para.sec(kalan, kendi)
-            if b.get("kaynak") == "yorum" and abs(b["maas"] - a["maas"]) >= 5000:
+            if b.get("kaynak") == "yorum" and abs(b["maas"] - a["maas"]) >= 5000 and anlamli_fark(a, b):
                 return (a, b) if a["maas"] <= b["maas"] else (b, a)
     liste = json.loads((ICERIK / "kapisma-yedek.json").read_text())
-    c = liste[len(oku(KAYIT, [])) % len(liste)]
-    a, b = dict(c["a"]), dict(c["b"])
+    sira = len(oku(KAYIT, []))
+    for j in range(len(liste)):   # 2026-12-01: anlamlı farkı olmayan çift (ör. aynı maaş + neredeyse aynı kalan) atlanır
+        i, anahtar = para.yedek_sira(liste, "kapisma", sira + j)
+        c = liste[i]
+        a, b = dict(c["a"]), dict(c["b"])
+        if anlamli_fark(a, b):
+            break
+    else:
+        raise ValueError("kapışma: anlamlı farkı olan yedek çift yok")
     for x in (a, b):
         x.update({"kaynak": "yedek", "kullanici": "", "begeni": 0, "yorum": ""})
+    a["_yedek_anahtar"] = anahtar
     return a, b
 
 
-def _etiket(k: dict) -> str:
-    return "Asgari ücretli" if (k.get("asgari") or k["maas"] == para.ASGARI) else f"{butce.tl(k['maas'])} maaşlı"
+def anlamli_fark(a: dict, b: dict, oran: float = 0.10, kalan_fark: int = 3000) -> bool:
+    """İki bütçe gerçekten kapışıyor mu: maaşlar en az %10 farklı ya da aylık kalanlar en az 3.000 ₺ farklı.
+    2026-12-01 hata dersi: 45.000 ₺'ye 45.000 ₺ kapıştırıldı; ekranda iki aynı etiket ve 'X maaş mı X maaş mı' kancası çıktı."""
+    ma, mb = int(a["maas"]), int(b["maas"])
+    if abs(ma - mb) >= oran * max(ma, mb):
+        return True
+    pa, pb = _plan(a), _plan(b)
+    return abs(pa["kalan"] - pb["kalan"]) >= kalan_fark and bool(ayirici(a, b))
+
+
+def ayirici(a: dict, b: dict) -> tuple[str, str] | None:
+    """Maaşlar aynıyken iki bütçeyi ayıran kısa etiketler (şehir, konut, borç, çocuk)."""
+    if (a.get("sehir") or "") != (b.get("sehir") or "") and a.get("sehir") and b.get("sehir"):
+        return a["sehir"], b["sehir"]
+    ad = {"kira": "kirada", "ev_sahibi": "ev sahibi", "aile": "ailesiyle"}
+    if a.get("konut") != b.get("konut"):
+        return ad.get(a.get("konut"), "kirada"), ad.get(b.get("konut"), "kirada")
+    if int(a.get("kira") or 0) != int(b.get("kira") or 0) and a.get("kira") and b.get("kira"):
+        return f"kira {butce.tl(int(a['kira']))}", f"kira {butce.tl(int(b['kira']))}"
+    if int(a.get("borc") or 0) != int(b.get("borc") or 0):
+        return ("borçlu" if a.get("borc") else "borçsuz"), ("borçlu" if b.get("borc") else "borçsuz")
+    if int(a.get("cocuk") or 0) != int(b.get("cocuk") or 0):
+        return f"{int(a.get('cocuk') or 0)} çocuk", f"{int(b.get('cocuk') or 0)} çocuk"
+    return None
+
+
+def _etiket(k: dict, diger: dict | None = None) -> str:
+    temel = "Asgari ücretli" if (k.get("asgari") or k["maas"] == para.ASGARI) else f"{butce.tl(k['maas'])} maaşlı"
+    if diger is not None and int(k["maas"]) == int(diger["maas"]):   # aynı maaş: ekranda iki aynı etiket olmasın
+        ay = ayirici(k, diger)
+        if ay:
+            return f"{temel} · {ay[0]}"
+    return temel
 
 
 def okunuslar(a: dict, b: dict, pa: dict, pb: dict) -> dict:
@@ -99,8 +138,9 @@ def yaz_senaryo(a: dict, b: dict, pa: dict, pb: dict, gun: int) -> dict:
     mz = para.mizah_sec("para-kapisma")
     yorum = "" if a["kaynak"] != "yorum" else f'Yorumlar: A @{a["kullanici"]} "{a["yorum"]}" / B @{b["kullanici"]} "{b["yorum"]}"'
     istem = f"""Maaş Kapışması, Gün {gun}. {yorum or 'Bugün ÖRNEK iki bütçe (gerçek kişi değil), "yorumlardan geldi" DEME.'}
-A: {_etiket(a)} · {para.ozet(a)} · durum {pa['durum']} · yıllık kenara '{o['a_yil']}' · aylık açık '{o['a_acik']}' · maaşın {o['a_oran']} kadarı kenara
-B: {_etiket(b)} · {para.ozet(b)} · durum {pb['durum']} · yıllık kenara '{o['b_yil']}' · aylık açık '{o['b_acik']}' · maaşın {o['b_oran']} kadarı kenara
+{('MAAŞLAR AYNI: farkı ' + ' / '.join(ayirici(a, b) or ('', '')) + ' yaratıyor. Kancada "X maaş mı X maaş mı" DEME; aynı maaşın neden farklı sonuç verdiğini merak konusu yap.') if int(a['maas']) == int(b['maas']) else ''}
+A: {_etiket(a, b)} · {para.ozet(a)} · durum {pa['durum']} · yıllık kenara '{o['a_yil']}' · aylık açık '{o['a_acik']}' · maaşın {o['a_oran']} kadarı kenara
+B: {_etiket(b, a)} · {para.ozet(b)} · durum {pb['durum']} · yıllık kenara '{o['b_yil']}' · aylık açık '{o['b_acik']}' · maaşın {o['b_oran']} kadarı kenara
 Maaş okunuşları: A '{o['a_maas']}', B '{o['b_maas']}'. Kenara 0 ise o kişi için açığı söyle. Okunuşları HARFİ HARFİNE kullan, rakam yazma.
 Kimseyi küçümseme; asgari ücretliyle dalga geçme. Mesaj: bütçe yöntemi maaştan önemli.
 Son kancalar (tekrar etme): {json.dumps(oku('para-son-kancalar.json', [])[-8:], ensure_ascii=False)}
@@ -127,7 +167,9 @@ def yedek(a: dict, b: dict, pa: dict, pb: dict, gun: int) -> dict:
     ka = f"yılda {o['a_yil']} kenara ayırır" if pa["kalan"] > 0 else f"her ay {o['a_acik']} açık verir"
     kb = f"yılda {o['b_yil']} kenara ayırır" if pb["kalan"] > 0 else f"her ay {o['b_acik']} açık verir"
     return {"_kaynak": "yedek", "_kapanis": KAPANIS,
-            "kanca": f"{o['a_maas'].replace(' lira', '').capitalize()} maaş mı, {o['b_maas'].replace(' lira', '')} maaş mı? Kim daha rahat?",
+            "kanca": (f"Aynı maaş, iki farklı hayat: {(ayirici(a, b) or ('birinci', 'ikinci'))[0]} mi, {(ayirici(a, b) or ('birinci', 'ikinci'))[1]} mi? Kim daha rahat?"
+                      if int(a["maas"]) == int(b["maas"]) else
+                      f"{o['a_maas'].replace(' lira', '').capitalize()} maaş mı, {o['b_maas'].replace(' lira', '')} maaş mı? Kim daha rahat?"),
             "teshis": ["İki bütçe, tek hakem: ben.", "Düdüğümü aldım, fermuarımı kapattım. Başlıyoruz."],
             "kalemler": [f"Birinci bütçe {ka}.", f"İkinci bütçe {kb}.", f"Oranla bakınca biri maaşın {o['a_oran']} kadarını, diğeri {o['b_oran']} kadarını koruyor."],
             "ipucu": ["Maaş günü önce kenara ayır, sonra harca.", "Maaş büyüyünce harcama da spor salonuna yazılıyor."],
@@ -141,8 +183,9 @@ def gorsel(a: dict, b: dict, pa: dict, pb: dict, s: dict, gun: int) -> dict:
     et = f"Maaş Kapışması · Gün {gun}" + (" · Yorumlardan" if a["kaynak"] == "yorum" else "")
     bal = (f'<div class="balon" id="balon"><div class="bm"><div class="balon-kim">{"@" + e(a["kullanici"]) + " vs @" + e(b["kullanici"]) if a["kaynak"] == "yorum" else "Bugünün kapışması"}</div>'
            f'<div class="balon-metin">{e(para.ozet(a))}<br>vs {e(para.ozet(b))}</div></div></div>')
-    cip = (f'<div class="cipler"><span class="cip c-maas" id="c1"><small>{e(_etiket(a))}</small>{butce.tl(a["maas"])}</span>'
-           f'<span class="cip c-kira" id="c2"><small>{e(_etiket(b))}</small>{butce.tl(b["maas"])}</span></div>')
+    ay = ayirici(a, b) if int(a["maas"]) == int(b["maas"]) else None   # aynı maaş: çipte maaş yerine ayıran özellik yazar
+    cip = (f'<div class="cipler"><span class="cip c-maas" id="c1"><small>{e((ay[0][:1].upper() + ay[0][1:]) if ay else _etiket(a))}</small>{butce.tl(a["maas"])}</span>'
+           f'<span class="cip c-kira" id="c2"><small>{e((ay[1][:1].upper() + ay[1][1:]) if ay else _etiket(b))}</small>{butce.tl(b["maas"])}</span></div>')
     teshis = (f'<div class="etiket"><i></i>Aynı soru, iki bütçe</div><div class="baslik" id="tb">Kim daha <b>rahat?</b></div>'
               f'<div class="lejant" id="lejant" style="flex-direction:column;gap:14px"><span>🅰 {e(para.ozet(a))}</span><span>🅱 {e(para.ozet(b))}</span></div>')
 
@@ -157,7 +200,7 @@ def gorsel(a: dict, b: dict, pa: dict, pb: dict, s: dict, gun: int) -> dict:
              [{"kod": "ko", "ad": "Maaşın yüzde kaçı kenara", "tutar": 0, "renk": "#7cc6fe", "ikon": "⚖️", "yuzde": 33,
                "metin": f"%{max(0, round(100 * pa['kalan'] / pa['maas']))} | %{max(0, round(100 * pb['kalan'] / pb['maas']))}"}]]
     fark = abs(pa["kenara_yil"] - pb["kenara_yil"])
-    sonuc = (f'<div class="etiket"><i></i>🅰 {e(_etiket(a))} · 🅱 {e(_etiket(b))}</div><div class="sayac-ust">Yıllık fark</div>'
+    sonuc = (f'<div class="etiket"><i></i>🅰 {e(_etiket(a, b))} · 🅱 {e(_etiket(b, a))}</div><div class="sayac-ust">Yıllık fark</div>'
              f'<div class="sayac" id="sayac" data-v="{fark}">0 ₺</div><div class="uyari">Genel bütçe önerisidir, yatırım tavsiyesi değildir.</div>')
     return {"kanca": f'<div class="etiket dolu" id="kanca-et"><i></i>{e(et)}</div>{bal}{cip}', "teshis": teshis, "gruplar": satir,
             "kalem_etiket": "🅰 solda · 🅱 sağda", "sonuc": sonuc, "cta": ("Sıradaki kapışma", "seninle!"), "yorum_yazi": "Maaş + kira + şehir",
@@ -167,7 +210,7 @@ def gorsel(a: dict, b: dict, pa: dict, pb: dict, s: dict, gun: int) -> dict:
 
 def aciklama(s: dict, a: dict, b: dict, pa: dict, pb: dict, ai: bool) -> str:
     etk = " ".join([x if x.startswith("#") else "#" + x for x in s.get("etiketler", [])][:5])
-    ilk = f"{_etiket(a)} vs {_etiket(b)}: kim yılda daha çok kenara ayırıyor? 👇"
+    ilk = f"{_etiket(a, b)} vs {_etiket(b, a)}: kim yılda daha çok kenara ayırıyor? 👇"
     par = [ilk, str(s.get("aciklama") or "").strip(), "", f"🤔 {(s.get('soru') or 'Sence kim daha rahat?').strip()} Yorumlara yaz 👇",
            "📌 Kaydet: maaşın ne olursa olsun önce kenara ayır.", "",
            "💬 Sıradaki kapışma seninle: yorumlara maaşını, kiranı ve şehrini yaz. En çok beğeni alan kazanır."]

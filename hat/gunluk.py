@@ -161,6 +161,15 @@ def _yedek_yerine(tur: str, kd: str, kayit: list, gun: int, tarih: str, firma: d
     return b["senaryo"], ({**firma, **b["firma"], "kaynak": b["firma"].get("kaynak", "banka")} if b.get("firma") else firma)
 
 
+def para_denendi(bicim: str, k: dict, kb: dict | None, tarih: str) -> None:
+    """Yorum kimliklerini kullanıldı say (deneme anında) ve yedek çiftin denendiğini tarihle kaydet."""
+    u = oku("para-kullanilan.json", [])
+    u += [x for x in (k.get("yorum_id"), (kb or {}).get("yorum_id"), (k.get("_b") or {}).get("yorum_id")) if x and x not in u]
+    yaz("para-kullanilan.json", u[-500:])
+    d = oku("para-denenen.json", [])
+    d.append({"tarih": tarih[:8], "bicim": bicim, "yedek_anahtar": k.get("_yedek_anahtar"), "yorum_id": k.get("yorum_id")})
+    yaz("para-denenen.json", d[-300:])
+
 
 def bolum_para(deneme: bool, bicim: str = "butce") -> dict | None:
     """Cüzdan Hocası: butce (20:30) = yorumdan maaş/kira → bütçe planı; aliskanlik (12:30) = yorumdan alışkanlık → yıllık hesap.
@@ -248,6 +257,9 @@ def bolum_para(deneme: bool, bicim: str = "butce") -> dict | None:
     satir = {"gun": gun, "tarih": tarih, "bicim": bicim, "maas": k.get("maas"), "maas_b": (k.get("_b") or {}).get("maas"), "durum": p.get("durum"), "ne": k.get("ne"), "yil": p.get("yil"), "kaynak": k["kaynak"], "kullanici": k.get("kullanici"),
              "yorum_id": k.get("yorum_id"), "senaryo_kaynak": s.get("_kaynak"), "video": str(cikti), "medya_id": None}
     if canli:
+        # P0 (2026-12-01) hata dersi: kullanılan işareti yalnız başarılı paylaşımdan sonra yazılıyordu; Instagram reddedince
+        # (29-30.11 ProcessingFailedError) aynı yorum/çift ertesi gün yeniden seçildi. Artık deneme anında işaretlenir.
+        para_denendi(bicim, k, kb if bicim == "kapisma" else None, tarih)
         banka.kullanildi(hesap_b, s.get("_banka_id"))
         ig = Instagram(tur)
         b = _platformlara_paylas(tur, kd, kayit, satir, cikti, metin, list(h.get("ortak", [])),
@@ -262,9 +274,6 @@ def bolum_para(deneme: bool, bicim: str = "butce") -> dict | None:
                                                else f"Hesabın hazır: {b.get('permalink') or ''} Yarıya indir, cebinde kalsın."))
         except Exception as ex:  # noqa: BLE001
             gunluk(f"para: yorum/yanıt yazılamadı: {ex}")
-        u = oku("para-kullanilan.json", [])
-        u += [x for x in (k.get("yorum_id"), (k.get("_b") or {}).get("yorum_id")) if x]
-        yaz("para-kullanilan.json", u[-500:])
     else:
         gunluk(f"para: DENEME modu, paylaşılmadı → {cikti}")
     kayit.append(satir); yaz(kd, kayit)
