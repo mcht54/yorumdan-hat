@@ -114,10 +114,11 @@ def _ara_kaydet(kd: str, kayit: list, satir: dict) -> None:
 def _platformlara_paylas(tur: str, kd: str, kayit: list, satir: dict, cikti, metin: str, ortaklar: list[str],
                          fb_acik: bool, yt_acik: bool, ig_kullanici: str) -> dict | None:
     """Instagram Reels → Facebook Reels → YouTube Shorts. Panelde kapalı platform atlanır. Her sonuç anında kalıcı kaydedilir.
-    Instagram kesin hata (yayından önce) → istisna yükselir, kayıt yazılmaz, sonraki koşu yeniden dener.
+    Instagram kesin hata → ig_hata yazılır, Facebook/YouTube yine denenir (2026-12-02); hiçbiri gitmezse istisna yükselir.
     İstek gittikten sonra yanıtsızlık (BelirsizYayin) → *_belirsiz yazılır; günlük koşu da Düzelt de ASLA yeniden göndermez."""
     from instagram import BelirsizYayin, facebook_reels, youtube_shorts
     kapali = platform_ayar.kapalilar(tur)
+    ig_hata = None
     if kapali:
         satir["panelde_kapali"] = kapali
         gunluk(f"{tur}: {', '.join(kapali)} → {platform_ayar.NOT}")
@@ -129,6 +130,12 @@ def _platformlara_paylas(tur: str, kd: str, kayit: list, satir: dict, cikti, met
         except BelirsizYayin as e:
             gunluk(f"{tur}: Instagram Reels BELİRSİZ, elle kontrol (otomatik yeniden paylaşılmaz): {e}")
             satir.update(ig_belirsiz=str(e)[:200], yayin_denendi=True)
+        except Exception as e:  # noqa: BLE001
+            # 2026-12-02: Instagram kesin hatası artık Facebook/YouTube'u DURDURMAZ (Cüzdan 17:30 hiçbir yere çıkmadı).
+            # Platform bazlı kayıt: ig_hata yazılır; Facebook/YouTube denenir. Hiçbiri gitmezse kayıt "paylaşıldı" sayılmaz.
+            ig_hata = str(e)[:300]
+            gunluk(f"{tur}: Instagram Reels paylaşılamadı ({ig_hata[:200]}) → Facebook/YouTube yine denenecek (kısmi yayın)")
+            satir["ig_hata"] = ig_hata
         _ara_kaydet(kd, kayit, satir)
     else:
         satir["yayin_denendi"] = True   # Instagram kapalı: Facebook/YouTube denemesi de "bugün zaten paylaşıldı" kapısını kapatır
@@ -146,6 +153,12 @@ def _platformlara_paylas(tur: str, kd: str, kayit: list, satir: dict, cikti, met
             gunluk(f"{tur}: {ad} paylaşılamadı: {e}")
             satir[hk] = str(e)[:200]
         _ara_kaydet(kd, kayit, satir)
+    if ig_hata and not (satir.get("fb_link") or satir.get("yt_link") or satir.get("fb_belirsiz") or satir.get("yt_belirsiz")):
+        from instagram import InstagramHatasi
+        raise InstagramHatasi(f"hiçbir platforma gitmedi; Instagram: {ig_hata}")
+    if ig_hata:
+        gunluk(f"{tur}: KISMİ YAYIN — Instagram başarısız, diğer platformlar: "
+               f"facebook={'tamam' if satir.get('fb_link') else 'yok'}, youtube={'tamam' if satir.get('yt_link') else 'yok'}")
     return b
 
 

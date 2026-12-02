@@ -117,12 +117,31 @@ class Instagram:
             time.sleep(10)
         raise InstagramHatasi("işleme zaman aşımı")
 
+    @staticmethod
+    def meta_uyumlu(video: Path) -> Path:
+        """2026-12-02: Instagram ~20 MB'lık Reels'i 'ProcessingFailedError' ile reddediyor (Cüzdan 17:30 her gün; mcht hattında
+        16,6 MB reddedildi, 8,6 MB geçti). Meta'nın güvenli biçimine yeniden kodla: 720p, H.264 High@4.0, sabit 30 fps, 2 sn GOP,
+        yuv420p, AAC 44,1 kHz stereo, faststart, toplam ≤ ~8,5 MB. Asıl video (Facebook/YouTube) değişmez."""
+        import subprocess
+        hedef = video.with_name(video.stem + "-ig.mp4")
+        sure = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)],
+                                    capture_output=True, text=True, timeout=60).stdout.strip() or 60)
+        vk = max(600, int(8_500_000 * 8 / max(sure, 1) / 1000) - 110)
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(video), "-vf", "scale=720:1280:force_original_aspect_ratio=decrease,"
+                        "pad=720:1280:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p", "-c:v", "libx264", "-profile:v", "high", "-level", "4.0",
+                        "-preset", "medium", "-b:v", f"{vk}k", "-maxrate", f"{vk}k", "-bufsize", f"{2 * vk}k", "-g", "60", "-keyint_min", "60",
+                        "-sc_threshold", "0", "-c:a", "aac", "-b:a", "96k", "-ar", "44100", "-ac", "2", "-movflags", "+faststart",
+                        str(hedef)], check=True, timeout=900)
+        gunluk(f"Instagram için Meta uyumlu kopya: {video.stat().st_size / 1e6:.1f} MB → {hedef.stat().st_size / 1e6:.1f} MB")
+        return hedef
+
     def reels(self, video: Path, aciklama: str, ortaklar: list[str] | None = None, kapak_ms: int = 300) -> dict:
         aciklama = aciklama_denetle(aciklama)
         alan = dict(media_type="REELS", caption=aciklama, share_to_feed="true", thumb_offset=str(kapak_ms))
         if ortaklar:  # ortak gönderi daveti (API'de en çok 3 kullanıcı adı)
             alan["collaborators"] = str(ortaklar[:3]).replace("'", '"')
-        for tekrar in range(4):   # yeni hesaplarda rupload ara ara ProcessingFailedError veriyor → bekle, yeni kapsayıcıyla dene
+        kucuk = False
+        for tekrar in range(4):   # ProcessingFailedError → 1) Meta uyumlu küçük kopyayla hemen 2) kısa bekleyip yeniden
             try:
                 kap = self._yukle(video, **alan); break
             except InstagramHatasi as e:
@@ -134,8 +153,13 @@ class Instagram:
                     continue
                 if "ProcessingFailed" not in str(e) or tekrar == 3:
                     raise
-                gunluk(f"yükleme reddedildi, {90 * (tekrar + 1)} sn sonra yeniden denenecek")
-                time.sleep(90 * (tekrar + 1))
+                if not kucuk:
+                    kucuk = True
+                    gunluk("Instagram yüklemeyi reddetti (ProcessingFailedError) → Meta uyumlu küçük kopyayla hemen yeniden deneniyor")
+                    video = self.meta_uyumlu(video)
+                    continue
+                gunluk(f"küçük kopya da reddedildi, {60 * tekrar} sn sonra yeniden denenecek")
+                time.sleep(60 * tekrar)
         for deneme in range(5):
             try:   # "not ready" Instagram'ın açık reddi (yayımlanmadı) → bekleyip aynı kapsayıcıyla yeniden; yanıtsızlık → BelirsizYayin
                 m = _yayin_istegi("POST", f"{self.kok}/{self.kimlik}/media_publish", "instagram media_publish", timeout=120,
