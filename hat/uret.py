@@ -36,7 +36,7 @@ def hazirla(tur: str, is_dir: pathlib.Path, alanlar: dict, ek_varlik: dict | Non
     return proje
 
 
-def render(proje: pathlib.Path, cikti: pathlib.Path, zaman_asimi: int = 2400) -> pathlib.Path:
+def render(proje: pathlib.Path, cikti: pathlib.Path, zaman_asimi: int = 2100) -> pathlib.Path:
     env = {**os.environ, "HYPERFRAMES_NO_TELEMETRY": "1", "DO_NOT_TRACK": "1"}
     k = subprocess.run([str(HF), "check", "--json"], cwd=proje, env=env, capture_output=True, text=True, timeout=600)
     try:
@@ -45,8 +45,14 @@ def render(proje: pathlib.Path, cikti: pathlib.Path, zaman_asimi: int = 2400) ->
         ok = False
     if not ok:
         raise RuntimeError("hyperframes check hata: " + k.stdout[-1200:])
-    r = subprocess.run([str(HF), "render", "--resolution", "portrait", "-q", "delivery", "-o", str(cikti)], cwd=proje, env=env,
-                       capture_output=True, text=True, timeout=zaman_asimi)
+    komut = [str(HF), "render", "--resolution", "portrait", "-q", "delivery", "-o", str(cikti)]
+    try:
+        r = subprocess.run(komut, cwd=proje, env=env, capture_output=True, text=True, timeout=zaman_asimi)
+    except subprocess.TimeoutExpired:
+        # 2026-12-02 Siteci Abi: render 40 dk'da takıldı, bölüm hiç çıkmadı → takılan render bir kez baştan denenir
+        gunluk(f"render {zaman_asimi // 60} dk'da bitmedi (takıldı) → bir kez baştan deneniyor")
+        cikti.unlink(missing_ok=True)
+        r = subprocess.run(komut, cwd=proje, env=env, capture_output=True, text=True, timeout=1500)
     if r.returncode or not cikti.exists():
         raise RuntimeError("render olmadı: " + (r.stderr or r.stdout)[-1200:])
     return cikti
