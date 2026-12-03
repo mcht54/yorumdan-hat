@@ -3,7 +3,7 @@
 #  09:15 UTC = 12:15  Kartvizitçi          (@kartvizitci.tr)
 #  09:30 UTC = 12:30  Cüzdan Hocası · Yılda Kaça Patlıyor?
 #  14:30 UTC = 17:30  Cüzdan Hocası · Maaş Kapışması
-#  16:15 UTC = 19:15  Siteci Abi (@siteci.abi) — site Site Mucidi çekirdek kopyasıyla üretilir (özel depo mcht54/site-mucidi-motor)
+#  15:15 UTC = 18:15  Siteci Abi (@siteci.abi) — site Site Mucidi çekirdek kopyasıyla üretilir (özel depo mcht54/site-mucidi-motor)
 #  17:30 UTC = 20:30  Cüzdan Hocası · Bütçe Kliniği
 # Kayıtlar özel depoda (mcht54/yorumdan-durum). Panel senkronu ayrı iş akışında (panel.yml, 15 dk).
 name: gunluk
@@ -13,7 +13,7 @@ on:
     - cron: "30 9 * * *"
     - cron: "30 14 * * *"
     - cron: "30 17 * * *"
-    - cron: "15 16 * * *"
+    - cron: "15 15 * * *"
   workflow_dispatch:
     inputs:
       hesap: {description: "kartvizit | web | para", default: "para"}

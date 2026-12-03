@@ -33,7 +33,7 @@ Bir bölüm ~1,5–3 dk'da üretilir (Mac'te). Çıktı + açıklama metni `cikt
 3. Bu projeye ayrı ücretsiz Gemini anahtarı (`.env` GEMINI_API_KEY; şu an Muhit'in anahtarı kopyalandı, kotası paylaşılıyor). Ödeme hesabı BAĞLANMAZ.
 4. Karar: **yapay zekâ ses etiketi** (`ayarlar.json` ai_etiketi). Meta gerçekçi yapay zekâ sesinde "AI info" etiketini istiyor.
 5. `ayarlar.json` → `"mod": "canli"`, sonra zamanlayıcı: `cp sistem/com.mcht.yorumdan-tasarim.plist ~/Library/LaunchAgents/ && launchctl load ~/Library/LaunchAgents/com.mcht.yorumdan-tasarim.plist`
-   (kartvizit her gün 12:15, web 19:15 — sistem/com.mcht.yorumdan-{kartvizit,web}.plist; Mac uyanık olmalı. Sunucuya taşımak istenirse Chrome + Mesa ile VDS'te de çalışır, disk durumu önce kontrol edilmeli.)
+   (kartvizit her gün 12:15, web 18:15 — sistem/com.mcht.yorumdan-{kartvizit,web}.plist; Mac uyanık olmalı. Sunucuya taşımak istenirse Chrome + Mesa ile VDS'te de çalışır, disk durumu önce kontrol edilmeli.)
 6. Müzik çeşitliliği: `icerik/muzik/` içine birkaç telifsiz (Pixabay) parça daha ekle; her bölümde rastgele seçilir.
 7. İlk 5–10 bölüm için `icerik/yedek-firmalar.json`: yorum gelene kadar kendi markalarımızla tohumlanır.
 
@@ -64,5 +64,5 @@ Bir bölüm ~1,5–3 dk'da üretilir (Mac'te). Çıktı + açıklama metni `cikt
   Actions bu depoya yazma deploy anahtarıyla (sır DURUM_DEPLOY_KEY) erişir.
 - Zamanlama `.github/workflows/gunluk.yml` (UTC): 09:15 Kartvizitçi, 09:30 Yılda Kaça Patlıyor?, 14:30 Maaş Kapışması, 17:30 Bütçe Kliniği. Elle deneme: Actions › gunluk › Run workflow (deneme=true).
 - Açık depo olduğu için Actions kayıtlarına günlük yazılmaz (YORUMDAN_SESSIZ=1); ayrıntı durum/gunluk.log'da.
-- Siteci Abi (web) Site Mucidi motoruna bağlı → Mac'te kalır (launchd 19:15), aynı durum deposunu kullanır. Panel senkronu (Mac, 10 dk) önce durum'u çeker.
+- Siteci Abi (web) Site Mucidi motoruna bağlı → Mac'te kalır (launchd 18:15), aynı durum deposunu kullanır. Panel senkronu (Mac, 10 dk) önce durum'u çeker.
 - Mac'teki kartvizit ve para launchd işleri bulut doğrulanınca KALDIRILDI (çift paylaşım olmasın).

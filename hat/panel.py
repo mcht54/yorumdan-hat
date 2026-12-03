@@ -29,7 +29,7 @@ TR = dt.timezone(dt.timedelta(hours=3))
 PANEL = env("PANEL_URL", "https://panel.mchttasarim.com.tr").rstrip("/") + "/api/icerik-takvimi/senkron/yorumdan"
 ANAHTAR = KOK / "hat" / ".panel_anahtari"
 HESAPLAR = ("kartvizit", "web", "para")
-VARSAYILAN_SAAT = {"kartvizit": "12:15", "web": "19:15", "para": "20:30"}  # launchd okunamazsa
+VARSAYILAN_SAAT = {"kartvizit": "12:15", "web": "18:15", "para": "20:30"}  # launchd okunamazsa
 GECIKME_DK = 90  # çalışma saatinden bu kadar sonra hâlâ kayıt/sonuç yoksa "bölüm çıkmadı"
 EN_COK = 55      # hesap başına gönderilen son bölüm (panel sınırı 120)
 PANEL_DURUM = "panel.json"  # {"duraklat": bool, "uygulanan": [komut id]}
