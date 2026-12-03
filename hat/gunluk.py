@@ -396,7 +396,12 @@ def bolum(tur: str, deneme: bool, bicim: str = "butce") -> dict | None:
     if s.get("_mizah"):
         mz = oku(f"{tur}-son-mizah.json", []); mz.append(s["_mizah"]); yaz(f"{tur}-son-mizah.json", mz[-10:])
     kc = oku(f"{tur}-son-kancalar.json", []); kc.append(str(s.get("kanca") or "")[:140]); yaz(f"{tur}-son-kancalar.json", kc[-20:])  # içerik stratejisti kural 7
-    es = oku(f"{tur}-son-espriler.json", []); es.append(" | ".join(x for x in (s.get("tanitim"), *(s.get("font") or s.get("kapak") or [])[1:2], *(s.get("perdah") or s.get("ozellik") or [])[1:2]) if x)); yaz(f"{tur}-son-espriler.json", es[-20:])
+    try:   # yayından sonra: hafıza kaydı yayını asla "HATA"ya çevirmesin (2026-12-03 font[1] liste geldi → TypeError)
+        duz = lambda x: " ".join(map(str, x)) if isinstance(x, (list, tuple)) else str(x)  # noqa: E731
+        parca = (s.get("tanitim"), *(s.get("font") or s.get("kapak") or [])[1:2], *(s.get("perdah") or s.get("ozellik") or [])[1:2])
+        es = oku(f"{tur}-son-espriler.json", []); es.append(" | ".join(duz(x) for x in parca if x)); yaz(f"{tur}-son-espriler.json", es[-20:])
+    except Exception as e:  # noqa: BLE001
+        gunluk(f"{tur}: espri hafızası yazılamadı: {e}")
     return kayit_satir
 
 
