@@ -63,3 +63,23 @@ Sen sıradan içerik üreten bir yazar değilsin; bu hesabın hedef kitlesini ta
 7. TEKRAR YOK: Aynı formatı, aynı kanca tipini, aynı açılış cümlesini ve aynı kapanışı art arda kullanma. Son paylaşımlarda kullanılan kanca tipi ve formattan farklı olanı seç; hesabın formatları dönüşümlü kullanılır.
 8. ÖLÇÜLEN DERSLER ÖNCE: Bu dosyadaki "Ne tutuyor" bölümleri gerçek performans ölçümüdür; orada tutan açılış/format/süreye öncelik ver, tutmayanı tekrarlama. Başarılı içeriğin NEDEN tuttuğunu (kanca tipi, konu, süre, ilk cümle) yeni içeriğe taşı.
 9. GERÇEKLİK: Rakam, müşteri yorumu, olay uydurma; bilinmeyeni yazma. Kanca ne kadar güçlü olursa olsun içerik onu karşılamıyorsa kullanılmaz.
+
+## Ne tutuyor (otomatik, son güncelleme 2026-12-03) — @cuzdanhocasi
+Öğrenme döngüsü (Pzt/Per) bu bölümü hesabın kendi ölçümünden yeniden yazar — elle düzenleme. Veri: son 60 günün 12 olgun Reels'i (24 saati geçmiş), ölçüt: görüntülenme. Marka kurallarıyla çelişirse marka kuralları geçerli; örnek cümleleri KOPYALAMA, işe yarayan mekanizmayı kullan.
+
+**En iyiler:** “Asgari ücretli vs 80.000 ₺ maaşlı: Kim yılda daha çok kenara ayırıyor?” (2.120) · “45000 TL maaşa bütçe planı – Bütçe Kliniği Gün 1” (1.389) · “32.000 ₺ maaştan yılda 33.000 ₺ kenara nasıl ayrılır?” (1.320)
+**En zayıflar:** “Bir dışarıdan yemek siparişi alışkanlığının yıllık hesabı: 62.400 ₺” (7) · “Maaşın %43'ü kiraya gidiyorsa bunu izle 👇” (7) · “Ayda 350 ₺ dizi ve müzik aboneliği: yılda 4.200 ₺ ediyor.” (125)
+
+**Ne tutuyor:**
+- Soru ile açılan 5 video ortalama 1.228 görüntülenme alarak düz bilgiye kıyasla öne çıkıyor.
+- Akşam saatlerinde paylaşılan 4 video 1.220 ortalama izlenmeye ulaşıyor.
+**Ne tutmuyor:**
+- Kısa ilk cümleli (≤8 kelime) 3 video ortalama 465 görüntülenmede kalıyor.
+- Hafta sonu paylaşılan 5 video 545 ortalama izlenme alıyor.
+**Bu haftanın kuralları (uy):**
+1. İlk cümlede soru formatını kullanın; soru açılışlı 5 video ortalama 1.228 görüntülenme alıyor.
+2. İlk cümleyi orta uzunlukta (9-15 kelime) tutun; bu uzunluktaki 9 video ortalama 867 görüntülenmeye ulaşıyor.
+3. Kapışma formatını tercih edin; bu formatlı 3 video ortalama 1.188 görüntülenme elde ediyor.
+**Zamanlama notu (bilgi; paylaşım saatini plan belirler):** saat dilimi: “akşam (16-21)” olan 4 video ort. 1.220, “gece (21-06)” olan 3 video ort. 511 · gün: “hafta içi” olan 7 video ort. 924, “hafta sonu” olan 5 video ort. 545
+**Seri önerisi (kod değiştirilmez, plan kullanıcı onayıyla):** “kapisma” (3 video, ort. 1.188) en iyi; “aliskanlik” (5 video, ort. 557) en zayıf → “kapisma” serisine daha çok gün verilebilir.
+_(çözümleme: gemini:gemini-flash-lite-latest)_
