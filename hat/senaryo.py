@@ -150,9 +150,16 @@ Son bölümlerde kullanılan espriler (konusu da kalıbı da tekrar etmesin): {j
 {strateji.sema_ekle(SEMA[tur])}"""
     kim = "Sen Siteci Abi'sin: sıcak, esprili, esnaf dostu bir Türk web tasarımcısı-anlatıcı." if tur == "web" else "Sen sıcak, esprili bir Türk tasarımcı-anlatıcısın."
     sistem = kim + " Kısa Reels anlatımı yazarsın. Aşağıdaki kurallara harfiyen uy.\n\n" + kurallar()
-    for deneme in range(2):
+    # 2026-12-03 (Düzelt Ustası): Siteci 02.12 son deneme 108 → 93 kelimeyle iki kez denetime takılıp taslak kaldı → 3 deneme
+    # ve uzunluk sorununda açık kelime hedefi.
+    for deneme in range(3):
+        ek = ""
+        if deneme:
+            ek = f"\nÖnceki denemede sorunlar vardı, düzelt: {sorunlar}"
+            if any("kelime (55-85" in x for x in sorunlar):
+                ek += "\nUZUNLUK: kapanış hariç tüm anlatım TOPLAM 65-75 kelime olsun; cümleleri kısalt/birleştir, gerekirse bir espriyi çıkar."
         try:
-            s = json_sor(sistem, istem + ("" if deneme == 0 else f"\nÖnceki denemede sorunlar vardı, düzelt: {sorunlar}"), 0.95)
+            s = json_sor(sistem, istem + ek, 0.95)
         except Exception as e:  # noqa: BLE001
             gunluk(f"senaryo yazılamadı: {e}"); break
         sorunlar = denetle(tur, s, firma)
