@@ -55,6 +55,12 @@ def render(proje: pathlib.Path, cikti: pathlib.Path, zaman_asimi: int = 2100) ->
         r = subprocess.run(komut, cwd=proje, env=env, capture_output=True, text=True, timeout=1500)
     if r.returncode or not cikti.exists():
         raise RuntimeError("render olmadı: " + (r.stderr or r.stdout)[-1200:])
+    try:  # hız teşhisi: "beginframe/screenshot capture · gpu · capture Xs · encode Ys" özet satırı
+        oz = [s.strip() for s in (r.stdout + "\n" + r.stderr).splitlines() if "capture" in s and ("gpu" in s or "encode" in s)]
+        if oz:
+            gunluk(f"render özeti ({proje.parent.name}): {oz[-1][:300]}")
+    except Exception:  # noqa: BLE001
+        pass
     return cikti
 
 

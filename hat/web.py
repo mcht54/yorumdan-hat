@@ -151,7 +151,8 @@ def yap(firma: dict, s: dict, gun: int, yildiz: dict, is_dir: pathlib.Path, cikt
     proje = hazirla("web", is_dir, {"SURE": f"{SON:.2f}", "KATMANLAR": "\n".join(L), "VERI": json.dumps(V, ensure_ascii=False)},
                     {"masa-tam.png": site / "masa-tam.png", "masa-taban.png": site / "masa-taban.png", "mobil.png": site / "mobil.png", "yanlis.jpg": site / "yanlis.jpg"})
     ham = is_dir / "ham.mp4"
-    render(proje, ham)
+    # 2026-12-04: web render GitHub koşucusunda her gün 28-35 dk sürüyor (takılma değil yavaşlık); 35 dk sınır kıl payıydı → 50 dk
+    render(proje, ham, zaman_asimi=3000)
     sfx = [("vurus", 0.45, .55), ("vurus", 0.85, .45), ("vuus", Z["T"] - 0.05, .5), ("vuus", Z["K0"] - 0.05, .5), ("vurus", Z["K1"] + 0.4, .55),
            ("vuus", Z["K2"] - 0.05, .5), ("vuus", Z["I0"], .45), ("vurus", Z["O0"] + 0.9, .5), ("vuus", Z["CI"], .55), ("vurus", Z["H"], .55), ("vuus", C - 0.05, .5)]
     miks(ham, wav, sfx, SON, cikti, proje / "assets")
