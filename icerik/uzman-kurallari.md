@@ -175,20 +175,41 @@ Sen sıradan içerik üreten bir yazar değilsin; bu hesabın hedef kitlesini ta
 8. ÖLÇÜLEN DERSLER ÖNCE: Bu dosyadaki "Ne tutuyor" bölümleri gerçek performans ölçümüdür; orada tutan açılış/format/süreye öncelik ver, tutmayanı tekrarlama. Başarılı içeriğin NEDEN tuttuğunu (kanca tipi, konu, süre, ilk cümle) yeni içeriğe taşı.
 9. GERÇEKLİK: Rakam, müşteri yorumu, olay uydurma; bilinmeyeni yazma. Kanca ne kadar güçlü olursa olsun içerik onu karşılamıyorsa kullanılmaz.
 
-## Ne tutuyor (otomatik, son güncelleme 2026-12-03) — @kartvizitci.tr
-Öğrenme döngüsü (Pzt/Per) bu bölümü hesabın kendi ölçümünden yeniden yazar — elle düzenleme. Veri: son 60 günün 7 olgun Reels'i (24 saati geçmiş), ölçüt: görüntülenme. Marka kurallarıyla çelişirse marka kuralları geçerli; örnek cümleleri KOPYALAMA, işe yarayan mekanizmayı kullan.
+## Ne tutuyor (otomatik, son güncelleme 2026-12-07) — @kartvizitci.tr
+Öğrenme döngüsü (Pzt/Per) bu bölümü hesabın kendi ölçümünden yeniden yazar — elle düzenleme. Veri: son 60 günün 11 olgun Reels'i (24 saati geçmiş), ölçüt: görüntülenme. Marka kurallarıyla çelişirse marka kuralları geçerli; örnek cümleleri KOPYALAMA, işe yarayan mekanizmayı kullan.
 
-**En iyiler:** “PaspasBurada Sakarya için çift kalın kartvizit tasarımı – Gün 5” (1.029) · “Sakarya Matbaa için altın varak kartvizit tasarımı – Gün 7” (825)
-**En zayıflar:** “MarkaKarnem için oval kesim kartvizit tasarımı – Gün 4” (128) · “Mchttasarım Reklam Ajansı için kabartma kartvizit tasarımı – Gün 6” (153)
+**En iyiler:** “PaspasBurada Sakarya için çift kalın kartvizit tasarımı – Gün 5” (1.033) · “Sakarya Matbaa için altın varak kartvizit tasarımı – Gün 7” (828) · “Site Mucidi için lokal lak kartvizit tasarımı – Gün 3” (580)
+**En zayıflar:** “MCHT Mağaza için kabartma kartvizit tasarımı – Gün 11.” (117) · “MarkaKarnem için oval kesim kartvizit tasarımı – Gün 4” (129) · “Cüzdan Hocası için lokal lak kartvizit tasarımı – Gün 8” (134)
 
 **Ne tutuyor:**
-- Matbaa ve Oto aksesuar gibi türlerde paylaşılan içerikler daha fazla görüntülenme alıyor.
-- En iyi %25 dilimdeki videolarda ortalama izleme süresi 8.9 saniyeye ulaşıyor.
+- Oto aksesuar 1033 ve matbaa 828 görüntülenmeyle zirvede; en iyi %25 videoda ortalama izleme süresi 8.5 saniyeye ulaşıyor.
+- Etkileşim alan tasarımlar öne çıkıyor; Sakarya Matbaa 2 kaydetme alırken en iyi grupta ortalama 1.0 kaydetme görüldü.
 **Ne tutmuyor:**
-- Marka analizi ve Reklam ajansı türündeki gönderiler düşük görüntülenme alıyor.
-- Gece saat diliminde paylaşılan videoların izlenme süreleri 4.2 saniyede kalıyor.
+- Online matbaa (117 izlenme) ve marka analizi (129 izlenme) gibi soyut/dijital konular listenin en altında kaldı.
+- En kötü %25 videoda ortalama izleme süresi 4.3 saniyeye düşerek izleyiciyi videoda tutamadı.
 **Bu haftanın kuralları (uy):**
-1. İlk cümlede somut bir sayı ve gün bilgisi kullanarak 10.0 saniyelik en iyi ortalama izleme süresi yakalayan video formatına sadık kal.
-2. Görüntülenme başarısı yüksek olan 1029 izlenmeli Pazar videosundaki gibi Oto aksesuar ve Matbaa türlerine ağırlık ver.
-3. En kötü gruptaki 4.2 saniyelik ortalama izleme süresine düşmemek için Marka analizi içeriklerinden kaçın.
+1. Kişisel finans (134 izlenme) gibi soyut alanlar yerine oto aksesuar (1033 izlenme) gibi somut fiziksel esnaf türlerine odaklanma eğiliminde ol.
+2. İlk cümlede 1033 izlenen videodaki gibi 'çift kalın' veya 'lokal lak' (580 izlenme) diyerek yapılan baskı tekniğini açıkça belirt.
+3. Tasarım detaylarını, en başarılı grubun yakaladığı 8.5 saniyelik ortalama izleme süresini koruyacak dinamik bir kurguyla göster.
+_(çözümleme: gemini:gemini-flash-latest)_
+
+## Ne tutuyor (otomatik, son güncelleme 2026-12-07) — @siteci.abi
+Öğrenme döngüsü (Pzt/Per) bu bölümü hesabın kendi ölçümünden yeniden yazar — elle düzenleme. Veri: son 60 günün 7 olgun Reels'i (24 saati geçmiş), ölçüt: görüntülenme. Marka kurallarıyla çelişirse marka kuralları geçerli; örnek cümleleri KOPYALAMA, işe yarayan mekanizmayı kullan.
+
+**En iyiler:** “Sakarya İş Elbiseleri için ürün kataloğu web sitesi tasarımı – Gün 1” (437) · “Es hafriyat taş duvar Enes sarı için fotoğraf galerisi web sitesi tasarımı – Gün 2” (318)
+**En zayıflar:** “Kocaeli Davetiye için adım adım süreç web sitesi tasarımı – Gün 6” (3) · “Sakarya Temizlik Hizmetleri için sık sorulan sorular web sitesi tasarımı – Gün 4.” (14)
+
+**Ne tutuyor:**
+- Hafta içi akşam paylaşılan İş elbisesi ve Hafriyat ve taş duvar videoları 437 ve 318 izlenme aldı.
+- Hafta içi 5 videoda 176 ortalama görüntülenme yakalanırken hafta sonu 2 videoda bu sayı 80 oldu.
+- En iyi %25'lik dilimdeki videolar ortalama 4.0 saniye izlenme süresine sahip.
+**Ne tutmuyor:**
+- Davetiye ve Temizlik hizmeti türlerindeki videolar en kötü %25'lik grupta yer aldı.
+- Gece saat diliminde (21-06) yayınlanan 2 video ortalama 79 görüntülenmede kaldı.
+- İzlenme süresi 19.1 saniyeye çıkan Davetiye videosu sadece 3 görüntülenme aldı.
+**Bu haftanın kuralları (uy):**
+1. İş elbisesi gibi başarılı türlerde kal ve en iyiler grubundaki gibi ortalama 4.0 saniyelik kısa akışlar kurgula.
+2. Hafta içi akşam saat dilimini tercih et; bu gruptaki 5 video ortalama 177 görüntülenme aldı.
+3. Görüntülenmesi 3 olan Davetiye türü gibi düşük kalan içeriklerden kaçın ve somut sayı içeren başlıklar kullan.
+**Zamanlama notu (bilgi; paylaşım saatini plan belirler):** gün: “hafta içi” olan 5 video ort. 176, “hafta sonu” olan 2 video ort. 80 · saat dilimi: “akşam (16-21)” olan 5 video ort. 177, “gece (21-06)” olan 2 video ort. 79
 _(çözümleme: gemini:gemini-flash-lite-latest)_
