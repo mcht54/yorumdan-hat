@@ -64,22 +64,24 @@ Sen sıradan içerik üreten bir yazar değilsin; bu hesabın hedef kitlesini ta
 8. ÖLÇÜLEN DERSLER ÖNCE: Bu dosyadaki "Ne tutuyor" bölümleri gerçek performans ölçümüdür; orada tutan açılış/format/süreye öncelik ver, tutmayanı tekrarlama. Başarılı içeriğin NEDEN tuttuğunu (kanca tipi, konu, süre, ilk cümle) yeni içeriğe taşı.
 9. GERÇEKLİK: Rakam, müşteri yorumu, olay uydurma; bilinmeyeni yazma. Kanca ne kadar güçlü olursa olsun içerik onu karşılamıyorsa kullanılmaz.
 
-## Ne tutuyor (otomatik, son güncelleme 2026-12-03) — @cuzdanhocasi
-Öğrenme döngüsü (Pzt/Per) bu bölümü hesabın kendi ölçümünden yeniden yazar — elle düzenleme. Veri: son 60 günün 12 olgun Reels'i (24 saati geçmiş), ölçüt: görüntülenme. Marka kurallarıyla çelişirse marka kuralları geçerli; örnek cümleleri KOPYALAMA, işe yarayan mekanizmayı kullan.
+## Ne tutuyor (otomatik, son güncelleme 2026-12-07) — @cuzdanhocasi
+Öğrenme döngüsü (Pzt/Per) bu bölümü hesabın kendi ölçümünden yeniden yazar — elle düzenleme. Veri: son 60 günün 23 olgun Reels'i (24 saati geçmiş), ölçüt: görüntülenme. Marka kurallarıyla çelişirse marka kuralları geçerli; örnek cümleleri KOPYALAMA, işe yarayan mekanizmayı kullan.
 
-**En iyiler:** “Asgari ücretli vs 80.000 ₺ maaşlı: Kim yılda daha çok kenara ayırıyor?” (2.120) · “45000 TL maaşa bütçe planı – Bütçe Kliniği Gün 1” (1.389) · “32.000 ₺ maaştan yılda 33.000 ₺ kenara nasıl ayrılır?” (1.320)
-**En zayıflar:** “Bir dışarıdan yemek siparişi alışkanlığının yıllık hesabı: 62.400 ₺” (7) · “Maaşın %43'ü kiraya gidiyorsa bunu izle 👇” (7) · “Ayda 350 ₺ dizi ve müzik aboneliği: yılda 4.200 ₺ ediyor.” (125)
+**En iyiler:** “Asgari ücretli vs 80.000 ₺ maaşlı: Kim yılda daha çok kenara ayırıyor?” (2.128) · “45000 TL maaşa bütçe planı – Bütçe Kliniği Gün 1” (1.398) · “Market atıştırmalığı parası yarıya inse yılda 16.425 ₺ cebinde 👇” (1.364) · “50.000 ₺ maaşlı vs 40.000 ₺ maaşlı: Kim yılda daha çok kenara ayırıyor?” (1.355) · “28.075 ₺ maaş: kira, mutfak, birikim…” (1.346) · “Bir simit ve çay alışkanlığının yıllık hesabı: 21.900 ₺” (1.346)
+**En zayıflar:** “Bir dışarıdan yemek siparişi alışkanlığının yıllık hesabı: 62.400 ₺” (12) · “Maaşın %43'ü kiraya gidiyorsa bunu izle 👇” (14) · “65.000 ₺ maaşlı · ev sahibi vs 65.000 ₺ maaşlı · kirada: Kim yılda daha çok kenara ayırıyo” (16) · “75.000 ₺ maaştan yılda 120.000 ₺ kenara nasıl ayrılır?” (21) · “28.000 ₺ maaş: Bu bütçe yeter mi?” (23) · “Asgari ücretli vs 70.000 ₺ maaşlı: kim yılda daha çok kenara ayırıyor?” (23)
 
 **Ne tutuyor:**
-- Soru ile açılan 5 video ortalama 1.228 görüntülenme alarak düz bilgiye kıyasla öne çıkıyor.
-- Akşam saatlerinde paylaşılan 4 video 1.220 ortalama izlenmeye ulaşıyor.
+- Kapsıma formatındaki 6 video ortalama 832 görüntülenme alarak öne çıkıyor.
+- Orta uzunluktaki (9-15 kelime) ilk cümlelere sahip 15 video ortalama 883 görüntülenme yakalıyor.
+- Akşam saat dilimindeki (16-21) 10 video ortalama 771 görüntülenmeye ulaşıyor.
 **Ne tutmuyor:**
-- Kısa ilk cümleli (≤8 kelime) 3 video ortalama 465 görüntülenmede kalıyor.
-- Hafta sonu paylaşılan 5 video 545 ortalama izlenme alıyor.
+- En kötü %25'lik dilimdeki videolar 20.1 saniye ortalama izlenme süresine sahipken etkileşim alamıyor.
+- Uzun ilk cümleli (16+ kelime) videolar düşük performans gösteriyor.
+- Gece saat diliminde paylaşılan videolar düşük izlenme oranında kalıyor.
 **Bu haftanın kuralları (uy):**
-1. İlk cümlede soru formatını kullanın; soru açılışlı 5 video ortalama 1.228 görüntülenme alıyor.
-2. İlk cümleyi orta uzunlukta (9-15 kelime) tutun; bu uzunluktaki 9 video ortalama 867 görüntülenmeye ulaşıyor.
-3. Kapışma formatını tercih edin; bu formatlı 3 video ortalama 1.188 görüntülenme elde ediyor.
-**Zamanlama notu (bilgi; paylaşım saatini plan belirler):** saat dilimi: “akşam (16-21)” olan 4 video ort. 1.220, “gece (21-06)” olan 3 video ort. 511 · gün: “hafta içi” olan 7 video ort. 924, “hafta sonu” olan 5 video ort. 545
-**Seri önerisi (kod değiştirilmez, plan kullanıcı onayıyla):** “kapisma” (3 video, ort. 1.188) en iyi; “aliskanlik” (5 video, ort. 557) en zayıf → “kapisma” serisine daha çok gün verilebilir.
+1. İlk cümleyi 9-15 kelime aralığında tutarak 15 videoluk orta uzunluk ortalaması olan 883 görüntülenmeyi hedefle.
+2. Kapsıma formatını tercih ederek 6 videoluk seri ortalaması olan 832 görüntülenmeye odaklan.
+3. Videolarda etkileşimi artırmak için en iyiler grubundaki gibi ortalama 5.3 kaydetme getirecek somut veriler kullan.
+**Zamanlama notu (bilgi; paylaşım saatini plan belirler):** saat dilimi: “akşam (16-21)” olan 10 video ort. 771, “gece (21-06)” olan 4 video ort. 394
+**Seri önerisi (kod değiştirilmez, plan kullanıcı onayıyla):** “kapisma” (6 video, ort. 832) en iyi; “butce” (8 video, ort. 537) en zayıf → “kapisma” serisine daha çok gün verilebilir.
 _(çözümleme: gemini:gemini-flash-lite-latest)_
