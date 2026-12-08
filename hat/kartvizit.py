@@ -120,12 +120,20 @@ def yap(firma: dict, s: dict, gun: int, yildiz: dict, is_dir: pathlib.Path, cikt
     kat("kanca", 0, Z["T"], f'<div class="etiket dolu" id="kanca-et"><i></i>{e(et)}</div><div class="balon" id="balon"><div class="avatar"><span>{e((kullanici or firma["firma"])[:1].upper())}</span></div><div><div class="balon-kim">{kimlik}</div><div class="balon-metin">{yorum_m}</div></div>{kalp}</div>', "ust")
     cip = f'<span class="cip" id="c1">{e(firma["sektor"])}</span>' + (f'<span class="cip" id="c2">{e(firma["sehir"])}</span>' if firma.get("sehir") else "")
     kat("firma", Z["T"], Z["F0"], f'<div class="etiket"><i></i>Gün {gun} · Kartvizit</div><div class="baslik" id="fb1">Bugünkü firma:</div><div class="baslik" id="fb2"><b>{e(firma["firma"])}</b></div><div class="cipler">{cip}</div>', "ust")
-    kat("arac-font", Z["F0"], Z["R0"], f'<small>Yazı tipi</small><span id="f-komik" class="komik">Comic Sans MS</span><span id="f-dogru" style="display:none;align-items:center;gap:12px">{e(fad)} <span class="ok">✓</span></span>', "arac", iz=3)
-    kat("damga1", Z["F1"], Z["F2"], "OLMAZ!", "damga", iz=4)
-    yanlis = f"linear-gradient(135deg,{s['yanlis_renk'][0]},{s['yanlis_renk'][1]})"
+    yanlis_akis = s.get("_akis", "yanlis_duzelt") == "yanlis_duzelt"   # 2026-12-09: Comic Sans + yanlış renk esprisi yalnız bu akışta
+    yr = s.get("yanlis_renk") if isinstance(s.get("yanlis_renk"), list) and len(s["yanlis_renk"]) == 2 else ["#ff4fd8", "#8a2be2"]
+    if not yanlis_akis:
+        yr = ["#3a3f4b", "#8b93a3"]   # paletteki ikinci aday sade gri; pembe-mor "yanlış" rengi görünmez
+    if yanlis_akis:
+        kat("arac-font", Z["F0"], Z["R0"], f'<small>Yazı tipi</small><span id="f-komik" class="komik">Comic Sans MS</span><span id="f-dogru" style="display:none;align-items:center;gap:12px">{e(fad)} <span class="ok">✓</span></span>', "arac", iz=3)
+        kat("damga1", Z["F1"], Z["F2"], "OLMAZ!", "damga", iz=4)
+    else:
+        kat("arac-font", Z["F0"], Z["R0"], f'<small>Yazı tipi</small><span id="f-dogru" style="display:flex;align-items:center;gap:12px">{e(fad)} <span class="ok">✓</span></span>', "arac", iz=3)
+    yanlis = f"linear-gradient(135deg,{yr[0]},{yr[1]})"
     dogru = f"linear-gradient(135deg,{renk['ana']} 50%,{renk['vurgu']} 50%)"
     kat("arac-renk", Z["R0"], Z["P0"], f'<small>Renk</small><div class="renkler"><i style="background:#2f6fe4"></i><i style="background:{yanlis}"></i><i style="background:#f4c430"></i><i style="background:{dogru}"></i><div class="halka" id="halka"></div></div>', "arac", iz=3)
-    kat("damga2", Z["R1"], Z["R2"], "YOK ARTIK!", "damga", iz=4)
+    if yanlis_akis:
+        kat("damga2", Z["R1"], Z["R2"], "YOK ARTIK!", "damga", iz=4)
     kat("arac-perdah", Z["P0"], Z["A0"], f'<small>Perdah</small>{e(perdah_ad.capitalize())} <span class="ok">✓</span>', "arac", iz=3)
     kat("arac-arka", Z["A0"], Z["M0"], f'<small>Arka yüz</small>{"Instagram + karekod" if qr else "İletişim"} <span class="ok">✓</span>', "arac", iz=3)
     kat("hazir", Z["M0"], C, f'<div class="etiket"><i></i>{e(perdah_ad.capitalize())} · 85×55 mm</div><div class="baslik" id="hzb">Baskıya <b>hazır!</b></div><div class="not">Vitrin tasarımı · firma isterse satın alabilir</div>', "ust")
@@ -145,20 +153,22 @@ def yap(firma: dict, s: dict, gun: int, yildiz: dict, is_dir: pathlib.Path, cikt
     for i, (t0, d, p) in enumerate(alt):
         kat(f"y{i:02d}", t0, t0 + d, kelime_html(t0, d, p), "yazi", iz=20 + i % 2)
     giris = [["#balon", "salla", 0.55], ["#kanca-et", "zipla", 0.05], ["#fb1", "yukari", Z["T"] + 0.4], ["#fb2", "buyuk", Z["T"] + 1.2], ["#c1", "zipla", Z["T"] + 1.8], ["#c2", "zipla", Z["T"] + 2.1],
-             ["#arac-font", "dus", Z["F0"] + 0.05], ["#damga1", "damga", Z["F1"]], ["#f-komik", "gizle", Z["F2"]], ["#f-dogru", "goster", Z["F2"]],
-             ["#arac-renk", "dus", Z["R0"] + 0.05], ["#halka", "halka", Z["R1"], 76], ["#damga2", "damga", Z["R1"]], ["#halka", "halka", Z["R2"], 228],
+             ["#arac-font", "dus", Z["F0"] + 0.05], *([["#damga1", "damga", Z["F1"]], ["#f-komik", "gizle", Z["F2"]], ["#f-dogru", "goster", Z["F2"]]] if yanlis_akis else []),
+             ["#arac-renk", "dus", Z["R0"] + 0.05],
+             *([["#halka", "halka", Z["R1"], 76], ["#damga2", "damga", Z["R1"]], ["#halka", "halka", Z["R2"], 228]] if yanlis_akis
+               else [["#halka", "halka", Z["R1"], 0], ["#halka", "halka", Z["R2"], 228]]),
              ["#arac-perdah", "dus", Z["P0"] + 0.05], ["#arac-arka", "dus", Z["A0"] + 0.05], ["#hzb", "buyuk", Z["M0"] + 0.1],
              ["#hg1", "yukari", C + 0.05], ["#hg2", "buyuk", C + 1.55], ["#cta-panel", "panel", C], ["#cta-logo", "solgun", C + 1.0], ["#cb1", "yukari", C + 2.6], ["#cb2", "buyuk", C + 3.66],
              ["#yorum-kutu", "dus", C + 4.3], ["#okb", "zipzip", C + 4.7], ["#cta-not", "solgun", C + 6.75]] + kalpler + [[f"#y{i:02d} span", "pop", t0] for i, (t0, _, _) in enumerate(alt)]
     flaslar = [[0.55, 0.45], [Z["T"], 0.3], [Z["F0"], 0.3], [Z["R2"], 0.3], [Z["P0"], 0.35], [Z["A0"], 0.25], [Z["M0"], 0.7], [C, 0.3]]
     V = {"Z": Z, "firma": firma["firma"], "sektor": firma["sektor"], "slogan": s.get("slogan") or "", "monogram": monogram(firma["firma"]),
-         "font_stil": s.get("font_stil", "modern"), "perdah": yildiz["kod"], "duzen": duzen_kod, "arka_mod": arka_mod, "rozet": rozet_kod, "motif": motif_kod, "renk": renk, "yanlis_renk": s["yanlis_renk"],
+         "font_stil": s.get("font_stil", "modern"), "perdah": yildiz["kod"], "duzen": duzen_kod, "arka_mod": arka_mod, "rozet": rozet_kod, "motif": motif_kod, "renk": renk, "yanlis_renk": yr, "yanlis": yanlis_akis,
          "arka_satirlar": satirlar, "qr": qr, "flaslar": flaslar, "giris": giris}
     L = [x.replace('class="clip damga"', 'class="clip damga" data-layout-allow-occlusion') for x in L]   # flaş anında kasıtlı örtüşme
     proje = hazirla("kartvizit", is_dir, {"SURE": f"{SON:.2f}", "KATMANLAR": "\n".join(L), "VERI": json.dumps(V, ensure_ascii=False)})
     ham = is_dir / "ham.mp4"
     render(proje, ham)
-    sfx = [("vurus", 0.55, .55), ("vuus", Z["T"] - 0.05, .5), ("vuus", Z["F0"] - 0.05, .5), ("vurus", Z["F1"], .55), ("vurus", Z["R1"], .55),
+    sfx = [("vurus", 0.55, .55), ("vuus", Z["T"] - 0.05, .5), ("vuus", Z["F0"] - 0.05, .5), *([("vurus", Z["F1"], .55), ("vurus", Z["R1"], .55)] if yanlis_akis else []),
            ("vuus", Z["R2"] - 0.05, .5), ("vurus", Z["P0"], .6), ("vuus", Z["A0"], .5), ("vurus", Z["M0"], .6), ("vuus", C - 0.05, .5)]
     miks(ham, wav, sfx, SON, cikti, proje / "assets")
     gunluk(f"kartvizit bölümü hazır: {cikti} ({SON:.1f} sn, benzerlik {benz:.2f}, düzen {duzen_kod}/{arka_mod}, rozet {rozet_kod}, desen {motif_kod})")

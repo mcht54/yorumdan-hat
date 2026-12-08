@@ -81,10 +81,36 @@ class OrnekFirmaDurustlugu(unittest.TestCase):
         import senaryo
         f = {"firma": "L", "sektor": "D", "kaynak": "yedek"}
         self.assertTrue(any("örnek firma" in x for x in senaryo.denetle("kartvizit", {"kanca": "Bugün yorumlardan bir dönerci geldi!"}, f)))
-        self.assertFalse(any("örnek firma" in x for x in senaryo.denetle("kartvizit", {"kanca": "Bugünün örnek firması!", "soru": "Yorumlara yaz",
+        self.assertFalse(any("örnek firma" in x for x in senaryo.denetle("kartvizit", {"kanca": "Lezzet Durağı'na vitrin kartı!", "soru": "Yorumlara yaz",
                                                                                       "etiketler": ["#yorumdantasarım"]}, f)))
         self.assertFalse(any("örnek firma" in x for x in senaryo.denetle("kartvizit", {"kanca": "Bugün yorumlardan bir dönerci geldi!"},
                                                                          {**f, "kaynak": "yorum"})))
+
+    def test_cesitlilik_denetimi(self):   # 2026-12-09: "Bugün…" açılışı, tekrar eden kalıp, akış dışı yanlış esprisi
+        import senaryo
+        f = {"firma": "Lezzet Durağı", "sektor": "Dönerci", "kaynak": "yedek"}
+        d = senaryo.denetle("kartvizit", {"kanca": "Bugünün örnek firması bir dönerci: Lezzet Durağı!", "tanitim": "Kahvemizi koyduk.", "_akis": "neden_bu",
+                                          "font": ["Yazı tipi.", "Comic Sans koymadık."]}, f)
+        self.assertTrue(any("Bugün" in x for x in d))
+        self.assertTrue(any("kahvemiz" in x for x in d))
+        self.assertTrue(any("yanlış seçim" in x for x in d))
+        d2 = senaryo.denetle("kartvizit", {"kanca": "Usta, bu döner kaça?", "tanitim": "Hep aynı soru.", "_akis": "neden_bu"}, f)
+        self.assertTrue(any("firma adı" in x for x in d2))
+        d3 = senaryo.denetle("kartvizit", {"kanca": "Bu kartın köşesi neden yuvarlak?", "tanitim": "Cevap Lezzet Durağı'nda.", "_akis": "yanlis_duzelt",
+                                           "font": ["Yazı tipi.", "Comic Sans mı? Olmaz."]}, f)
+        self.assertFalse(any(("Bugün" in x or "yanlış seçim" in x or "firma adı" in x) for x in d3))
+
+    def test_akis_ve_kapanis_secimi(self):
+        import senaryo
+        for tur in ("kartvizit", "web"):
+            ak = [senaryo.akis_sec(tur) for _ in range(400)]
+            self.assertLess(ak.count("yanlis_duzelt") / len(ak), 0.4)
+            self.assertGreaterEqual(len(set(ak)), 4)
+            for a in senaryo.AKIS[tur]:
+                self.assertNotIn("@", senaryo.sema(tur, a).replace("#yorumdantasarım", ""))
+            k = senaryo.kapanis_sec(tur)
+            self.assertIn(k, senaryo.KAPANIS_VARYANT[tur])
+            self.assertEqual(senaryo._metinler(tur, {"kanca": "x", "_kapanis": k})[-1], ("kapanis", k))
 
     def test_para_yedek_aciklama_durust(self):
         import butce

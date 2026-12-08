@@ -115,8 +115,10 @@ def yap(firma: dict, s: dict, gun: int, yildiz: dict, is_dir: pathlib.Path, cikt
     kat("kanca", 0, Z["T"], f'<div class="etiket dolu" id="kanca-et"><i></i>{e(et)}</div><div class="balon" id="balon"><div class="avatar"><span>{e((kullanici or firma["firma"])[:1].upper())}</span></div><div><div class="balon-kim">{kimlik}</div><div class="balon-metin">{yorum_m}</div></div>{kalp}</div>', "ust")
     cip = f'<span class="cip" id="c1">{e(firma["sektor"])}</span>' + (f'<span class="cip" id="c2">{e(firma["sehir"])}</span>' if firma.get("sehir") else "")
     kat("firma", Z["T"], Z["K0"], f'<div class="etiket"><i></i>Gün {gun} · Web sitesi</div><div class="baslik" id="fb1">Bugünkü firma:</div><div class="baslik" id="fb2"><b>{e(firma["firma"])}</b></div><div class="cipler">{cip}</div>', "ust")
+    yanlis_akis = s.get("_akis", "yanlis_duzelt") == "yanlis_duzelt"   # 2026-12-09: yanlış fotoğraf esprisi yalnız bu akışta
     kat("arac-kapak", Z["K0"], Z["I0"], '<small>Kapak fotoğrafı</small><span id="k-hazir">Hazır görsel ▾</span><span id="k-dogru" style="display:none;align-items:center;gap:12px">Uygun fotoğraf <span class="ok">✓</span></span>', "arac", iz=3)
-    kat("damga1", Z["K1"] + 0.4, min(Z["K2"], Z["K1"] + 2.4), "YANLIŞ DOSYA!", "damga", "top:860px;font-size:80px", iz=4)
+    if yanlis_akis:
+        kat("damga1", Z["K1"] + 0.4, min(Z["K2"], Z["K1"] + 2.4), "YANLIŞ DOSYA!", "damga", "top:860px;font-size:80px", iz=4)
     kat("arac-icerik", Z["I0"], Z["O0"], f'<small>İçerik</small>{len(ku["kart"]) or ""} hizmet kartı <span class="ok">✓</span>', "arac", iz=3)
     kat("arac-oz", Z["O0"], Z["CI"], f'<small>Özellik</small>{e(yildiz.get("cip") or yildiz["ad"])} <span class="ok">✓</span>', "arac", iz=3)
     kat("arac-cihaz", Z["CI"], Z["H"], '<span id="cz1">Telefon <span class="ok">✓</span></span><span id="cz2">Bilgisayar <span class="ok">✓</span></span>', "arac", iz=3)
@@ -140,21 +142,21 @@ def yap(firma: dict, s: dict, gun: int, yildiz: dict, is_dir: pathlib.Path, cikt
         kat(f"y{i:02d}", t0, t0 + d, kelime_html(t0, d, p), "yazi", "", iz=20 + i % 2)
     L = [x.replace('class="clip damga"', 'class="clip damga" data-layout-allow-occlusion') for x in L]
     giris = [["#balon", "salla", 0.45], ["#kanca-et", "zipla", 0.05], ["#fb1", "yukari", Z["T"] + 0.4], ["#fb2", "buyuk", Z["T"] + 1.2], ["#c1", "zipla", Z["T"] + 1.8], ["#c2", "zipla", Z["T"] + 2.1],
-             ["#arac-kapak", "dus", Z["K0"] + 0.05], ["#damga1", "damga", Z["K1"] + 0.4], ["#k-hazir", "gizle", Z["K2"]], ["#k-dogru", "goster", Z["K2"]],
+             ["#arac-kapak", "dus", Z["K0"] + 0.05], *([["#damga1", "damga", Z["K1"] + 0.4], ["#k-hazir", "gizle", Z["K2"]], ["#k-dogru", "goster", Z["K2"]]] if yanlis_akis else [["#k-hazir", "gizle", Z["K1"]], ["#k-dogru", "goster", Z["K1"]]]),
              ["#arac-icerik", "dus", Z["I0"] + 0.05], ["#arac-oz", "dus", Z["O0"] + 0.05], ["#arac-cihaz", "dus", Z["CI"] + 0.05], ["#hzb", "buyuk", Z["H"] + 0.1]] + \
             [[f"#oz{i}", "zipla", Z["H"] + 0.35 + 0.22 * i] for i in range(len(ozl))] + \
             [["#hg1", "yukari", C + 0.05], ["#hg2", "buyuk", C + 1.55], ["#cta-panel", "panel", C], ["#cta-logo", "solgun", C + 1.0], ["#cb1", "yukari", C + 2.6], ["#cb2", "buyuk", C + 3.66],
              ["#yorum-kutu", "dus", C + 4.3], ["#okb", "zipzip", C + 4.7], ["#cta-not", "solgun", C + 6.75]] + kalpler + [[f"#y{i:02d} span", "pop", t0] for i, (t0, _, _) in enumerate(alt)]
     flaslar = [[0.45, 0.45], [0.85, 0.35], [Z["T"], 0.3], [Z["K0"], 0.3], [Z["K2"], 0.3], [Z["I0"], 0.2], [Z["O0"], 0.25], [Z["CI"], 0.35], [Z["H"], 0.5], [C, 0.3]]
     V = {"Z": Z, "firma": firma["firma"], "kutu": V_kutu, "hizmet_sy": min(son_sy, max(0, hiz["y"] - 80)),
-         "ozellik": {"sy": min(son_sy, max(0, oz["y"] - 60)), "rect": {"x": oz["x"], "y": oz["y"], "w": oz["w"], "h": oz["h"]}}, "flaslar": flaslar, "giris": giris}
+         "ozellik": {"sy": min(son_sy, max(0, oz["y"] - 60)), "rect": {"x": oz["x"], "y": oz["y"], "w": oz["w"], "h": oz["h"]}}, "flaslar": flaslar, "giris": giris, "yanlis": yanlis_akis}
     proje = hazirla("web", is_dir, {"SURE": f"{SON:.2f}", "KATMANLAR": "\n".join(L), "VERI": json.dumps(V, ensure_ascii=False)},
                     {"masa-tam.png": site / "masa-tam.png", "masa-taban.png": site / "masa-taban.png", "mobil.png": site / "mobil.png", "yanlis.jpg": site / "yanlis.jpg"})
     ham = is_dir / "ham.mp4"
     # 2026-12-04: web render GitHub koşucusunda her gün 28-35 dk sürüyor (takılma değil yavaşlık); 35 dk sınır kıl payıydı → 50 dk
     render(proje, ham, zaman_asimi=3000)
-    sfx = [("vurus", 0.45, .55), ("vurus", 0.85, .45), ("vuus", Z["T"] - 0.05, .5), ("vuus", Z["K0"] - 0.05, .5), ("vurus", Z["K1"] + 0.4, .55),
-           ("vuus", Z["K2"] - 0.05, .5), ("vuus", Z["I0"], .45), ("vurus", Z["O0"] + 0.9, .5), ("vuus", Z["CI"], .55), ("vurus", Z["H"], .55), ("vuus", C - 0.05, .5)]
+    sfx = [("vurus", 0.45, .55), ("vurus", 0.85, .45), ("vuus", Z["T"] - 0.05, .5), ("vuus", Z["K0"] - 0.05, .5), *([("vurus", Z["K1"] + 0.4, .55), ("vuus", Z["K2"] - 0.05, .5)] if yanlis_akis else [("vuus", Z["K1"] - 0.05, .5)]),
+           ("vuus", Z["I0"], .45), ("vurus", Z["O0"] + 0.9, .5), ("vuus", Z["CI"], .55), ("vurus", Z["H"], .55), ("vuus", C - 0.05, .5)]
     miks(ham, wav, sfx, SON, cikti, proje / "assets")
     gunluk(f"web bölümü hazır: {cikti} ({SON:.1f} sn, benzerlik {benz:.2f})")
     return {"sure": SON, "benzerlik": benz, "Z": Z, "fotolar": bilgi.get("fotolar", []), "tema": bilgi["tema"], "varyant": varyant, "yama": bilgi.get("yama")}

@@ -368,7 +368,7 @@ def bolum(tur: str, deneme: bool, bicim: str = "butce") -> dict | None:
         return None
     (cikti.with_suffix(".txt")).write_text(metin)
     kayit_satir = {"gun": gun, "tarih": tarih, "firma": firma["firma"], "sektor": firma["sektor"], "yildiz": yil["kod"], "video": str(cikti),
-                   "duzen": r.get("duzen"), "arka_mod": r.get("arka_mod"), "rozet": r.get("rozet"), "motif": r.get("motif"), "varyant": r.get("varyant"), "senaryo_kaynak": s.get("_kaynak"), "kaynak": firma["kaynak"], "kullanici": firma.get("kullanici"), "medya_id": None}
+                   "duzen": r.get("duzen"), "arka_mod": r.get("arka_mod"), "rozet": r.get("rozet"), "motif": r.get("motif"), "varyant": r.get("varyant"), "senaryo_kaynak": s.get("_kaynak"), "akis": s.get("_akis"), "acilis": s.get("_acilis"), "kaynak": firma["kaynak"], "kullanici": firma.get("kullanici"), "medya_id": None}
     if canli:
         ig = Instagram(tur)
         ortaklar = list(h.get("ortak", []))
@@ -395,10 +395,13 @@ def bolum(tur: str, deneme: bool, bicim: str = "butce") -> dict | None:
             sec.yedek_kullanildi(tur, firma["firma"])
     if s.get("_mizah"):
         mz = oku(f"{tur}-son-mizah.json", []); mz.append(s["_mizah"]); yaz(f"{tur}-son-mizah.json", mz[-10:])
+    for alan, dosya in (("_akis", "son-akis"), ("_acilis", "son-acilis"), ("_kapanis", "son-kapanis")):   # 2026-12-09 çeşitlilik hafızası
+        if s.get(alan):
+            hz = oku(f"{tur}-{dosya}.json", []); hz.append(s[alan]); yaz(f"{tur}-{dosya}.json", hz[-10:])
     kc = oku(f"{tur}-son-kancalar.json", []); kc.append(str(s.get("kanca") or "")[:140]); yaz(f"{tur}-son-kancalar.json", kc[-20:])  # içerik stratejisti kural 7
     try:   # yayından sonra: hafıza kaydı yayını asla "HATA"ya çevirmesin (2026-12-03 font[1] liste geldi → TypeError)
         duz = lambda x: " ".join(map(str, x)) if isinstance(x, (list, tuple)) else str(x)  # noqa: E731
-        parca = (s.get("tanitim"), *(s.get("font") or s.get("kapak") or [])[1:2], *(s.get("perdah") or s.get("ozellik") or [])[1:2])
+        parca = (s.get("tanitim"), *(s.get("font") or s.get("kapak") or [])[1:2], *(s.get("renk") or [])[1:2], *(s.get("perdah") or s.get("ozellik") or [])[1:2])
         es = oku(f"{tur}-son-espriler.json", []); es.append(" | ".join(duz(x) for x in parca if x)); yaz(f"{tur}-son-espriler.json", es[-20:])
     except Exception as e:  # noqa: BLE001
         gunluk(f"{tur}: espri hafızası yazılamadı: {e}")

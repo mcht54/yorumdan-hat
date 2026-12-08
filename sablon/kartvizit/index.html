@@ -274,13 +274,14 @@
         mX.fillStyle = "#000"; mX.fillRect(0, 0, TW, TH); logoCiz(mX, 1, "#fff", "#fff", true);
 
         var sonOn = "";
+        var YANLIS = V.yanlis !== false;   // akış yanlis_duzelt değilse yanlış font/renk sahnesi atlanır
         function onCizT(t) {
           var A = t < Z.T ? "teaser" : t < Z.F0 ? "bos" : t < Z.P0 + 0.1 ? "c" + Math.round(t * 30) : "son";
           if (A === sonOn) return; sonOn = A;
           var x = onX; x.textBaseline = "middle";
           if (A === "teaser" || A === "son") finalCiz(x, 1, 1, 1, t);
           else if (A === "bos") zemin(x, "#f7f6f2");
-          else if (t < Z.F2 + 0.35) {   // Comic Sans: yazılır → seçilir → silinir
+          else if (YANLIS && t < Z.F2 + 0.35) {   // Comic Sans: yazılır → seçilir → silinir (yalnız yanlis_duzelt akışında)
             zemin(x, "#f7f6f2"); x.fillStyle = "#1a1a1a"; x.font = "700 " + Math.min(190, Math.floor(1500 / Math.max(6, V.firma.length) * 1.7)) + "px KomikSans";
             var n = V.firma.length, caret = true;
             if (t < Z.F1) n = Math.floor(aral(t, Z.F0 + 0.25, Math.min(Z.F1, Z.F0 + 1.2)) * (V.firma.length + 0.99));
@@ -288,17 +289,19 @@
             else n = Math.max(0, V.firma.length - Math.floor(aral(t, Z.F2, Z.F2 + 0.35) * (V.firma.length + 1)));
             x.textBaseline = "middle"; yaz(x, V.firma, n, TW / 2, TH / 2, "center", caret, t);
             if (t >= Z.F1 && t < Z.F2) { var w = Math.min(1500, x.measureText(V.firma).width + 80); secim(x, (TW - w) / 2, TH / 2 - 150, w, 300); imlec(x, (TW + w) / 2 + 20, TH / 2 + 170, false); }
-          } else if (t < Z.R1) {      // logo kalemle çizilir (doğru yazı tipiyle)
-            zemin(x, "#f7f6f2"); var lp = cik(aral(t, Z.F2 + 0.35, Math.min(Z.R0, Z.F2 + 1.4)));
+          } else if (t < (YANLIS ? Z.R1 : Z.R2)) {      // logo kalemle çizilir (doğru yazı tipiyle)
+            var LB = YANLIS ? Z.F2 + 0.35 : Z.F0 + 0.25;
+            zemin(x, "#f7f6f2"); var lp = cik(aral(t, LB, Math.min(Z.R0, LB + 1.4)));
             logoCiz(x, lp, "#14161c", VUR, false);
             if (lp < 1) imlec(x, DL.x0 + (TW - DL.x0) * lp, DL.ky, true); else if (t > Z.R0) { secim(x, DL.sec[0], DL.sec[1], DL.sec[2], DL.sec[3]); imlec(x, DL.sec[0] + DL.sec[2] - 20, DL.sec[1] + DL.sec[3] + 30, false); }
-          } else if (t < Z.R2) {      // yanlış renk kovası
+          } else if (YANLIS && t < Z.R2) {      // yanlış renk kovası
             zemin(x, "#f7f6f2"); logoCiz(x, 1, "#14161c", VUR, false);
             var r1 = 2100 * cik(aral(t, Z.R1, Z.R1 + 0.6));
             daire(x, 1350, 260, r1, function () { var g = x.createLinearGradient(0, 0, TW, TH); g.addColorStop(0, V.yanlis_renk[0]); g.addColorStop(1, V.yanlis_renk[1]); x.fillStyle = g; x.fillRect(0, 0, TW, TH); x.drawImage(kagit, 0, 0); logoCiz(x, 1, "#fff", "#fff", false); });
             if (t < Z.R1 + 0.6) imlec(x, 1350, 260, false);
           } else {                     // doğru renk: kova → logo → şerit → slogan
-            var g2 = x.createLinearGradient(0, 0, TW, TH); g2.addColorStop(0, V.yanlis_renk[0]); g2.addColorStop(1, V.yanlis_renk[1]); x.fillStyle = g2; x.fillRect(0, 0, TW, TH); logoCiz(x, 1, "#fff", "#fff", false);
+            if (YANLIS) { var g2 = x.createLinearGradient(0, 0, TW, TH); g2.addColorStop(0, V.yanlis_renk[0]); g2.addColorStop(1, V.yanlis_renk[1]); x.fillStyle = g2; x.fillRect(0, 0, TW, TH); logoCiz(x, 1, "#fff", "#fff", false); }
+            else { zemin(x, "#f7f6f2"); logoCiz(x, 1, "#14161c", VUR, false); }
             var r2 = 2100 * cik(aral(t, Z.R2, Z.R2 + 0.6)), lp2 = cik(aral(t, Z.R2 + 0.65, Z.R2 + 1.3)), sr = cik(aral(t, Z.R2 + 1.3, Z.R2 + 1.6)), sl = aral(t, Z.R2 + 1.55, Z.R2 + 2.2);
             daire(x, 260, 860, r2, function () { finalCiz(x, lp2, sr, sl, t); });
             if (t < Z.R2 + 0.6) imlec(x, 260, 860, false); else if (lp2 < 1) imlec(x, DL.x0 + (TW - DL.x0) * lp2, DL.ky, true);
@@ -394,7 +397,7 @@
         // ---------- zaman → durum ----------
         var MASA = { x: 0, y: KT0 / 2, z: 0.1, rx: 0, ry: 0, rz: 0 };
         var USTTEN = { x: 0.02, y: 12.2, z: 5.6, hx: 0.02, hy: 0, hz: 0.75 };
-        var VURUSLAR = [Z.F1, Z.R1, Z.R2, Z.P0];
+        var VURUSLAR = YANLIS ? [Z.F1, Z.R1, Z.R2, Z.P0] : [Z.R2, Z.P0];
         function durum(t) {
           var k, a = Object.assign({}, MASA), b = null, once = true;
           if (t < Z.T) {

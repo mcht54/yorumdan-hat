@@ -6,7 +6,7 @@ Kaynak: arastirma/viral-arastirma.md (2026-11-25) + Mücahit'in geri bildirimler
 1. İlk cümlede firma adını ve sektörünü söyle; ilk 3 saniyede merak uyandır.
 2. Videonun toplamı 30–40 saniye, anlatım 55–85 kelime olsun (ölçüm: uzun videoları izleyiciler 2–3 sn'de bırakıyor).
 3. Firmayla, fiyatıyla, eski tasarımıyla ya da müşterisiyle asla dalga geçme; şakayı kendimize ya da sektörün sevimli gerçeğine yap.
-4. Videoda en az 4-5 espri olsun (tanıtım, yazı tipi, renk/fotoğraf, perdah/özellik, kapanış geri dönüşü); her espri bir tasarım kararını açıklasın. (2026-11-25 Mücahit: "esprileri azaltma")
+4. Videoda üç-dört espri olsun; her espri bir tasarım kararını açıklasın, sonda açılışa geri dönen bir cümle olsun. (2026-11-25 "esprileri azaltma"; 2026-12-09 "hep aynı espriler" → sayı değil çeşitlilik önemli)
 5. Açılıştaki espriyi son 5 saniyede geri getir.
 6. Her bölümde tek bir yıldız özellik seç (kartvizitte bir perdah, sitede bir özellik) ve onu bir "açılış anı" olarak anlat.
 7. Son 7 bölümde kullanılan perdahı ya da özelliği tekrar seçme.
@@ -19,7 +19,7 @@ Kaynak: arastirma/viral-arastirma.md (2026-11-25) + Mücahit'in geri bildirimler
 14. Sıcak bir mahalle esnafı tonunda konuş; argo ve "kanka" kullanma.
 15. Cümleleri kısa tut, en fazla 9 kelime; TTS'in rahat okuyacağı noktalama kullan.
 16. "Mchttasarım"ı anlatımda "Me Ce He Te Tasarım" okunuşuyla yaz.
-17. Kapanışı yazma; kod sabit kapanışı kendisi ekler ("Her gün yeni bir firma, yeni bir tasarım… en çok beğeni alan kazanır").
+17. Kapanışı yazma; kod her bölümde dönen kapanış cümlelerinden birini kendisi ekler (hepsi "yorumlara firma adı + sektör, en çok beğeni alan kazanır" mekaniğini taşır).
 18. Kapanışa "beğen", "paylaş", "etiketle", "takip et" isteği ekleme.
 19. Bölüm numarasını ("Gün 12") ve seçilen yorumu ilk karenin yazısı olarak ver.
 20. Tasarımın vitrin ve konsept olduğunu ima et; firmanın onayladığını ya da satın aldığını söyleme.
@@ -33,7 +33,7 @@ Kaynak: arastirma/viral-arastirma.md (2026-11-25) + Mücahit'in geri bildirimler
 - Espriler insan gibi düşünülmüş olsun: izleyeni tebessüm ettirsin ve sıcaklık kazandırsın. Zorlama, "yapay zekâ yazmış" hissi veren espri yok.
 - Konuşma ve mizah tasarım sürecini anlatsın: her espri ekranda yapılan bir tasarım hamlesine bağlı olsun (yazı tipi, renk, perdah, fotoğraf, özellik).
 - Marka adı yazıda "Mchttasarım Reklam Ajansı", okunuşta "Me-Ce-He-Te Tasarım".
-- Kapanış sabittir; kod ekler, sen yazma.
+- Kapanışı kod ekler (dönüşümlü), sen yazma.
 - Her bölüm farklı dursun: perdah (kartvizit) ya da Site Mucidi özelliği (web) her gün değişir; aynı espri kalıbını üst üste kullanma.
 
 ## Mizah ilkeleri
@@ -63,7 +63,6 @@ Kaynak: arastirma/viral-arastirma.md (2026-11-25) + Mücahit'in geri bildirimler
 14. **Oto galeri:** "Kart sıfır kilometre; boyasız, değişensiz, tramer kaydı yok."
 15. **Çiçekçi:** "Kartviziti kokulu yapamadık ama renklerini görünce burnunuz kendiliğinden kokladı sanacak."
 16. **Fırın (ek):** "Sabah beşte çıkan ilk ekmek kadar sıcak bir site; tek fark, bu bayatlamıyor."
-17. **Matbaa kendine takılma (ek):** "Biz matbaacıyız; kâğıdı görünce heyecanlanan nadir insanlardanız."
 18. **Web, her sektör (ek):** "WhatsApp butonunu koyduk; artık 'abi numaranızı bulamadım' diyen kalmadı, sadece 'abi neredesiniz' diyen kaldı. Ona da harita koyduk."
 
 ## Tabular
@@ -85,8 +84,8 @@ Kaynak: arastirma/viral-arastirma.md (2026-11-25) + Mücahit'in geri bildirimler
 
 ## Büyüme kuralları (2026-11-25 ölçüm sonrası)
 Panel hesaplarının ölçümü: Reels'ler ortalama 2–3 sn izlenip geçiliyor, kaydetme ve paylaşma neredeyse sıfır; videolar Instagram'ın ilk ~1.000 kişilik deneme havuzunda kalıyor. Bu yüzden:
-- **İlk cümle = merak + sonuç.** Selam, tanıtım, "bugün" ile başlama. İlk cümlede firmayı ve gerilimi ver: "Bir dönerci yorum yazdı, ona kartvizit çizdik ama bir sorun var." / "Kırk bir beğeni aldı, şimdi Siteci Abi'nin işi zor."
-- **Her 5–6 saniyede bir küçük sürpriz.** Yanlış renk, yanlış foto, ters giden bir an; izleyici "sonra ne olacak" desin.
+- **İlk cümle = merak + sonuç.** Selam, tanıtım, "bugün" ile başlama ("Bugünün örnek firması…" YASAK). İlk cümlede firmayı ve gerilimi ver: "Bir dönerci yorum yazdı, ona kartvizit çizdik ama bir sorun var." / "Kırk bir beğeni aldı, şimdi Siteci Abi'nin işi zor."
+- **Her 5–6 saniyede bir küçük sürpriz.** Bir gerekçe, bir müşteri cümlesi, iki adaydan birinin elenmesi, esnafın beklenmedik isteği; izleyici "sonra ne olacak" desin.
 - **Sonu izletecek bir soru bırak.** Ortalarda "En sonda kartın arkasına bakın" gibi bir vaat ver ve sonda karşıla.
 - **Paylaştıracak an.** Esnafın kendini göreceği bir durum söyle ("Her esnafın kartvizitinde telefonu silik yazar ya…"); insanlar bunu arkadaşına gönderir.
 - Reklam dili yok: "profesyonel", "kaliteli", "hemen arayın" gibi kalıplar kullanma.
@@ -94,8 +93,10 @@ Panel hesaplarının ölçümü: Reels'ler ortalama 2–3 sn izlenip geçiliyor,
 ## Mizah çeşitliliği ve bilgi mizahı (2026-11-25, Mücahit: "espri ve bilgi mizahını genişlet, aynı konulara sıkışma, viral olsun")
 Son bölümlerin çoğu aynı kalıptaydı ("şu fontu seçsek dönerci değil noter sanılırdı"). Bu yüzden:
 - **"X yapsak Y sanılırdı / sanırlar" kalıbı YASAK.** "Yanlışlıkla X koyduk, usta uyardı" da üst üste kullanılmaz.
-- Her bölüme sistem **üç farklı mizah türü** verir (bilgi, esnaf repliği, mini sahne, kendine takılma, tatlı abartı, üçleme, kelime oyunu, beklenti kırma). Bunlar SINIR DEĞİL, çeşitlilik içindir: bölümdeki 4-5 espri bu üç türe dağılır, kalanı serbest; art arda iki espri aynı mekanizma olmaz.
-- Yanlış font, yanlış renk ve yanlış fotoğraf ekranda her gün olur, ama **söylenen espri her gün başka bir türden** olur.
+- Her bölüme sistem **üç farklı mizah türü** verir (bilgi, esnaf repliği, mini sahne, tatlı abartı, üçleme, kelime oyunu, beklenti kırma). Bunlar SINIR DEĞİL, çeşitlilik içindir: bölümdeki 4-5 espri bu üç türe dağılır, kalanı serbest; art arda iki espri aynı mekanizma olmaz.
+- **Yanlış font / yanlış renk / yanlış fotoğraf ekranda HER GÜN OLMAZ** (2026-12-09 Mücahit: "girişte sürekli aynı yanlışları yapıp dikkat çektiğini sanıyor"). Sistem her bölüme bir **hikâye akışı** verir: yanlış→doğru (en fazla dört bölümde bir), gerekçe, müşteri gözü, iki aday, esnafın sesi. Akış yanlış→doğru değilse Comic Sans, "yanlışlıkla", "yanlış dosya" geçmez; şablon da yanlış sahnesini çizmez.
+- Sistem her bölüme bir **açılış tipi** verir (sonuç önce, müşteri cümlesi, firma anı, soru, meydan okuma, sektör gözlemi, tersine); son dört bölümde aynı tip gelmez. Kanca son bölümlerle aynı iki kelimeyle başlamaz.
+- Tasarımcının kendine takılması (kahvesi soğudu, çayını aldı, panikledi, kollarını sıvadı) artık kullanılmaz; her bölümde aynıydı.
 - Espri konusu da dönmeli: yemek, aile, mahalle, trafik, hava, maç günü, düğün sezonu, okul servisi, bayram öncesi kalabalık gibi herkesin bildiği gündelik hayattan. Aynı konu (ör. "acıkmak", "kahve soğudu") son 8 bölümde geçtiyse kullanılmaz.
 
 ### Bilgi havuzu (bilgi mizahı yalnız bunlardan; uydurma bilgi ve rakam YOK)
