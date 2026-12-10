@@ -71,24 +71,24 @@ Sen sıradan içerik üreten bir yazar değilsin; bu hesabın hedef kitlesini ta
 13. KAYDET / GÖNDER: Son sahnede tek ve somut çağrı olur: kaydetme ya da belirli bir kişiye gönderme ("Kaydedin, gelin adayına gönderin"). Neden içerikten gelir: liste, rehber ve karşılaştırma kaydedilir; tanıdık ya da komik an gönderilir. "Beğenmeyi unutmayın" ya da tek başına "takip edin" çağrı sayılmaz. Açıklamanın son satırı aynı çağrıyı tekrarlar.
 14. KAPAK: İlk kare profil ızgarasında tek başına anlaşılır: gerçek görüntü + en çok 6 kelimelik başlık. Yazı güvenli alanda kalır (1080x1920'de üst 250 px, alt 400 px, sağ 120 px boş).
 
-## Ne tutuyor (otomatik, son güncelleme 2026-12-07) — @cuzdanhocasi
-Öğrenme döngüsü (Pzt/Per) bu bölümü hesabın kendi ölçümünden yeniden yazar — elle düzenleme. Veri: son 60 günün 23 olgun Reels'i (24 saati geçmiş), ölçüt: görüntülenme. Marka kurallarıyla çelişirse marka kuralları geçerli; örnek cümleleri KOPYALAMA, işe yarayan mekanizmayı kullan.
+## Ne tutuyor (otomatik, son güncelleme 2026-12-10) — @cuzdanhocasi
+Öğrenme döngüsü (Pzt/Per) bu bölümü hesabın kendi ölçümünden yeniden yazar — elle düzenleme. Veri: son 60 günün 32 olgun Reels'i (24 saati geçmiş), ölçüt: görüntülenme. Marka kurallarıyla çelişirse marka kuralları geçerli; örnek cümleleri KOPYALAMA, işe yarayan mekanizmayı kullan.
 
-**En iyiler:** “Asgari ücretli vs 80.000 ₺ maaşlı: Kim yılda daha çok kenara ayırıyor?” (2.128) · “45000 TL maaşa bütçe planı – Bütçe Kliniği Gün 1” (1.398) · “Market atıştırmalığı parası yarıya inse yılda 16.425 ₺ cebinde 👇” (1.364) · “50.000 ₺ maaşlı vs 40.000 ₺ maaşlı: Kim yılda daha çok kenara ayırıyor?” (1.355) · “28.075 ₺ maaş: kira, mutfak, birikim…” (1.346) · “Bir simit ve çay alışkanlığının yıllık hesabı: 21.900 ₺” (1.346)
-**En zayıflar:** “Bir dışarıdan yemek siparişi alışkanlığının yıllık hesabı: 62.400 ₺” (12) · “Maaşın %43'ü kiraya gidiyorsa bunu izle 👇” (14) · “65.000 ₺ maaşlı · ev sahibi vs 65.000 ₺ maaşlı · kirada: Kim yılda daha çok kenara ayırıyo” (16) · “75.000 ₺ maaştan yılda 120.000 ₺ kenara nasıl ayrılır?” (21) · “28.000 ₺ maaş: Bu bütçe yeter mi?” (23) · “Asgari ücretli vs 70.000 ₺ maaşlı: kim yılda daha çok kenara ayırıyor?” (23)
+**En iyiler:** “Asgari ücretli vs 80.000 ₺ maaşlı: Kim yılda daha çok kenara ayırıyor?” (2.135) · “26.000 ₺ maaşla ay sonu gelmiyor.” (1.505) · “45000 TL maaşa bütçe planı – Bütçe Kliniği Gün 1” (1.402) · “Market atıştırmalığı parası yarıya inse yılda 16.425 ₺ cebinde 👇” (1.367) · “50.000 ₺ maaşlı vs 40.000 ₺ maaşlı: Kim yılda daha çok kenara ayırıyor?” (1.357) · “28.075 ₺ maaş: kira, mutfak, birikim…” (1.351) · “Bir simit ve çay alışkanlığının yıllık hesabı: 21.900 ₺” (1.346) · “45.000 ₺ maaşlı vs 45.000 ₺ maaşlı: Kim yılda daha çok kenara ayırıyor?” (1.331)
+**En zayıflar:** “Bir dışarıdan yemek siparişi alışkanlığının yıllık hesabı: 62.400 ₺” (12) · “Maaşın %43'ü kiraya gidiyorsa bunu izle 👇” (14) · “Oyun içi satın alma parası yarıya inse yılda 3.600 ₺ cebinde 👇” (16) · “65.000 ₺ maaşlı · ev sahibi vs 65.000 ₺ maaşlı · kirada: Kim yılda daha çok kenara ayırıyo” (19) · “52.000 ₺ maaş, 18.000 ₺ kira: Bu bütçe yeter mi?” (19) · “Bir online alışveriş kargosu alışkanlığının yıllık hesabı: 8.320 ₺” (23) · “Asgari ücretli vs 70.000 ₺ maaşlı: kim yılda daha çok kenara ayırıyor?” (24) · “28.000 ₺ maaş: Bu bütçe yeter mi?” (25)
 
 **Ne tutuyor:**
-- Kapsıma formatındaki 6 video ortalama 832 görüntülenme alarak öne çıkıyor.
-- Orta uzunluktaki (9-15 kelime) ilk cümlelere sahip 15 video ortalama 883 görüntülenme yakalıyor.
-- Akşam saat dilimindeki (16-21) 10 video ortalama 771 görüntülenmeye ulaşıyor.
+- "dar/iyi" türündeki 2 video ortalama 1.728 izlenmeyle zirveye çıktı; kapışma ve bütçe formatları yüksek ilgi gördü.
+- Akşam saatlerinde paylaşılan 16 video ortalama 749 izlenmeye ulaştı ve zirve video 2.135 izlenme aldı.
+- En iyi %25'lik gruptaki videolar ortalama 4,0 gönderme ve 4,5 kaydetme alarak paylaşımla öne çıktı.
 **Ne tutmuyor:**
-- En kötü %25'lik dilimdeki videolar 20.1 saniye ortalama izlenme süresine sahipken etkileşim alamıyor.
-- Uzun ilk cümleli (16+ kelime) videolar düşük performans gösteriyor.
-- Gece saat diliminde paylaşılan videolar düşük izlenme oranında kalıyor.
+- "iyi" türündeki 3 video ortalama 465 izlenmede kaldı ve bazı bütçe soruları 19 izlenmeye kadar geriledi.
+- En kötü %25'lik videolarda ortalama gönderme 0,0 ve kaydetme 0,0 seviyesinde kalarak etkileşim alamadı.
+- Kancasında somut sayı yer almayan ve yarım kalan "Asgari ücretli · İstanbul vs." videosu 136 izlenmede kaldı.
 **Bu haftanın kuralları (uy):**
-1. İlk cümleyi 9-15 kelime aralığında tutarak 15 videoluk orta uzunluk ortalaması olan 883 görüntülenmeyi hedefle.
-2. Kapsıma formatını tercih ederek 6 videoluk seri ortalaması olan 832 görüntülenmeye odaklan.
-3. Videolarda etkileşimi artırmak için en iyiler grubundaki gibi ortalama 5.3 kaydetme getirecek somut veriler kullan.
-**Zamanlama notu (bilgi; paylaşım saatini plan belirler):** saat dilimi: “akşam (16-21)” olan 10 video ort. 771, “gece (21-06)” olan 4 video ort. 394
-**Seri önerisi (kod değiştirilmez, plan kullanıcı onayıyla):** “kapisma” (6 video, ort. 832) en iyi; “butce” (8 video, ort. 537) en zayıf → “kapisma” serisine daha çok gün verilebilir.
-_(çözümleme: gemini:gemini-flash-lite-latest)_
+1. Kancayı orta uzunlukta (9-15 kelime) net bir soruyla aç: 2.135 izlenen videodaki gibi iki maaşı kıyaslayarak yılda kimin çok biriktireceğini sor.
+2. İlk cümleyi 16+ kelimelik uzun kurmaktan kaçın; en kötü grupta 19 izlenen uzun kanca yerine, en iyi gruptaki gibi kısa (≤8) veya orta kelimeli aç.
+3. İçeriği ortalama 4,0 gönderme getirecek yıllık tasarruf hesabıyla bitir; 1.367 izlenen videodaki gibi "yılda 16.425 ₺ cebinde" diyerek net kazanç sun.
+**Zamanlama notu (bilgi; paylaşım saatini plan belirler):** saat dilimi: “akşam (16-21)” olan 16 video ort. 749, “gece (21-06)” olan 4 video ort. 395
+**Seri önerisi (kod değiştirilmez, plan kullanıcı onayıyla):** “kapisma” (9 video, ort. 721) en iyi; “butce” (11 video, ort. 642) en zayıf → “kapisma” serisine daha çok gün verilebilir.
+_(çözümleme: gemini:gemini-flash-latest)_
