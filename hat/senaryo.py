@@ -234,8 +234,12 @@ def denetle(tur: str, s: dict, firma: dict | None = None) -> list[str]:
     if ik and any(_ilk_iki(x) == ik for x in oku(f"{tur}-son-kancalar.json", [])[-4:]):
         sorun.append(f"kanca son bölümlerden biriyle aynı iki kelimeyle başlıyor ('{ik}'); farklı başla")
     if firma and firma.get("firma"):
+        # 2026-12-12 (Düzelt Ustası): Türkçe büyük/küçük ve boşluk farkı ("MCHTTASARIM", "Mcht Tasarım") eşleşmiyordu → 11.12 taslak
+        def _sade(x: str) -> str:
+            x = str(x).replace("I", "ı").replace("İ", "i").lower().translate(str.maketrans("ıçğöşü", "icgosu"))
+            return re.sub(r"\W+", "", x)
         ad = next((w for w in re.findall(r"\w+", firma["firma"].lower()) if len(w) >= 3), "")
-        if ad and ad not in (str(s.get("kanca") or "") + " " + str(s.get("tanitim") or "")).lower():
+        if ad and _sade(ad) not in _sade(str(s.get("kanca") or "") + " " + str(s.get("tanitim") or "")):
             sorun.append("firma adı kancada ya da tanıtımda geçmiyor")
     if metin.count("!") > 7:
         sorun.append("çok ünlem")
