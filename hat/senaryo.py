@@ -200,6 +200,55 @@ ORNEK_FIRMA_NOTU = ('BU FİRMA YORUMDAN GELMEDİ: vitrin için seçilmiş örnek
 YORUM_IDDIASI = r"yorumlar(?:ımız)?dan (?:bir |gel|seç)|yorumdan (?:gel|seç)|yorum(?:u|unu)? yaz(?:dı|mış)|yorumuyla seç"
 
 
+# 2026-12-14 (Düzelt Ustası): Siteci 14.12 üç denemede "rakam var" / "kapak en az 2 cümle" / 86 kelime ile taslak kaldı.
+# Biçim sorunlarını Gemini'ye bırakmadan kodla onar: rakamları Türkçe yazıya çevir, tek metin gelen çok cümleli alanı listeye böl.
+_BIR = ["", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz"]
+_ON = ["", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan"]
+
+
+def sayi_yazi(n: int) -> str:
+    if n == 0:
+        return "sıfır"
+    if n >= 10 ** 12:
+        return str(n)
+    parca = []
+    for deger, ad in ((10 ** 9, "milyar"), (10 ** 6, "milyon"), (1000, "bin")):
+        k, n = divmod(n, deger)
+        if k:
+            parca.append(ad if (k == 1 and deger == 1000) else f"{sayi_yazi(k)} {ad}")
+    y, n = divmod(n, 100)
+    if y:
+        parca.append(("" if y == 1 else _BIR[y] + " ") + "yüz")
+    o, b = divmod(n, 10)
+    if o:
+        parca.append(_ON[o])
+    if b:
+        parca.append(_BIR[b])
+    return " ".join(parca)
+
+
+def _rakam_yaziya(c: str) -> str:
+    c = re.sub(r"%\s*(\d+)", lambda m: "yüzde " + m.group(1), c)
+    c = re.sub(r"(\d)\.(\d{3})(?!\d)", r"\1\2", c)          # 1.000 → 1000
+    return re.sub(r"\d+", lambda m: sayi_yazi(int(m.group())), c)
+
+
+def onar(tur: str, s: dict) -> dict:
+    for v in (["font", "renk", "perdah", "arka", "maket"] if tur == "kartvizit" else ["kapak", "icerik", "ozellik"]):
+        d = s.get(v)
+        if isinstance(d, str):
+            parca = [x.strip() for x in re.split(r"(?<=[.!?…])\s+", d) if x.strip()]
+            s[v] = parca if len(parca) >= 2 else [d]
+    for v in ["kanca", "tanitim", "kapak", "baslik", "icerik", "ozellik", "cihaz", "hazir",
+              "font", "renk", "perdah", "arka", "maket"]:
+        d = s.get(v)
+        if isinstance(d, str):
+            s[v] = _rakam_yaziya(d)
+        elif isinstance(d, list):
+            s[v] = [_rakam_yaziya(x) if isinstance(x, str) else x for x in d]
+    return s
+
+
 def denetle(tur: str, s: dict, firma: dict | None = None) -> list[str]:
     sorun = []
     if firma is not None and firma.get("kaynak") != "yorum":   # P0 2026-12-01: örnek firma yorumdan gelmiş gibi sunulamaz
@@ -277,7 +326,7 @@ Son bölümlerde kullanılan espriler (konusu da kalıbı da tekrar etmesin): {j
     sistem = kim + " Kısa Reels anlatımı yazarsın. Aşağıdaki kurallara harfiyen uy.\n\n" + kurallar()
     # 2026-12-03 (Düzelt Ustası): Siteci 02.12 son deneme 108 → 93 kelimeyle iki kez denetime takılıp taslak kaldı → 3 deneme
     # ve uzunluk sorununda açık kelime hedefi.
-    for deneme in range(3):
+    for deneme in range(4):   # 2026-12-14: 3 → 4 (biçim onarımı sonrası kalan içerik sorunları için)
         ek = ""
         if deneme:
             ek = f"\nÖnceki denemede sorunlar vardı, düzelt: {sorunlar}"
@@ -290,6 +339,7 @@ Son bölümlerde kullanılan espriler (konusu da kalıbı da tekrar etmesin): {j
         if not isinstance(s, dict):
             sorunlar = ["JSON nesnesi değil"]; continue
         s["_akis"], s["_acilis"], s["_kapanis"] = akis, acilis, kapanis
+        onar(tur, s)
         sorunlar = denetle(tur, s, firma)
         if not sorunlar:
             s["_kaynak"] = "gemini"; s["_mizah"] = mz
