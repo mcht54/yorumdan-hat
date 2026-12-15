@@ -39,12 +39,18 @@ def hazirla(tur: str, is_dir: pathlib.Path, alanlar: dict, ek_varlik: dict | Non
 def render(proje: pathlib.Path, cikti: pathlib.Path, zaman_asimi: int = 2100) -> pathlib.Path:
     env = {**os.environ, "HYPERFRAMES_NO_TELEMETRY": "1", "DO_NOT_TRACK": "1"}
     k = subprocess.run([str(HF), "check", "--json"], cwd=proje, env=env, capture_output=True, text=True, timeout=600)
+    ozet = ""
     try:
-        ok = json.loads(k.stdout).get("ok")
+        d = json.loads(k.stdout)
+        ok = d.get("ok")
+        # 2026-12-15 Düzelt Ustası: stdout'un sonu yalnız audio/_meta bölümünü gösteriyordu; asıl hatalı bulgu kayboluyordu
+        ozet = "; ".join(f"{ad}/{f.get('code')} {f.get('selector')} ↔ {f.get('containerSelector') or ''} t={f.get('time')} {str(f.get('text') or f.get('message') or '')[:60]}"
+                         for ad, b in d.items() if isinstance(b, dict) and b.get("ok") is False
+                         for f in b.get("findings", []) if f.get("severity") == "error")[:1200]
     except Exception:  # noqa: BLE001
         ok = False
     if not ok:
-        raise RuntimeError("hyperframes check hata: " + k.stdout[-1200:])
+        raise RuntimeError("hyperframes check hata: " + (ozet or k.stdout[-1200:]))
     komut = [str(HF), "render", "--resolution", "portrait", "-q", "delivery", "-o", str(cikti)]
     try:
         r = subprocess.run(komut, cwd=proje, env=env, capture_output=True, text=True, timeout=zaman_asimi)

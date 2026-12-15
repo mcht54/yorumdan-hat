@@ -316,7 +316,9 @@ def yap(k: dict, p: dict | None, s: dict, gun: int, is_dir: pathlib.Path, cikti:
                          f'<span class="zt" data-v="{x["tutar"]}">{e(x.get("metin") or butce.tl(x["tutar"]))}</span></div>')
             giris_k.append([f"#{sid}", "dus", round(t + 0.12 * j + 0.05, 2)])
     yigin = "".join(f'<i id="y-{x["kod"]}" style="width:{max(1, x["yuzde"])}%;background:{x["renk"]}"></i>' for g in G["gruplar"] for x in g)
-    kat("kalemler", K0, I0, f'<div class="etiket"><i></i>{e(G["kalem_etiket"])}</div><div class="yigin">{yigin}</div><div class="zarflar">{"".join(satir)}</div>', "ust")
+    # 2026-12-14 Düzelt Ustası: 8 zarf satırı (kira+ev+fatura+…+keyif) altyazı bandına (top 1150) iniyordu → check content_overlap,
+    # bölüm düşüyordu (01.12, 10.12, 14.12 bütçe). 8+ satırda zarflar sıkışık dizilir.
+    kat("kalemler", K0, I0, f'<div class="etiket"><i></i>{e(G["kalem_etiket"])}</div><div class="yigin">{yigin}</div><div class="zarflar{" sik" if len(satir) >= 8 else ""}">{"".join(satir)}</div>', "ust")
     kat("ipucu", I0, S0, f'<div class="etiket dolu"><i></i>Hocanın ipucu</div><div class="ipkart" id="ipkart"><span class="ampul">💡</span><span>{e(s.get("ipucu_kisa") or "")}</span></div>', "ust")
     sonuc_html = G["sonuc"]
     m_ = re.search(r'id="sayac" data-v="(\d+)"', sonuc_html)
