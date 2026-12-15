@@ -38,6 +38,14 @@ def kuyruk_kes(giris: pathlib.Path, cikti: pathlib.Path) -> float:
     b = _pcm(cikti)
     son = 20 * np.log10(np.sqrt(np.mean(b[-2400:] ** 2)) + 1e-9)
     if son > -50:
+        # gemini-3.8-flash-tts çoğu zaman sessizlik bırakmadan, son hece biterken kesiyor (çöp bloğu yok, -35..-45 dB
+        # doğal konuşma sonu). Bu durumda 60 ms yumuşak kapanış + 0,15 sn sessizlik: tıkırtı olmadan biter.
+        ara = cikti.with_suffix(".kap.wav")
+        ff("-i", cikti, "-af", f"afade=t=out:st={max(0.0, len(b) / 48000 - 0.06):.3f}:d=0.06,apad=pad_dur=0.15", "-ar", "48000", "-ac", "1", ara)
+        ara.replace(cikti)
+        b = _pcm(cikti)
+        son = 20 * np.log10(np.sqrt(np.mean(b[-2400:] ** 2)) + 1e-9)
+    if son > -50:
         raise RuntimeError(f"ses kuyruğunda parazit kaldı ({son:.0f} dB)")
     return len(b) / 48000
 
