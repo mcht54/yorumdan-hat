@@ -236,6 +236,8 @@ def _rakam_yaziya(c: str) -> str:
 def onar(tur: str, s: dict) -> dict:
     for v in (["font", "renk", "perdah", "arka", "maket"] if tur == "kartvizit" else ["kapak", "icerik", "ozellik"]):
         d = s.get(v)
+        if isinstance(d, list) and len(d) == 1 and isinstance(d[0], str):   # 2026-12-19: tek öğeli listede çok cümle
+            d = d[0]
         if isinstance(d, str):
             parca = [x.strip() for x in re.split(r"(?<=[.!?…])\s+", d) if x.strip()]
             s[v] = parca if len(parca) >= 2 else [d]
@@ -326,14 +328,26 @@ Son bölümlerde kullanılan espriler (konusu da kalıbı da tekrar etmesin): {j
     sistem = kim + " Kısa Reels anlatımı yazarsın. Aşağıdaki kurallara harfiyen uy.\n\n" + kurallar()
     # 2026-12-03 (Düzelt Ustası): Siteci 02.12 son deneme 108 → 93 kelimeyle iki kez denetime takılıp taslak kaldı → 3 deneme
     # ve uzunluk sorununda açık kelime hedefi.
+    # 2026-12-19 (Düzelt Ustası): Siteci 18.12 üç denemede 89/100/99 kelime → her yeniden deneme 0.95 sıcaklıkta SIFIRDAN
+    # yazıldığı için yine uzun (ya da başka sorunlu) geliyordu → taslak. Artık yeniden denemede önceki taslak verilir ve
+    # yalnız sorunlu yerleri düzeltmesi istenir (düşük sıcaklık); uzunlukta kaç kelime çıkarılacağı açıkça söylenir.
+    onceki = None
     for deneme in range(4):   # 2026-12-14: 3 → 4 (biçim onarımı sonrası kalan içerik sorunları için)
-        ek = ""
+        ek, sicaklik = "", 0.95
         if deneme:
             ek = f"\nÖnceki denemede sorunlar vardı, düzelt: {sorunlar}"
-            if any("kelime (55-85" in x for x in sorunlar):
-                ek += "\nUZUNLUK: kapanış hariç tüm anlatım TOPLAM 65-75 kelime olsun; cümleleri kısalt/birleştir, gerekirse bir espriyi çıkar."
+            m = next((re.search(r"anlatım (\d+) kelime", x) for x in sorunlar if "kelime (55-85" in x), None)
+            if m:
+                k = int(m.group(1))
+                ek += ("\nUZUNLUK: kapanış hariç tüm anlatım TOPLAM 65-75 kelime olsun; " +
+                       (f"şu an {k} kelime, en az {k - 75} kelime ÇIKAR: cümleleri kısalt/birleştir, gerekirse bir espriyi çıkar."
+                        if k > 85 else f"şu an {k} kelime, {65 - k} kelime kadar EKLE."))
+            if onceki:
+                ek += ("\n\nÖNCEKİ TASLAK (baştan yazma; aynı firma, akış ve esprilerle YALNIZ yukarıdaki sorunları düzelt, "
+                       "alanları ve şemayı koru, yalnız JSON döndür):\n" + json.dumps(onceki, ensure_ascii=False))
+                sicaklik = 0.5
         try:
-            s = json_sor(sistem, istem + ek, 0.95)
+            s = json_sor(sistem, istem + ek, sicaklik)
         except Exception as e:  # noqa: BLE001
             gunluk(f"senaryo yazılamadı: {e}"); break
         if not isinstance(s, dict):
@@ -341,6 +355,7 @@ Son bölümlerde kullanılan espriler (konusu da kalıbı da tekrar etmesin): {j
         s["_akis"], s["_acilis"], s["_kapanis"] = akis, acilis, kapanis
         onar(tur, s)
         sorunlar = denetle(tur, s, firma)
+        onceki = {k_: v for k_, v in s.items() if not k_.startswith("_")}
         if not sorunlar:
             s["_kaynak"] = "gemini"; s["_mizah"] = mz
             ilk = str(s.get("aciklama") or "").split("\n", 1)
