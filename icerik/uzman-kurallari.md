@@ -186,40 +186,44 @@ Sen sıradan içerik üreten bir yazar değilsin; bu hesabın hedef kitlesini ta
 ### Dopamin döngüsü (2026-12-18)
 15. DÖNGÜ ZİNCİRİ: Tek açık döngü yetmez; video art arda kapanıp yeniden açılan döngülerle ilerler. Her döngü 4 adımdır: (1) Risk — izleyicinin kaybedeceği/kazanacağı somut bir şey, (2) Büyük soru — "peki ne oldu / neden / nasıl" sorusu, (3) Ters köşe — beklenmeyen cevap ya da gelişme, (4) Yeniden kanca — cevap verilir verilmez yeni bir soru/gerilim açılır ("ama asıl mesele…"). 15-30 sn'lik videoda en az 2 döngü; son döngü kaydet/gönder çağrısıyla (13. madde) kapanır. Ters köşe uydurma olamaz (9. madde); döngü yazmak için yalan söylenmez.
 
-## Ne tutuyor (otomatik, son güncelleme 2026-12-17) — @kartvizitci.tr
+## Ne tutuyor (otomatik, son güncelleme 2026-12-21) — @kartvizitci.tr
+Öğrenme döngüsü (Pzt/Per) bu bölümü hesabın kendi ölçümünden yeniden yazar — elle düzenleme. Veri: son 60 günün 23 olgun Reels'i (24 saati geçmiş), ölçüt: görüntülenme. Marka kurallarıyla çelişirse marka kuralları geçerli; örnek cümleleri KOPYALAMA, işe yarayan mekanizmayı kullan.
+
+**En iyiler:** “Başkasına binlerce kart basıp kendi kartını unutan matbaacılara özel bir vitrin kartı hazı” (1.214) · “PaspasBurada Sakarya için çift kalın kartvizit tasarımı – Gün 5” (1.045) · “Sakarya Matbaa için altın varak kartvizit tasarımı – Gün 7” (835) · “Site Mucidi için lokal lak kartvizit tasarımı – Gün 3” (592) · “Dijital dünyanın ustasına özel ışıldayan kartvizit tasarımı.” (530) · “Sakarya Promosyon için kraft kâğıt kartvizit tasarımı – Gün 1” (445)
+**En zayıflar:** “MCHT Mağaza için kabartma kartvizit tasarımı – Gün 11.” (121) · “Her kurumsal markaya parlak yaldız yakışmaz dedik.” (122) · “Kocaeli Davetiye için hazırladığımız oval kesim detayına bakın.” (125) · “Dip köşe temizlik yapan esnafın kartviziti iki kat kalın olur.” (129) · “MarkaKarnem için oval kesim kartvizit tasarımı – Gün 4” (131) · “Sakarya Promosyon için çift kalın kartvizit tasarımı – Gün 13” (132)
+
+**Ne tutuyor:**
+- Matbaa türü 2 videoda ortalama 1.024 izlendi; 1.214 izlenen en iyi videoda meslektaş tezatı işlendi.
+- Hafta sonu paylaşılan 7 video ortalama 444 izlenirken, hafta içi 16 video ortalama 292'de kaldı.
+- Orta uzunlukta (9-15 kelime) açılış yapan 16 video ortalama 395 izlenmeyle öne çıktı.
+**Ne tutmuyor:**
+- Soruyla açılan 2 video ortalama 147 izlendi; düz iddiayla açılan 21 video ortalama 356 izlenmeye ulaştı.
+- Marka analizi türü 2 videoda ortalama 126 izlenme alarak en zayıf performans gösteren tür oldu.
+- 8 kelime ve altındaki kısa açılış cümlelerine sahip 7 video ortalama 208 izlenmeyle düşük kaldı.
+**Bu haftanın kuralları (uy):**
+1. İlk cümleyi soru sormadan kur; düz iddia veya bilgi içeren 21 videodaki ortalama 356 izlenme seviyesini yakala.
+2. Açılış cümlesini 9 ila 15 kelime aralığında tutarak ortalama 395 izlenen 16 videoluk eğilimi sürdür.
+3. Sektörel tezat veya mesleki içgörü içeren hikayeler yaz; 1.214 izlenen en iyi videodaki matbaacı kurgusunu modelle.
+**Zamanlama notu (bilgi; paylaşım saatini plan belirler):** gün: “hafta sonu” olan 7 video ort. 444, “hafta içi” olan 16 video ort. 292
+_(çözümleme: gemini:gemini-flash-latest)_
+
+## Ne tutuyor (otomatik, son güncelleme 2026-12-21) — @siteci.abi
 Öğrenme döngüsü (Pzt/Per) bu bölümü hesabın kendi ölçümünden yeniden yazar — elle düzenleme. Veri: son 60 günün 19 olgun Reels'i (24 saati geçmiş), ölçüt: görüntülenme. Marka kurallarıyla çelişirse marka kuralları geçerli; örnek cümleleri KOPYALAMA, işe yarayan mekanizmayı kullan.
 
-**En iyiler:** “PaspasBurada Sakarya için çift kalın kartvizit tasarımı – Gün 5” (1.042) · “Sakarya Matbaa için altın varak kartvizit tasarımı – Gün 7” (831) · “Site Mucidi için lokal lak kartvizit tasarımı – Gün 3” (591) · “Dijital dünyanın ustasına özel ışıldayan kartvizit tasarımı.” (528) · “Sakarya Promosyon için kraft kâğıt kartvizit tasarımı – Gün 1” (443)
-**En zayıflar:** “MCHT Mağaza için kabartma kartvizit tasarımı – Gün 11.” (119) · “Her kurumsal markaya parlak yaldız yakışmaz dedik.” (120) · “Dip köşe temizlik yapan esnafın kartviziti iki kat kalın olur.” (128) · “MarkaKarnem için oval kesim kartvizit tasarımı – Gün 4” (130) · “Sakarya Promosyon için çift kalın kartvizit tasarımı – Gün 13” (130)
+**En iyiler:** “Sakarya İş Elbiseleri için ürün kataloğu web sitesi tasarımı – Gün 1” (444) · “Es hafriyat taş duvar Enes sarı için fotoğraf galerisi web sitesi tasarımı – Gün 2” (319) · “On Dijital Matbaa için harita ve iletişim web sitesi tasarımı – Gün 3” (144) · “Sakarya Baskı için hazırladığımız dijital vitrin atölye hızında açıldı.” (131) · “Yazılımcıya neden siyah kod ekranı yapmadık?” (128)
+**En zayıflar:** “Gece yarısı müşterinin sorduğu o soru artık cevapsız kalmıyor.” (3) · “Kocaeli Davetiye için adım adım süreç web sitesi tasarımı – Gün 6” (6) · “Sakarya Promosyon için ürün kataloğu web sitesi tasarımı – Gün 8” (8) · “15.” (14) · “Sakarya Temizlik Hizmetleri için sık sorulan sorular web sitesi tasarımı – Gün 4.” (21)
 
 **Ne tutuyor:**
-- Web sitesi kurma türündeki 2 video 560 ortalama görüntülenmeye ulaşıyor.
-- Somut sayı içeren 14 video ortalama 353 görüntülenme alıyor.
-- Orta uzunlukta ilk cümle kullanılan 15 video ortalama 338 izlenme yakalıyor.
+- Fiziksel esnaf türleri öne çıkıyor; iş elbisesi konulu 2 video ortalama 284, hafriyat videosu ise 319 görüntülenme aldı.
+- Doğrudan bilgi veren açılışlar tutuyor; bu formatta hazırlanan 16 video ortalama 115 görüntülenme elde etti.
+- Akşam saat 16-21 arasında paylaşılan 15 video ortalama 120 görüntülenmeye ulaşarak en yüksek performansı gösterdi.
 **Ne tutmuyor:**
-- Marka analizi türündeki videolar düşük performans gösteriyor.
-- Kısa ilk cümle kullanılan 4 video 240 ortalamada kalıyor.
-- Somut sayı barındırmayan 5 video 218 ortalama görüntülenmede kalıyor.
+- Soruyla başlayan açılışlar geride kalıyor; soru formatındaki 2 video ortalama 72 görüntülenmede kaldı.
+- Soyut veya genel dijital konular zayıf kalıyor; web sitesi kurma konulu video 3, finans eğitimi videosu 14 görüntülenmede kaldı.
+- Davetiye türü düşük izlenme eğiliminde; bu kategorideki 2 video ortalama 66 görüntülenme aldı ve biri yalnızca 6 izlendi.
 **Bu haftanın kuralları (uy):**
-1. Toplam 14 videoda olduğu gibi senaryolarda somut sayı kullan.
-2. İlk cümleleri 9-15 kelime arasında tutarak 15 videoluk ortalamayı yakala.
-3. Web sitesi kurma benzeri popüler türlere odaklanarak 560 ortalamayı hedefle.
-_(çözümleme: gemini:gemini-flash-lite-latest)_
-
-## Ne tutuyor (otomatik, son güncelleme 2026-12-17) — @siteci.abi
-Öğrenme döngüsü (Pzt/Per) bu bölümü hesabın kendi ölçümünden yeniden yazar — elle düzenleme. Veri: son 60 günün 15 olgun Reels'i (24 saati geçmiş), ölçüt: görüntülenme. Marka kurallarıyla çelişirse marka kuralları geçerli; örnek cümleleri KOPYALAMA, işe yarayan mekanizmayı kullan.
-
-**En iyiler:** “Sakarya İş Elbiseleri için ürün kataloğu web sitesi tasarımı – Gün 1” (439) · “Es hafriyat taş duvar Enes sarı için fotoğraf galerisi web sitesi tasarımı – Gün 2” (318) · “On Dijital Matbaa için harita ve iletişim web sitesi tasarımı – Gün 3” (144) · “Davetiyeler için harita ve iletişim web sitesi tasarımı – Gün 10” (123)
-**En zayıflar:** “Gece yarısı müşterinin sorduğu o soru artık cevapsız kalmıyor.” (1) · “Kocaeli Davetiye için adım adım süreç web sitesi tasarımı – Gün 6” (4) · “15.” (4) · “Sakarya Promosyon için ürün kataloğu web sitesi tasarımı – Gün 8” (5)
-
-**Ne tutuyor:**
-- 15 toplam video arasında hafta içi paylaşılan 10 video, hafta sonuna kıyasla daha yüksek bir eğilim gösterdi.
-- İş elbisesi türündeki 2 video ortalama 280 görüntülenmeye ulaşarak dikkat çekti.
-**Ne tutmuyor:**
-- En kötü %25'lik dilimdeki 4 videoda ortalama izleme süresinin 24.3 saniyeye kadar çıkması etkileşimi düşürdü.
-**Bu haftanın kuralları (uy):**
-1. İlk cümlede kısa (≤8 kelime) kalıplar yerine en az 15 toplam video analitiklerine uygun orta uzunlukta kancalar kullan.
-2. 2 video ortalaması 280 olan İş elbisesi benzeri popüler içerik türlerine senaryolarda daha sık yer ver.
-3. En iyi %25'lik gönderilerde görülen somut sayı içeren açılış cümleleri kurgula.
-**Zamanlama notu (bilgi; paylaşım saatini plan belirler):** gün: “hafta içi” olan 10 video ort. 126, “hafta sonu” olan 5 video ort. 81 · saat dilimi: “akşam (16-21)” olan 13 video ort. 115, “gece (21-06)” olan 2 video ort. 82
-_(çözümleme: gemini:gemini-flash-lite-latest)_
+1. Kancada soru sormak yerine düz bilgi veya iddia cümlesi kur; 16 videoda ortalama 115 görüntüleme getiren net açılışları kullan.
+2. Senaryo konusunu soyut işler yerine iş elbisesi (ort. 284 izlenme) veya hafriyat (319 izlenme) gibi somut ve yerel esnaflardan seç.
+3. İlk cümlede firma adı ve 'Gün X' gibi somut seri adımı belirt; bu formatı kullanan ilk 2 video 444 ve 319 görüntülenmeyle zirvede yer aldı.
+**Zamanlama notu (bilgi; paylaşım saatini plan belirler):** saat dilimi: “akşam (16-21)” olan 15 video ort. 120, “gece (21-06)” olan 3 video ort. 62
+_(çözümleme: gemini:gemini-flash-latest)_
