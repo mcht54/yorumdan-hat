@@ -74,24 +74,23 @@ Sen sıradan içerik üreten bir yazar değilsin; bu hesabın hedef kitlesini ta
 ### Dopamin döngüsü (2026-12-18)
 15. DÖNGÜ ZİNCİRİ: Tek açık döngü yetmez; video art arda kapanıp yeniden açılan döngülerle ilerler. Her döngü 4 adımdır: (1) Risk — izleyicinin kaybedeceği/kazanacağı somut bir şey, (2) Büyük soru — "peki ne oldu / neden / nasıl" sorusu, (3) Ters köşe — beklenmeyen cevap ya da gelişme, (4) Yeniden kanca — cevap verilir verilmez yeni bir soru/gerilim açılır ("ama asıl mesele…"). 15-30 sn'lik videoda en az 2 döngü; son döngü kaydet/gönder çağrısıyla (13. madde) kapanır. Ters köşe uydurma olamaz (9. madde); döngü yazmak için yalan söylenmez.
 
-## Ne tutuyor (otomatik, son güncelleme 2026-12-17) — @cuzdanhocasi
-Öğrenme döngüsü (Pzt/Per) bu bölümü hesabın kendi ölçümünden yeniden yazar — elle düzenleme. Veri: son 60 günün 48 olgun Reels'i (24 saati geçmiş), ölçüt: görüntülenme. Marka kurallarıyla çelişirse marka kuralları geçerli; örnek cümleleri KOPYALAMA, işe yarayan mekanizmayı kullan.
+## Ne tutuyor (otomatik, son güncelleme 2026-12-21) — @cuzdanhocasi
+Öğrenme döngüsü (Pzt/Per) bu bölümü hesabın kendi ölçümünden yeniden yazar — elle düzenleme. Veri: son 60 günün 60 olgun Reels'i (24 saati geçmiş), ölçüt: görüntülenme. Marka kurallarıyla çelişirse marka kuralları geçerli; örnek cümleleri KOPYALAMA, işe yarayan mekanizmayı kullan.
 
-**En iyiler:** “Asgari ücretli vs 80.000 ₺ maaşlı: Kim yılda daha çok kenara ayırıyor?” (2.138) · “26.000 ₺ maaşla ay sonu gelmiyor.” (1.518) · “45000 TL maaşa bütçe planı – Bütçe Kliniği Gün 1” (1.408) · “Maaşın %33'ü kiraya gidiyorsa bunu izle 👇” (1.402) · “Market atıştırmalığı parası yarıya inse yılda 16.425 ₺ cebinde 👇” (1.374) · “50.000 ₺ maaşlı vs 40.000 ₺ maaşlı: Kim yılda daha çok kenara ayırıyor?” (1.365) · “28.075 ₺ maaş: kira, mutfak, birikim…” (1.358) · “Bir simit ve çay alışkanlığının yıllık hesabı: 21.900 ₺” (1.349) · “45.000 ₺ maaşlı vs 45.000 ₺ maaşlı: Kim yılda daha çok kenara ayırıyor?” (1.335) · “32.000 ₺ maaştan yılda 33.000 ₺ kenara nasıl ayrılır?” (1.331) · “32.000 ₺ maaşlı · kirada vs 32.000 ₺ maaşlı · ailesiyle: Kim yılda daha çok kenara ayırıyo” (1.326) · “Hafta sonu kafe masum mu?” (1.302)
-**En zayıflar:** “65.000 ₺ maaşla ay sonu gelmiyor.” (11) · “28.075 ₺ maaş, her ay 13.925 ₺ açık.” (13) · “Bir dışarıdan yemek siparişi alışkanlığının yıllık hesabı: 62.400 ₺” (15) · “Maaşın %43'ü kiraya gidiyorsa bunu izle 👇” (15) · “38.000 ₺ maaşlı · borçlu vs 38.000 ₺ maaşlı · borçsuz: Kim yılda daha çok kenara ayırıyor?” (15) · “42.000 ₺ maaşlı vs 84.000 ₺ maaşlı: Kim yılda daha çok kenara ayırıyor?” (17) · “42.000 ₺ maaştan yılda 225.000 ₺ kenara nasıl ayrılır?” (19) · “Kullanılmayan spor salonu üyeliği masum mu?” (23) · “Ayda 200 ₺ mobil veri ek paketi: Yılda 2.400 ₺ ediyor.” (23) · “52.000 ₺ maaş, 18.000 ₺ kira: Bu bütçe yeter mi?” (24) · “65.000 ₺ maaşlı · ev sahibi vs 65.000 ₺ maaşlı · kirada: Kim yılda daha çok kenara ayırıyo” (25) · “Oyun içi satın alma parası yarıya inse yılda 3.600 ₺ cebinde 👇” (26)
+**En iyiler:** “Asgari ücretli vs 80.000 ₺ maaşlı: Kim yılda daha çok kenara ayırıyor?” (2.139) · “26.000 ₺ maaşla ay sonu gelmiyor.” (1.521) · “45000 TL maaşa bütçe planı – Bütçe Kliniği Gün 1” (1.412) · “Maaşın %33'ü kiraya gidiyorsa bunu izle 👇” (1.409) · “Market atıştırmalığı parası yarıya inse yılda 16.425 ₺ cebinde 👇” (1.380) · “50.000 ₺ maaşlı vs 40.000 ₺ maaşlı: Kim yılda daha çok kenara ayırıyor?” (1.368) · “28.075 ₺ maaş: kira, mutfak, birikim…” (1.360) · “Bir simit ve çay alışkanlığının yıllık hesabı: 21.900 ₺” (1.350) · “45.000 ₺ maaşlı vs 45.000 ₺ maaşlı: Kim yılda daha çok kenara ayırıyor?” (1.336) · “32.000 ₺ maaşlı · kirada vs 32.000 ₺ maaşlı · ailesiyle: Kim yılda daha çok kenara ayırıyo” (1.333) · “32.000 ₺ maaştan yılda 33.000 ₺ kenara nasıl ayrılır?” (1.332) · “Bir tatlı alışkanlığının yıllık hesabı: 15.600 ₺” (1.305) · “Hafta sonu kafe masum mu?” (1.305) · “Asgari ücretli vs 80.000 ₺ maaşlı: Kim yılda daha çok kenara ayırıyor?” (1.277) · “Ayda 800 ₺ indirim diye alınan kıyafet: yılda 19.200 ₺ ediyor.” (1.274)
+**En zayıflar:** “Haftada 80 ₺ kantin: Yılda 20.800 ₺ ediyor.” (7) · “28.075 ₺ maaşla ay sonu gelmiyor.” (10) · “Maaşın %37'si kiraya gidiyorsa bunu izle 👇” (10) · “48.000 ₺ maaş: Bu bütçe yeter mi?” (12) · “Bir dışarıdan yemek siparişi alışkanlığının yıllık hesabı: 62.400 ₺” (16) · “Maaşın %43'ü kiraya gidiyorsa bunu izle 👇” (16) · “65.000 ₺ maaşla ay sonu gelmiyor.” (16) · “28.075 ₺ maaş, her ay 13.925 ₺ açık.” (17) · “35.000 ₺ maaşlı vs 60.000 ₺ maaşlı: Kim yılda daha çok kenara ayırıyor?” (17) · “38.000 ₺ maaşlı · borçlu vs 38.000 ₺ maaşlı · borçsuz: Kim yılda daha çok kenara ayırıyor?” (18) · “Gece atıştırma siparişi masum mu?” (19) · “Uygulama aboneliği parası yarıya inse yılda 2.700 ₺ cebinde 👇” (20) · “42.000 ₺ maaşlı vs 84.000 ₺ maaşlı: Kim yılda daha çok kenara ayırıyor?” (21) · “45.000 ₺ maaşlı · İstanbul vs 45.000 ₺ maaşlı · Konya: Kim yılda daha çok kenara ayırıyor?” (24) · “Asgari ücretli vs 70.000 ₺ maaşlı: kim yılda daha çok kenara ayırıyor?” (28)
 
 **Ne tutuyor:**
-- Öğle saatinde (12-16) paylaşılan 19 video ortalama 646 görüntülenme aldı.
-- En iyi %25'lik dilimdeki videolar 14.2 saniye ortalama izleme süresine ulaştı.
-- En iyi %25'lik dilimde ortalama gönderme 4.2 ve kaydetme 3.4 oldu.
+- Dar/iyi türündeki 3 video ortalama 1.583 görüntülenme alarak en yüksek performansı göstermiştir.
+- Orta (9-15 kelime) uzunluktaki ilk cümlelerle kurulan 29 video ortalama 565 görüntülenmeye ulaşmıştır.
+- En iyi %25'lik dilimdeki gönderiler ortalama 3.6 gönderme ve 3.2 kaydetme oranına sahiptir.
 **Ne tutmuyor:**
-- Gece saat diliminde (21-06) paylaşılan 4 video ortalama 398 görüntülenmede kaldı.
-- En kötü %25'lik dilimde ortalama izleme süresi 12.1 saniyeye düştü.
-- En kötü %25'lik dilimde ortalama gönderme 0.2 ve kaydetme 0.0 olarak gerçekleşti.
+- Dar/dar türündeki 3 video ortalama 33 görüntülenmede kalmıştır.
+- Uzun (16+ kelime) ilk cümle uzunluğuna sahip 4 video ortalama 351 görüntülenme üretmiştir.
+- En kötü %25'lik gruptaki gönderilerde gönderme (0.0) ve kaydetme (0.0) etkileşimi hiç gerçekleşmemiştir.
 **Bu haftanın kuralları (uy):**
-1. "dar/iyi" türündeki 2 video ortalama 1.732 görüntülenme aldığı için bu türü tercih et.
-2. En kötü %25'lik dilimdeki ortalama izleme süresi 12.1 saniye olduğundan, süreyi artıracak kancalar kullan.
-3. "dar/dar" türündeki 3 video ortalama 30 görüntülenme aldığından bu tür kombinasyonlardan kaçın.
-**Zamanlama notu (bilgi; paylaşım saatini plan belirler):** saat dilimi: “öğle (12-16)” olan 19 video ort. 646, “gece (21-06)” olan 4 video ort. 398
-**Seri önerisi (kod değiştirilmez, plan kullanıcı onayıyla):** “aliskanlik” (19 video, ort. 646) en iyi; “kapisma” (14 video, ort. 485) en zayıf → “aliskanlik” serisine daha çok gün verilebilir.
+1. İlk cümleyi orta (9-15 kelime) uzunlukta tutun; bu gruptaki 29 video ortalama 565 görüntülenme almıştır.
+2. Dar/iyi türünü kullanmaya özen gösterin; bu kategorideki 3 video ortalama 1.583 görüntülenme elde etmiştir.
+3. En iyi içeriklerde görülen 3.6 ortalama gönderme oranını yakalamak için paylaşımı teşvik eden kancalar yazın.
+**Seri önerisi (kod değiştirilmez, plan kullanıcı onayıyla):** “aliskanlik” (23 video, ort. 546) en iyi; “kapisma” (18 video, ort. 460) en zayıf → “aliskanlik” serisine daha çok gün verilebilir.
 _(çözümleme: gemini:gemini-flash-lite-latest)_
