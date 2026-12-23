@@ -6,6 +6,7 @@ import os
 import pathlib
 import subprocess
 
+import acilis
 from kartvizit import altyazilar, kelime_html
 from ortak import ff, gunluk, sure
 from senaryo import anlatim
@@ -112,7 +113,19 @@ def yap(firma: dict, s: dict, gun: int, yildiz: dict, is_dir: pathlib.Path, cikt
         kalp = f'<div class="kalp">♥<b>{firma["begeni"]}</b></div>' if firma.get("begeni") else '<div class="kalp">♥</div>'
     else:
         kimlik, yorum_m, et, kalp = "Bugünün firması", f"{e(firma['firma'])} · {e(firma['sektor'])}", f"Gün {gun} · Web sitesi", '<div class="kalp">♥</div>'
-    kat("kanca", 0, Z["T"], f'<div class="etiket dolu" id="kanca-et"><i></i>{e(et)}</div><div class="balon" id="balon"><div class="avatar"><span>{e((kullanici or firma["firma"])[:1].upper())}</span></div><div><div class="balon-kim">{kimlik}</div><div class="balon-metin">{yorum_m}</div></div>{kalp}</div>', "ust")
+    yeni = acilis.acik()   # 2026-12-24 açılış standardı: 0. karede bitmiş site (masaüstü zemin + telefon) + büyük kanca; YORUMDAN_ACILIS=0 → eski
+    if yeni:
+        ek_k = acilis.ekran_kanca(s, yedek=f"{firma['sektor']} için nasıl bir site?")   # anlamsız kıyas kancasına karşı yedek merak sorusu
+        px, satir = acilis.punto(ek_k, 900, 100, 64, 4)
+        alt_m = (f'@{e(kullanici)}' + (f' · ♥ {firma["begeni"]}' if firma.get("begeni") else "") if firma.get("kaynak") == "yorum" and kullanici
+                 else f'{e(firma["firma"])} · {e(firma["sektor"])}')
+        tel_ust = int(250 + 60 + 22 + satir * px * 1.06 + 24 + 58 + 46)
+        kat("acilis-gorsel", 0, Z["T"], f'<img id="ac-arka" src="assets/masa-tam.png" alt="" /><div id="ac-karart"></div>'
+            f'<div id="ac-tel" style="top:{tel_ust}px"><img id="ac-mobil" src="assets/mobil.png" alt="" /></div>', iz=6)
+        kat("kanca", 0, Z["T"], f'<div class="etiket dolu" id="kanca-et"><i></i>{e(et)}</div><div class="ac-kanca" id="ac-kanca" style="font-size:{px}px">'
+            f'{acilis.kanca_html(ek_k)}</div><div class="ac-alt"><span class="ac-cip">{alt_m}</span></div>', "ust ac-ust", iz=7)
+    else:
+        kat("kanca", 0, Z["T"], f'<div class="etiket dolu" id="kanca-et"><i></i>{e(et)}</div><div class="balon" id="balon"><div class="avatar"><span>{e((kullanici or firma["firma"])[:1].upper())}</span></div><div><div class="balon-kim">{kimlik}</div><div class="balon-metin">{yorum_m}</div></div>{kalp}</div>', "ust")
     cip = f'<span class="cip" id="c1">{e(firma["sektor"])}</span>' + (f'<span class="cip" id="c2">{e(firma["sehir"])}</span>' if firma.get("sehir") else "")
     kat("firma", Z["T"], Z["K0"], f'<div class="etiket"><i></i>Gün {gun} · Web sitesi</div><div class="baslik" id="fb1">Bugünkü firma:</div><div class="baslik" id="fb2"><b>{e(firma["firma"])}</b></div><div class="cipler">{cip}</div>', "ust")
     yanlis_akis = s.get("_akis", "yanlis_duzelt") == "yanlis_duzelt"   # 2026-12-09: yanlış fotoğraf esprisi yalnız bu akışta
@@ -141,22 +154,26 @@ def yap(firma: dict, s: dict, gun: int, yildiz: dict, is_dir: pathlib.Path, cikt
     for i, (t0, d, p) in enumerate(alt):
         kat(f"y{i:02d}", t0, t0 + d, kelime_html(t0, d, p), "yazi", "", iz=20 + i % 2)
     L = [x.replace('class="clip damga"', 'class="clip damga" data-layout-allow-occlusion') for x in L]
-    giris = [["#balon", "salla", 0.45], ["#kanca-et", "zipla", 0.05], ["#fb1", "yukari", Z["T"] + 0.4], ["#fb2", "buyuk", Z["T"] + 1.2], ["#c1", "zipla", Z["T"] + 1.8], ["#c2", "zipla", Z["T"] + 2.1],
+    acilis_giris = ([["#ac-kanca", "oturt", 0.0], ["#ac-arka", "kaydir", 0.0, -420, Z["T"]], ["#ac-mobil", "kaydir", 0.15, -480, max(1.0, Z["T"] - 0.15)],
+                     ["#ac-tel", "yavas", 0.0, Z["T"]]] if yeni else [["#balon", "salla", 0.45], ["#kanca-et", "zipla", 0.05]])
+    giris = acilis_giris + [["#fb1", "yukari", Z["T"] + 0.4], ["#fb2", "buyuk", Z["T"] + 1.2], ["#c1", "zipla", Z["T"] + 1.8], ["#c2", "zipla", Z["T"] + 2.1],
              ["#arac-kapak", "dus", Z["K0"] + 0.05], *([["#damga1", "damga", Z["K1"] + 0.4], ["#k-hazir", "gizle", Z["K2"]], ["#k-dogru", "goster", Z["K2"]]] if yanlis_akis else [["#k-hazir", "gizle", Z["K1"]], ["#k-dogru", "goster", Z["K1"]]]),
              ["#arac-icerik", "dus", Z["I0"] + 0.05], ["#arac-oz", "dus", Z["O0"] + 0.05], ["#arac-cihaz", "dus", Z["CI"] + 0.05], ["#hzb", "buyuk", Z["H"] + 0.1]] + \
             [[f"#oz{i}", "zipla", Z["H"] + 0.35 + 0.22 * i] for i in range(len(ozl))] + \
             [["#hg1", "yukari", C + 0.05], ["#hg2", "buyuk", C + 1.55], ["#cta-panel", "panel", C], ["#cta-logo", "solgun", C + 1.0], ["#cb1", "yukari", C + 2.6], ["#cb2", "buyuk", C + 3.66],
              ["#yorum-kutu", "dus", C + 4.3], ["#okb", "zipzip", C + 4.7], ["#cta-not", "solgun", C + 6.75]] + kalpler + [[f"#y{i:02d} span", "pop", t0] for i, (t0, _, _) in enumerate(alt)]
-    flaslar = [[0.45, 0.45], [0.85, 0.35], [Z["T"], 0.3], [Z["K0"], 0.3], [Z["K2"], 0.3], [Z["I0"], 0.2], [Z["O0"], 0.25], [Z["CI"], 0.35], [Z["H"], 0.5], [C, 0.3]]
+    flaslar = ([] if yeni else [[0.45, 0.45], [0.85, 0.35]]) + [[Z["T"], 0.3], [Z["K0"], 0.3], [Z["K2"], 0.3], [Z["I0"], 0.2], [Z["O0"], 0.25], [Z["CI"], 0.35], [Z["H"], 0.5], [C, 0.3]]
     V = {"Z": Z, "firma": firma["firma"], "kutu": V_kutu, "hizmet_sy": min(son_sy, max(0, hiz["y"] - 80)),
-         "ozellik": {"sy": min(son_sy, max(0, oz["y"] - 60)), "rect": {"x": oz["x"], "y": oz["y"], "w": oz["w"], "h": oz["h"]}}, "flaslar": flaslar, "giris": giris, "yanlis": yanlis_akis}
+         "ozellik": {"sy": min(son_sy, max(0, oz["y"] - 60)), "rect": {"x": oz["x"], "y": oz["y"], "w": oz["w"], "h": oz["h"]}}, "flaslar": flaslar, "giris": giris, "yanlis": yanlis_akis,
+         "acilis": yeni}
     proje = hazirla("web", is_dir, {"SURE": f"{SON:.2f}", "KATMANLAR": "\n".join(L), "VERI": json.dumps(V, ensure_ascii=False)},
                     {"masa-tam.png": site / "masa-tam.png", "masa-taban.png": site / "masa-taban.png", "mobil.png": site / "mobil.png", "yanlis.jpg": site / "yanlis.jpg"})
     ham = is_dir / "ham.mp4"
     # 2026-12-04: web render GitHub koşucusunda her gün 28-35 dk sürüyor (takılma değil yavaşlık); 35 dk sınır kıl payıydı → 50 dk
     render(proje, ham, zaman_asimi=3000)
-    sfx = [("vurus", 0.45, .55), ("vurus", 0.85, .45), ("vuus", Z["T"] - 0.05, .5), ("vuus", Z["K0"] - 0.05, .5), *([("vurus", Z["K1"] + 0.4, .55), ("vuus", Z["K2"] - 0.05, .5)] if yanlis_akis else [("vuus", Z["K1"] - 0.05, .5)]),
+    sfx = ([] if yeni else [("vurus", 0.45, .55), ("vurus", 0.85, .45)]) + [("vuus", Z["T"] - 0.05, .5), ("vuus", Z["K0"] - 0.05, .5), *([("vurus", Z["K1"] + 0.4, .55), ("vuus", Z["K2"] - 0.05, .5)] if yanlis_akis else [("vuus", Z["K1"] - 0.05, .5)]),
            ("vuus", Z["I0"], .45), ("vurus", Z["O0"] + 0.9, .5), ("vuus", Z["CI"], .55), ("vurus", Z["H"], .55), ("vuus", C - 0.05, .5)]
     miks(ham, wav, sfx, SON, cikti, proje / "assets")
     gunluk(f"web bölümü hazır: {cikti} ({SON:.1f} sn, benzerlik {benz:.2f})")
-    return {"sure": SON, "benzerlik": benz, "Z": Z, "fotolar": bilgi.get("fotolar", []), "tema": bilgi["tema"], "varyant": varyant, "yama": bilgi.get("yama")}
+    return {"sure": SON, "benzerlik": benz, "Z": Z, "fotolar": bilgi.get("fotolar", []), "tema": bilgi["tema"], "varyant": varyant, "yama": bilgi.get("yama"),
+            "acilis": "yeni" if yeni else "eski", "ekran_kanca": ek_k if yeni else ""}

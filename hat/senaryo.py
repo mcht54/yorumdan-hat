@@ -6,6 +6,7 @@ import json
 import random
 import re
 
+import acilis
 import strateji
 from ortak import ICERIK, gunluk, json_sor, oku
 
@@ -133,7 +134,8 @@ YASAK_KELIME = ["muhteşem", "inanılmaz", "haydi", "kaçırmayın", "keşfedeli
 
 SEMA = {
     "kartvizit": """{
- "kanca": "1 cümle, verilen AÇILIŞ TİPİNE göre. 'Bugün…' ile BAŞLAMA; 'Bugünün örnek firması' YASAK.",
+ "kanca": "1 cümle, verilen AÇILIŞ TİPİNE göre; izleyici ilk duyuşta ne demek istediğini anlar (firmanın gerçek derdi ya da merak sorusu). Neyle kıyaslandığı belirsiz karşılaştırma YOK. 'Bugün…' ile BAŞLAMA; 'Bugünün örnek firması' YASAK.",
+ "ekran_kanca": "videonun 0. karesinde dev puntoyla yazılacak 3-6 kelime: kancanın (ilk sesli cümlenin) AYNI mesajı ve kancadaki en az bir kelimeyi AYNEN içerir; izleyicinin derdi, merakı ya da somut faydası; ilk okumada anlaşılır (ör. yorumun kendisi kısaltılmış, '<sektör> için nasıl bir kart?', esnafın gerçek derdi). Neyle kıyaslandığı belirsiz karşılaştırma YOK ('…kartvizitten dayanıklı' gibi). Firma adı tek başına kanca DEĞİL; 'Gün', 'Bugünün firması', selam YOK; uydurma yok",
  "tanitim": "1-2 kısa cümle: firma adı + sektör burada ya da kancada mutlaka geçsin; açılıştaki merakı büyüt.",
  "font": @FONT@,
  "renk": @RENK@,
@@ -150,7 +152,8 @@ SEMA = {
  "etiketler": ["en fazla 5 hashtag: 2 tür, 1 sektör, 1 şehir, 1 seri (#yorumdantasarım)"]
 }""",
     "web": """{
- "kanca": "1 cümle, verilen AÇILIŞ TİPİNE göre. 'Bugün…' ile BAŞLAMA; 'Bugünün örnek firması' YASAK.",
+ "kanca": "1 cümle, verilen AÇILIŞ TİPİNE göre; izleyici ilk duyuşta ne demek istediğini anlar (firmanın gerçek derdi ya da merak sorusu). Neyle kıyaslandığı belirsiz karşılaştırma YOK. 'Bugün…' ile BAŞLAMA; 'Bugünün örnek firması' YASAK.",
+ "ekran_kanca": "videonun 0. karesinde dev puntoyla yazılacak 3-6 kelime: kancanın (ilk sesli cümlenin) AYNI mesajı ve kancadaki en az bir kelimeyi AYNEN içerir; izleyicinin derdi, merakı ya da somut faydası; ilk okumada anlaşılır (ör. yorumun kendisi kısaltılmış, '<sektör> için nasıl bir site?', esnafın gerçek derdi). Neyle kıyaslandığı belirsiz karşılaştırma YOK ('…kartvizitten dayanıklı' gibi). Firma adı tek başına kanca DEĞİL; 'Gün', 'Bugünün firması', selam YOK; uydurma yok",
  "tanitim": "1-2 kısa cümle; firma adı + sektör burada ya da kancada mutlaka geçsin; ona yepyeni bir site yaptığımızı söyle (sitesi olmadığını iddia etme).",
  "kapak": @KAPAK@,
  "baslik": ["sitenin başlığını yazarken söylenen kısa cümle"],
@@ -271,6 +274,13 @@ def denetle(tur: str, s: dict, firma: dict | None = None) -> list[str]:
     if re.search(YASAK_KALIP, metin.lower()):
         sorun.append("'X değil Y sanılırdı' kalıbı yasak (son bölümlerde aşırı tekrarlandı); başka espri mekanizması kullan")
     sorun += strateji.acilis_sorunu(s.get("kanca"), s.get("tanitim"))
+    # 2026-12-24 açılış standardı (kullanıcı: "Pakete giren kâğıt kartvizitten dayanıklı" anlamca tuhaf, merak açmıyor)
+    if acilis.kiyas_var(s.get("kanca")) or acilis.kiyas_var(s.get("ekran_kanca")):
+        sorun.append("kanca/ekran_kanca neyle kıyaslandığı belirsiz bir karşılaştırma ('…kartvizitten dayanıklı'): anlamsız karşılaştırma yok; "
+                     "firmanın gerçek derdi, yorumun kendisi ya da '<sektör> için nasıl bir " + ("kart" if tur == "kartvizit" else "site") + "?' türü anlaşılır merak yaz")
+    ek_k = acilis._duz(s.get("ekran_kanca"))
+    if ek_k and (len(ek_k.split()) > acilis.ACILIS_KELIME_SINIR or not acilis._kelime(ek_k) & acilis._kelime(s.get("kanca"))):
+        sorun.append("ekran_kanca 3-6 kelime olmalı ve kancadaki en az bir kelimeyi AYNEN içermeli (ekran yazısı ile ilk sesli cümle aynı mesaj)")
     # 2026-12-09 çeşitlilik denetimi
     if ACILIS_BUGUN.search(str(s.get("kanca") or "")):
         sorun.append("kanca 'Bugün…' ile başlıyor (her bölüm böyle açılıyordu); verilen açılış tipine göre başka bir cümleyle başla")

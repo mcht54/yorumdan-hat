@@ -9,6 +9,7 @@ import pathlib
 import random
 import re
 
+import acilis
 import butce
 import strateji
 from guvenlik import uygunsuz
@@ -138,7 +139,8 @@ def gruplar(p: dict) -> list[list[dict]]:
 
 
 SEMA = """{
- "kanca": "1 cümle, en fazla 12 kelime: maaş (ve varsa kira) okunuşu + merak sorusu. (ör. 'Kırk beş bin maaş, yirmi bin kira. Bu bütçe nefes alır mı?')",
+ "kanca": "1 cümle, en fazla 12 kelime: maaş (ve varsa kira) okunuşu + SONUNDA ekran_kanca'daki merak sorusu. (ör. 'Kırk beş bin maaş, yirmi bin kira. Bu bütçe nefes alır mı?')",
+ "ekran_kanca": "videonun 0. karesinde dev puntoyla yazılacak 3-6 kelimelik MERAK SORUSU, soru işaretiyle biter; kancanın sonundaki soruyu aynen ya da kısaltarak taşır. RAKAM, TUTAR, 'lira', 'bin' YAZMA: tutarlar hemen altındaki dev çiplerde zaten yazılı (ör. 'Bu bütçe nefes alır mı?')",
  "teshis": ["durum tespiti, 1 cümle (kira oranı ya da genel durum, verilen okunuşlarla)", "cüzdanın hâliyle ilgili sıcak espri, 1 cümle"],
  "kalemler": ["GRUP 1 cümlesi", "GRUP 2 cümlesi", "... her grup için tam BİR cümle, sırayla"],
  "ipucu": ["bu kişinin durumuna özel, uygulanabilir tek ipucu (genel bilgi; fiyat/istatistik uydurma yok)", "ipucuna esprili kısa tamamlayıcı"],
@@ -304,7 +306,14 @@ def yap(k: dict, p: dict | None, s: dict, gun: int, is_dir: pathlib.Path, cikti:
 
     G = G or gorsel_butce(k, p, s, gun)
     zaman = {"0": 0.0, "T0": T0, "K0": K0, "I0": I0, "S0": S0, "C": C}
-    kat("kanca", 0, T0, G["kanca"], "ust")
+    yeni = acilis.acik() and bool(G.get("kanca_parca"))   # 2026-12-24 açılış standardı: 0. karede dev kanca + tutar çipleri + maskot; YORUMDAN_ACILIS=0 → eski
+    if yeni:
+        ek_k = acilis.ekran_kanca_soru(s, G.get("ac_on", ""), G.get("ac_soru", ""))   # 2026-12-24: tutar tekrarı değil merak sorusu (tutarlar çiplerde)
+        px, _ = acilis.punto(ek_k, 900, 112, 72, 3)
+        et_h, bal_h, cip_h = G["kanca_parca"]
+        kat("kanca", 0, T0, f'{et_h}<div class="ac-kanca" id="ac-kanca" style="font-size:{px}px">{acilis.kanca_html(ek_k)}</div>{cip_h}<div class="ac-bal">{bal_h}</div>', "ust ac-ust")
+    else:
+        kat("kanca", 0, T0, G["kanca"], "ust")
     kat("teshis", T0, K0, G["teshis"], "ust")
     # kalemler: satırlar, gruplara göre cümleyle birlikte düşer
     satir, giris_k = [], []
@@ -336,12 +345,14 @@ def yap(k: dict, p: dict | None, s: dict, gun: int, is_dir: pathlib.Path, cikti:
         t0 = S0 + 0.5 + 0.22 * i
         if t0 + 1.4 < C:
             kat(f"para{i}", t0, t0 + 1.4, "₺", "para", f"left:{[140, 300, 760, 860, 220, 640, 480][i]}px;top:520px", iz=9)
-    alt = altyazilar(cum, bas, ses_sure, atla=("kapanis",))
+    alt = altyazilar(cum, bas, ses_sure, atla=("kapanis", "kanca") if yeni else ("kapanis",))   # yeni açılışta kanca zaten dev yazıyla ekranda
     for i, (t0, d, pr) in enumerate(alt):
         kat(f"y{i:02d}", t0, t0 + d, kelime_html(t0, d, pr), "yazi", iz=20 + i % 2)
     ifadeler = [[zaman[t], f] for t, f in G["ifadeler"]]
     paralar = [[zaman[t] + (0.4 if t == "S0" else 0), n] for t, n in G["paralar"]]
-    giris = [["#balon", "salla", 0.45], ["#kanca-et", "zipla", 0.05], ["#c1", "zipla", 0.9], ["#c2", "zipla", 1.3],
+    acilis_giris = ([["#ac-kanca", "oturt", 0.0], ["#balon", "salla", 0.45], ["#c1", "nabiz", 0.9], ["#c2", "nabiz", 1.3]] if yeni
+                    else [["#balon", "salla", 0.45], ["#kanca-et", "zipla", 0.05], ["#c1", "zipla", 0.9], ["#c2", "zipla", 1.3]])
+    giris = acilis_giris + [
              ["#tb", "buyuk", T0 + 0.1], ["#cubuk", "solgun", T0 + 0.3], ["#dolgu", "dolgu", T0 + 0.5], ["#lejant", "solgun", T0 + 1.2],
              ["#ipkart", "dus", I0 + 0.1], ["#sayac", "sayac", S0 + 0.2], ["#cta-panel", "panel", C], ["#cb1", "yukari", C + 0.25], ["#cb2", "buyuk", C + 0.9],
              ["#yorum-kutu", "dus", C + 2.2], ["#okb", "zipzip", C + 2.6], ["#cta-not", "solgun", C + 4.65], ["#marka", "solgun", C + 0.7]] + giris_k + \
@@ -358,7 +369,18 @@ def yap(k: dict, p: dict | None, s: dict, gun: int, is_dir: pathlib.Path, cikti:
           [("vuus", I0 - 0.05, .45), ("vurus", S0 + 0.2, .6), ("vuus", C - 0.05, .5)]
     miks(ham, wav, sfx, SON, cikti, proje / "assets")
     gunluk(f"para bölümü hazır: {cikti} ({SON:.1f} sn, benzerlik {benz:.2f}, {G.get('log') or p['durum']})")
-    return {"sure": SON, "benzerlik": benz, "Z": Z, "proje": str(proje)}
+    return {"sure": SON, "benzerlik": benz, "Z": Z, "proje": str(proje), "acilis": "yeni" if yeni else "eski",
+            "ekran_kanca": ek_k if yeni else ""}
+
+
+def izinli_sayilar(G: dict) -> set[int]:
+    """Videoda gerçekten geçen tutarlar (çipler, teşhis, zarflar, sonuç sayacı): ekran kancasındaki rakamlar bunların dışına çıkamaz."""
+    metin = " ".join(re.sub(r"<[^>]+>", " ", str(G.get(k) or "")) for k in ("kanca", "teshis", "sonuc"))
+    out = acilis.sayilar(metin) | {int(v) for v in re.findall(r'data-v="(\d+)"', str(G.get("sonuc") or ""))}
+    for g in G.get("gruplar") or []:
+        for x in g:
+            out |= {int(x.get("tutar") or 0)} | acilis.sayilar(x.get("metin") or "")
+    return out
 
 
 def gorsel_butce(k: dict, p: dict, s: dict, gun: int) -> dict:
@@ -391,7 +413,9 @@ def gorsel_butce(k: dict, p: dict, s: dict, gun: int) -> dict:
     else:
         son = f'<div class="etiket"><i></i>Bütçe açığı</div><div class="sayac-ust">Her ay</div><div class="sayac kirmizi" id="sayac" data-v="{p["acik"]}">0 ₺</div>'
     son += '<div class="uyari">Genel bütçe önerisidir, yatırım tavsiyesi değildir.</div>'
-    return {"kanca": f'<div class="etiket dolu" id="kanca-et"><i></i>{e(et)}</div>{bal}{cip}', "teshis": teshis, "gruplar": gr,
+    return {"kanca": f'<div class="etiket dolu" id="kanca-et"><i></i>{e(et)}</div>{bal}{cip}', "teshis": teshis,
+            "kanca_parca": [f'<div class="etiket dolu" id="kanca-et"><i></i>{e(et)}</div>', bal, cip], "gruplar": gr,
+            "ac_on": "", "ac_soru": "Bu bütçe nefes alır mı?",
             "kalem_etiket": "Zarf zarf bölüyoruz", "sonuc": son, "cta": ("Sıradaki bütçe", "senin olsun!"), "yorum_yazi": "Maaş + kira + şehir",
             "marka_alt": "Her gün bir bütçe",
             "ifadeler": [("0", "sok" if p["durum"] in ("dar", "acik") else "hesap"), ("T0", p["ifade"]), ("K0", "hesap"), ("I0", "kirp"),

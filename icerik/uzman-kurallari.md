@@ -3,7 +3,7 @@
 Kaynak: arastirma/viral-arastirma.md (2026-11-25) + Mücahit'in geri bildirimleri. Skill'ler güncellenince bu dosya da güncellenir.
 
 ## Kesin kurallar
-1. İlk cümlede firma adını ve sektörünü söyle; ilk 3 saniyede merak uyandır.
+1. İlk cümle izleyicinin derdi/merakı (bkz. Açılış standardı); firma adı ve sektör kancada ya da hemen ardından gelen tanıtım cümlesinde geçsin; ilk 3 saniyede merak uyandır.
 2. Videonun toplamı 30–40 saniye, anlatım 55–85 kelime olsun (ölçüm: uzun videoları izleyiciler 2–3 sn'de bırakıyor).
 3. Firmayla, fiyatıyla, eski tasarımıyla ya da müşterisiyle asla dalga geçme; şakayı kendimize ya da sektörün sevimli gerçeğine yap.
 4. Videoda üç-dört espri olsun; her espri bir tasarım kararını açıklasın, sonda açılışa geri dönen bir cümle olsun. (2026-11-25 "esprileri azaltma"; 2026-12-09 "hep aynı espriler" → sayı değil çeşitlilik önemli)
@@ -21,7 +21,7 @@ Kaynak: arastirma/viral-arastirma.md (2026-11-25) + Mücahit'in geri bildirimler
 16. "Mchttasarım"ı anlatımda "Me Ce He Te Tasarım" okunuşuyla yaz.
 17. Kapanışı yazma; kod her bölümde dönen kapanış cümlelerinden birini kendisi ekler (hepsi "yorumlara firma adı + sektör, en çok beğeni alan kazanır" mekaniğini taşır).
 18. Kapanışa "beğen", "paylaş", "etiketle", "takip et" isteği ekleme.
-19. Bölüm numarasını ("Gün 12") ve seçilen yorumu ilk karenin yazısı olarak ver.
+19. İlk karenin büyük yazısı kancadır ("ekran_kanca"); bölüm numarası ("Gün 12") ve seçilen yorum yalnız küçük etiket olarak durur (2026-12-24).
 20. Tasarımın vitrin ve konsept olduğunu ima et; firmanın onayladığını ya da satın aldığını söyleme.
 21. Ekran yazılarına anahtar kelimeyi koy: "kartvizit tasarımı" ya da "web sitesi tasarımı" + sektör.
 22. Açıklama metninin ilk satırını "<Firma> için <perdah/özellik> <kartvizit/web sitesi> tasarımı – Gün <n>" biçiminde yaz.
@@ -185,6 +185,16 @@ Sen sıradan içerik üreten bir yazar değilsin; bu hesabın hedef kitlesini ta
 
 ### Dopamin döngüsü (2026-12-18)
 15. DÖNGÜ ZİNCİRİ: Tek açık döngü yetmez; video art arda kapanıp yeniden açılan döngülerle ilerler. Her döngü 4 adımdır: (1) Risk — izleyicinin kaybedeceği/kazanacağı somut bir şey, (2) Büyük soru — "peki ne oldu / neden / nasıl" sorusu, (3) Ters köşe — beklenmeyen cevap ya da gelişme, (4) Yeniden kanca — cevap verilir verilmez yeni bir soru/gerilim açılır ("ama asıl mesele…"). 15-30 sn'lik videoda en az 2 döngü; son döngü kaydet/gönder çağrısıyla (13. madde) kapanır. Ters köşe uydurma olamaz (9. madde); döngü yazmak için yalan söylenmez.
+
+## Açılış standardı (2026-12-24, ölçüm: kartvizit/siteci videoları ~100–150 erişim, ort. izlenme 2–4 sn, gönderme ~0)
+Sorun ceza değil, ilk saniyede kaydırılma. Ekranda 0. karede bitmiş tasarımın büyük hâli + dev kanca yazısı durur; bu yazıyı "ekran_kanca" alanı belirler.
+1. **Üç kanal aynı mesaj:** ilk görüntü (bitmiş kart/site), ilk sesli cümle ("kanca") ve ekran yazısı ("ekran_kanca") aynı şeyi söyler. "ekran_kanca" kancadaki en az bir kelimeyi AYNEN içerir, 3-6 kelimedir; sessiz izleyen de ilk saniyede konuyu anlar.
+2. **Kanca izleyicinin derdidir:** esnafın yaşadığı sorun, merak edilen bir tasarım kararı, somut fayda ya da şaşırtan DOĞRU bilgi. Firma adı, "Gün 12", "Bugünün firması", selam ve tanıtım kanca DEĞİLDİR (firma adı kancada ya da hemen ardından gelen tanıtım cümlesinde geçer).
+3. **İçerikten çıkar, uydurma:** kanca, videoda gerçekten gösterilen kararı (perdah, renk, site özelliği) vaat eder ve video bu vaadi öder. Sayı, istatistik, müşteri iddiası uydurulmaz; bilgi havuzu dışı bilgi yok.
+4. **Ölçülen dersle uyum:** soru yerine düz iddia/bilgi cümlesi daha iyi tuttu (Ne tutuyor bölümleri); sesli kanca 9-15 kelime, ekran kancası 3-6 kelime.
+5. **İlk 3 saniyede konu netleşir:** "Bugün size … anlatacağız", "hadi başlayalım" türü giriş yok; ikinci cümle (tanıtım) firmayı bağlar ve merakı büyütür.
+6. Örnek (birebir kopyalama, mekanizmayı al): kanca "Dönercinin kartı yağlı elde silinmesin diye mat yaptık." → ekran_kanca "Yağlı elde silinmeyen kart"; kanca "Telefondan bakan müşteri ilk iki saniyede çalışma saatini arar." → ekran_kanca "Müşteri önce saati arar".
+7. **Anlaşılır kanca (2026-12-24 kullanıcı kararı):** izleyici kancayı ilk okuyuşta/duyuşta anlar ve "nasıl?" diye merak eder. Neyle kıyaslandığı belirsiz karşılaştırma YASAK ("Pakete giren kâğıt kartvizitten dayanıklı" anlamca tuhaf, merak açmadı; kod bu kalıbı reddeder). İyi kalıplar: (a) yorumun/esnafın kendi isteği kısaltılmış ("Usta, kart yağlı elde silinmesin"), (b) "<sektör> için nasıl bir kart/site?" merak sorusu ("Dönerci için nasıl bir kart?"), (c) firmanın gerçek derdi + vaat ("Paketteki kart çöpe gitmesin"). Kanca videoda gösterilen kararı vaat eder; video cevabı verir.
 
 ## Ne tutuyor (otomatik, son güncelleme 2026-12-21) — @kartvizitci.tr
 Öğrenme döngüsü (Pzt/Per) bu bölümü hesabın kendi ölçümünden yeniden yazar — elle düzenleme. Veri: son 60 günün 23 olgun Reels'i (24 saati geçmiş), ölçüt: görüntülenme. Marka kurallarıyla çelişirse marka kuralları geçerli; örnek cümleleri KOPYALAMA, işe yarayan mekanizmayı kullan.

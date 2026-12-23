@@ -76,6 +76,17 @@
       #ozellikler { position: absolute; left: 110px; top: 1070px; width: 800px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
       .oz { display: flex; align-items: center; gap: 14px; padding: 18px 22px; border-radius: 22px; background: #fff; border: 1px solid rgba(15,20,40,0.08); box-shadow: 0 18px 40px rgba(15,20,40,0.14); font-size: 32px; font-weight: 800; white-space: nowrap; }
       .oz i { flex: none; width: 44px; height: 44px; border-radius: 13px; background: #e3122b; color: #fff; font-style: normal; font-size: 26px; display: flex; align-items: center; justify-content: center; }
+      /* 2026-12-24 açılış standardı: 0. karede bitmiş site + büyük kanca (hat/acilis.py, YORUMDAN_ACILIS=0 ile kapanır) */
+      #acilis-gorsel { position: absolute; inset: 0; overflow: hidden; z-index: 6; background: #0c0f1a; }
+      #ac-arka { position: absolute; left: 0; top: 0; width: 1080px; height: auto; }
+      #ac-karart { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,15,26,0.94) 0%, rgba(12,15,26,0.82) 34%, rgba(12,15,26,0.45) 70%, rgba(12,15,26,0.3) 100%); }
+      #ac-tel { position: absolute; left: 100px; width: 880px; height: 1500px; border-radius: 64px; overflow: hidden; background: #fff; border: 14px solid #14161c; box-shadow: 0 50px 110px rgba(0,0,0,0.55); }
+      #ac-mobil { position: absolute; left: 0; top: 0; width: 852px; height: auto; }
+      .ust.ac-ust { left: 90px; top: 250px; width: 900px; z-index: 7; }
+      .ac-kanca { margin-top: 22px; font-weight: 900; line-height: 1.04; color: #fff; letter-spacing: -0.01em; text-shadow: 0 6px 24px rgba(0,0,0,0.35); }
+      .ac-kanca .kv { color: #ff3a4f; font-weight: 900; }
+      .ac-alt { margin-top: 24px; }
+      .ac-cip { display: inline-block; padding: 10px 24px; border-radius: 999px; background: rgba(255,255,255,0.14); border: 2px solid rgba(255,255,255,0.4); color: #fff; font-size: 32px; font-weight: 800; }
       #flas { position: absolute; inset: 0; background: #fff; opacity: 0; }
     </style>
   </head>
@@ -218,6 +229,12 @@
         var VURUS = YANLIS ? [Z.K1, Z.K2, Z.O0] : [Z.K1, Z.O0];
         function yakinKamera(t) { var D = EW / 0.92 / 0.3007, cx = EKR.x, cy = LY + EKR.y, cz = EKR.z, dr = sn((t - Z.K0) / Math.max(1, Z.CI - Z.K0));
           return { x: cx + 0.35 * Math.sin(dr * 5), y: cy + 0.55 + 0.15 * Math.cos(dr * 4), z: cz + D, hx: cx, hy: cy - 0.05, hz: cz }; }
+        var RT = V.acilis ? 22 : 23.5;
+        // 2026-12-24 (kullanıcı: 4. sn'de boş gri stüdyo + küçük cihazlar): yeni açılışta "Bugünkü firma" sahnesi yakın plan —
+        // dizüstü ekranı kadrajı doldurur, telefon önde ve büyük; kamera yavaşça kayar (donuk değil). Yalnız V.acilis.
+        var TEL_F = { x: 0.95, y: -0.877, z: 2.7, rx: 0.02, ry: -0.3, s: 0.62 };
+        function firmaKamera(t) { var u = io(aral(t, Z.T, Z.K0));
+          return { x: -0.35 + 0.4 * u, y: 1.4, z: 15 - 1.2 * u, hx: -0.3 + 0.15 * u, hy: 0.3, hz: 0 }; }
         function genel(a, R, y, hy) { return { x: -0.2 + R * Math.sin(a), y: y, z: -0.2 + R * Math.cos(a), hx: -0.2, hy: hy, hz: -0.2 }; }
         function durum(t) {
           var k, tl = Object.assign({}, TELM), lp = LAPM();
@@ -227,11 +244,12 @@
             tl.y = TELM.y + 5 * (1 - d2 * d2); tl.ry = TELM.ry - 3 * (1 - cik(d2)); if (t < 0.4) tl.y = 30;
             k = genel(-0.16 + 0.12 * io(aral(t, 0, Z.T)), 23 - 1.2 * cik(aral(t, 0, Z.T)), 1.6, -0.45);
             [0.45, 0.85].forEach(function (c) { if (t > c && t < c + 0.45) { var s = 0.13 * Math.exp(-(t - c) * 10) * Math.sin((t - c) * 70); k.x += s; k.y += s * 0.6; } });
-          } else if (t < Z.K0) {
-            k = genel(-0.25 + 0.42 * io(aral(t, Z.T, Z.K0)), 23.5, 1.6, -0.5);
+          } else if (t < Z.K0) {   // 2026-12-24: yeni açılışta "Bugünkü firma" sahnesi yakın plan (cihazlar kadrajı doldurur)
+            if (V.acilis) { k = firmaKamera(t); tl = Object.assign({}, TEL_F); }
+            else k = genel(-0.25 + 0.42 * io(aral(t, Z.T, Z.K0)), RT, 1.6, -0.5);
           } else if (t < Z.CI) {
-            var g = cik(aral(t, Z.K0, Z.K0 + 0.7)); lp = kar(LAPM(), LAPON(), g); tl = kar(TELM, TEL_YOK, g);
-            k = kar(genel(0.17, 23.5, 1.6, -0.5), yakinKamera(t), g);
+            var g = cik(aral(t, Z.K0, Z.K0 + 0.7)); lp = kar(LAPM(), LAPON(), g); tl = kar(V.acilis ? TEL_F : TELM, TEL_YOK, g);
+            k = kar(V.acilis ? firmaKamera(Z.K0) : genel(0.17, RT, 1.6, -0.5), yakinKamera(t), g);
           } else if (t < Z.H) {
             var g2 = cik(aral(t, Z.CI, Z.CI + 0.9)); lp = kar(LAPON(), LAPM(), g2); tl = kar(TEL_YOK, TELM, g2);
             k = kar(yakinKamera(Z.CI), genel(-0.2 + 0.15 * io(aral(t, Z.CI, Z.H)), 22, 1.6, -0.5), g2);
@@ -271,6 +289,9 @@
             else if (tur === "solgun") tl.fromTo(g[0], { opacity: 0, y: 24 }, Object.assign({ opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, ir), s);
             else if (tur === "salla") tl.fromTo(g[0], { x: 0 }, Object.assign({ keyframes: { x: [0, -16, 13, -9, 5, 0] }, duration: 0.4, ease: "none" }, ir), s);
             else if (tur === "kalp") tl.fromTo(g[0], { y: 0, opacity: 0, scale: 0.4 }, Object.assign({ keyframes: { y: [0, -160, -340], opacity: [0, 1, 0], scale: [0.4, 1.1, 0.9] }, duration: 1.7, ease: "none" }, ir), s);
+            else if (tur === "oturt") tl.fromTo(g[0], { scale: 1.07 }, Object.assign({ scale: 1, duration: 0.6, ease: "expo.out", transformOrigin: "0% 50%" }, ir), s);   // 0. karede tam görünür (opaklık 1)
+            else if (tur === "kaydir") tl.fromTo(g[0], { y: 0 }, Object.assign({ y: g[3], duration: g[4], ease: "power1.inOut" }, ir), s);
+            else if (tur === "yavas") tl.fromTo(g[0], { scale: 1.06 }, Object.assign({ scale: 1, duration: g[3], ease: "power1.out", transformOrigin: "50% 0%" }, ir), s);
             else if (tur === "gizle") tl.set(g[0], { display: "none" }, s);
             else if (tur === "goster") tl.set(g[0], { display: "inline-flex" }, s);
             else if (tur === "zipzip") tl.fromTo(g[0], { y: -8 }, Object.assign({ y: 8, duration: 0.3, yoyo: true, repeat: 11, ease: "sine.inOut" }, ir), s);

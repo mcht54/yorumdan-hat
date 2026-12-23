@@ -72,7 +72,8 @@ def okunuslar(h: dict) -> dict:
 
 
 SEMA = """{
- "kanca": "1 cümle, en fazla 12 kelime: alışkanlık + merak. (ör. 'Günde bir kahve. Masum görünüyor, değil mi?')",
+ "kanca": "1 cümle, en fazla 12 kelime: alışkanlık + SONUNDA ekran_kanca'daki merak sorusu. (ör. 'Günde bir kahve. Masum görünüyor, değil mi?')",
+ "ekran_kanca": "videonun 0. karesinde dev puntoyla yazılacak 3-6 kelimelik MERAK SORUSU, soru işaretiyle biter; kancanın sonundaki soruyu taşır. RAKAM, TUTAR, 'lira', 'bin' YAZMA: tutar hemen altındaki dev çipte zaten yazılı (ör. 'Her gün kahve: yılda kaça patlıyor?')",
  "teshis": ["alışkanlığın günlük/haftalık/aylık tutarını ('günde', 'haftada' diyerek) söyleyen 1 cümle; 'dönem' kelimesi yasak", "sıcak espri, 1 cümle (cüzdanın ya da herkesin bildiği an)"],
  "kalemler": ["AYLIK tutarı okunuşuyla söyleyen 1 cümle", "YILLIK tutarı okunuşuyla söyleyen 1 cümle", "ON YILLIK tutarı okunuşuyla söyleyen 1 cümle (bugünkü fiyatla)"],
  "ipucu": ["vazgeçmeden azaltmanın tek uygulanabilir yolu (yarıya indir, haftada iki gün ara ver, evde hazırla…)", "esprili kısa tamamlayıcı"],
@@ -194,7 +195,9 @@ def gorsel(a: dict, h: dict, s: dict, gun: int) -> dict:
             x.update({"renk": RENK[x["kod"]], "ikon": IKON[x["kod"]], "yuzde": max(1, round(100 * x["tutar"] / h["on_yil"]))})
     sonuc = (f'<div class="etiket"><i></i>Yarıya indirirsen</div><div class="sayac-ust">Her yıl cebinde</div>'
              f'<div class="sayac" id="sayac" data-v="{h["yarisi"]}">0 ₺</div><div class="uyari">Hesap bugünkü fiyatla yapılmıştır; genel bilgidir.</div>')
-    return {"kanca": f'<div class="etiket dolu" id="kanca-et"><i></i>{e(et)}</div>{bal}{cip}', "teshis": teshis, "gruplar": satirlar,
+    return {"kanca": f'<div class="etiket dolu" id="kanca-et"><i></i>{e(et)}</div>{bal}{cip}', "teshis": teshis,
+            "kanca_parca": [f'<div class="etiket dolu" id="kanca-et"><i></i>{e(et)}</div>', bal, cip], "gruplar": satirlar,
+            "ac_on": (f"{donem} {a['ne']}:" if len(str(a["ne"]).split()) <= 3 else ""), "ac_soru": "yılda kaça patlıyor?",
             "kalem_etiket": "Hesap büyüyor", "sonuc": sonuc, "cta": ("Sıradaki alışkanlık", "senin olsun!"), "yorum_yazi": "Alışkanlık + fiyatı",
             "marka_alt": "Her gün bir hesap", "ifadeler": [("0", "hesap"), ("T0", "mutlu"), ("K0", "sok"), ("I0", "kirp"), ("S0", "mutlu"), ("C", "mutlu")],
             "paralar": [("0", 3), ("K0", 1), ("S0", 4), ("C", 3)], "log": f"alışkanlık {a['ne']} yılda {h['yil']}"}

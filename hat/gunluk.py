@@ -13,6 +13,7 @@ import random
 import subprocess
 import traceback
 
+import acilis
 import banka
 import kartvizit
 import panel
@@ -257,18 +258,20 @@ def bolum_para(deneme: bool, bicim: str = "butce") -> dict | None:
     sorun = kalite(cikti, r["sure"])
     if sorun:
         gunluk(f"para: kalite denetimi geçmedi {sorun} → paylaşılmadı ({cikti})"); return None
+    ak = acilis.denetle(cikti, s, "para", gunluk, r.get("ekran_kanca"))   # 2026-12-24 açılış ölçümü: yalnız kayıt, yayını durdurmaz
     if bicim == "butce":
         metin = para.aciklama(s, k, ay.get("ai_etiketi", True), p)
     elif bicim == "kapisma":
         metin = karsilastirma.aciklama(s, ka, kb, pa, pb, ay.get("ai_etiketi", True))
     else:
         metin = aliskanlik.aciklama(s, k, p, ay.get("ai_etiketi", True))
-    kat = uygunsuz(metin, k.get("yorum", ""), *para.metinler(s))
+    kat = uygunsuz(metin, k.get("yorum", ""), *para.metinler(s), str(r.get("ekran_kanca") or ""))
     if kat:
         gunluk(f"para: GÜVENLİK KAPISI ({kat}) → paylaşılmadı ({cikti})"); return None
     cikti.with_suffix(".txt").write_text(metin)
     satir = {"gun": gun, "tarih": tarih, "bicim": bicim, "maas": k.get("maas"), "maas_b": (k.get("_b") or {}).get("maas"), "durum": p.get("durum"), "ne": k.get("ne"), "yil": p.get("yil"), "kaynak": k["kaynak"], "kullanici": k.get("kullanici"),
-             "yorum_id": k.get("yorum_id"), "senaryo_kaynak": s.get("_kaynak"), "video": str(cikti), "medya_id": None}
+             "yorum_id": k.get("yorum_id"), "senaryo_kaynak": s.get("_kaynak"), "video": str(cikti), "medya_id": None,
+             "acilis_puan": (ak or {}).get("puan"), "acilis_gecti": (ak or {}).get("gecti")}
     if canli:
         # P0 (2026-12-01) hata dersi: kullanılan işareti yalnız başarılı paylaşımdan sonra yazılıyordu; Instagram reddedince
         # (29-30.11 ProcessingFailedError) aynı yorum/çift ertesi gün yeniden seçildi. Artık deneme anında işaretlenir.
@@ -359,8 +362,9 @@ def bolum(tur: str, deneme: bool, bicim: str = "butce") -> dict | None:
     if sorun:
         gunluk(f"{tur}: kalite denetimi geçmedi {sorun} → paylaşılmadı ({cikti})")
         return None
+    ak = acilis.denetle(cikti, s, tur, gunluk, r.get("ekran_kanca"))   # 2026-12-24 açılış ölçümü: yalnız kayıt, yayını durdurmaz
     metin = aciklama(tur, s, firma, ek)
-    kat = uygunsuz(metin, firma.get("firma", ""), firma.get("yorum", ""), *[c for _, c in senaryo._metinler(tur, s)])
+    kat = uygunsuz(metin, firma.get("firma", ""), firma.get("yorum", ""), *[c for _, c in senaryo._metinler(tur, s)], str(r.get("ekran_kanca") or ""))
     if kat:  # son kapı: model ne derse desin argo/bahis/kumar/+18 paylaşılmaz
         gunluk(f"{tur}: GÜVENLİK KAPISI ({kat}) → paylaşılmadı ({cikti})")
         if fikir_id:
@@ -368,7 +372,8 @@ def bolum(tur: str, deneme: bool, bicim: str = "butce") -> dict | None:
         return None
     (cikti.with_suffix(".txt")).write_text(metin)
     kayit_satir = {"gun": gun, "tarih": tarih, "firma": firma["firma"], "sektor": firma["sektor"], "yildiz": yil["kod"], "video": str(cikti),
-                   "duzen": r.get("duzen"), "arka_mod": r.get("arka_mod"), "rozet": r.get("rozet"), "motif": r.get("motif"), "varyant": r.get("varyant"), "senaryo_kaynak": s.get("_kaynak"), "akis": s.get("_akis"), "acilis": s.get("_acilis"), "kaynak": firma["kaynak"], "kullanici": firma.get("kullanici"), "medya_id": None}
+                   "duzen": r.get("duzen"), "arka_mod": r.get("arka_mod"), "rozet": r.get("rozet"), "motif": r.get("motif"), "varyant": r.get("varyant"), "senaryo_kaynak": s.get("_kaynak"), "akis": s.get("_akis"), "acilis": s.get("_acilis"), "kaynak": firma["kaynak"], "kullanici": firma.get("kullanici"), "medya_id": None,
+                   "acilis_puan": (ak or {}).get("puan"), "acilis_gecti": (ak or {}).get("gecti")}
     if canli:
         ig = Instagram(tur)
         ortaklar = list(h.get("ortak", []))

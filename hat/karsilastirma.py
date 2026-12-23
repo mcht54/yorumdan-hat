@@ -80,6 +80,17 @@ def _etiket(k: dict, diger: dict | None = None) -> str:
     return temel
 
 
+def ac_on(a: dict, b: dict) -> str:
+    """Ekran kancasının ön eki (2026-12-24): yalnız iki bütçede GERÇEKTEN ortak olan durum; uydurma yok."""
+    if int(a["maas"]) == int(b["maas"]):
+        return "Aynı maaş, iki hayat:"
+    if a.get("sehir") and a.get("sehir") == b.get("sehir"):
+        if a.get("konut") == b.get("konut") == "kira" and a.get("kira") and int(a["kira"]) == int(b.get("kira") or 0):
+            return "Aynı şehir, aynı kira:"
+        return "Aynı şehir, iki maaş:"
+    return "İki maaş, iki bütçe:"
+
+
 def okunuslar(a: dict, b: dict, pa: dict, pb: dict) -> dict:
     y = butce.yazi
     o = {"a_maas": y(a["maas"]) + " lira", "b_maas": y(b["maas"]) + " lira",
@@ -91,7 +102,8 @@ def okunuslar(a: dict, b: dict, pa: dict, pb: dict) -> dict:
 
 
 SEMA = """{
- "kanca": "1 cümle, en fazla 12 kelime: iki maaşı okunuşla söyle + 'kim daha rahat?' merakı",
+ "kanca": "1 cümle, en fazla 12 kelime: iki maaşı okunuşla söyle, SONUNDA 'kim daha rahat?' merak sorusunu aynen sor",
+ "ekran_kanca": "videonun 0. karesinde dev puntoyla yazılacak 3-6 kelimelik MERAK SORUSU, 'kim daha rahat?' ile biter. RAKAM, TUTAR, 'lira', 'bin' YAZMA: iki maaş hemen altındaki dev çiplerde zaten yazılı. Başına yalnız DOĞRU olan ortak durumu koy: (ör. 'Aynı şehir, iki maaş: kim daha rahat?'; aynı kira/aynı maaş yalnız gerçekten aynıysa)",
  "teshis": ["iki kişinin durumunu tanıtan 1 cümle (şehir, kira)", "esprili 1 cümle (cüzdanın hakemliği, iki cüzdanın atışması)"],
  "kalemler": ["A kişisinin kenara ayırabildiği yıllık tutar ya da açığı (verilen okunuşla) 1 cümle", "B kişisinin yıllık tutarı ya da açığı 1 cümle", "oranı karşılaştıran 1 cümle (maaşın yüzde kaçı kenara)"],
  "ipucu": ["iki kişiye de yarayacak tek uygulanabilir ipucu", "esprili tamamlayıcı"],
@@ -141,6 +153,7 @@ def yaz_senaryo(a: dict, b: dict, pa: dict, pb: dict, gun: int) -> dict:
 {('MAAŞLAR AYNI: farkı ' + ' / '.join(ayirici(a, b) or ('', '')) + ' yaratıyor. Kancada "X maaş mı X maaş mı" DEME; aynı maaşın neden farklı sonuç verdiğini merak konusu yap.') if int(a['maas']) == int(b['maas']) else ''}
 A: {_etiket(a, b)} · {para.ozet(a)} · durum {pa['durum']} · yıllık kenara '{o['a_yil']}' · aylık açık '{o['a_acik']}' · maaşın {o['a_oran']} kadarı kenara
 B: {_etiket(b, a)} · {para.ozet(b)} · durum {pb['durum']} · yıllık kenara '{o['b_yil']}' · aylık açık '{o['b_acik']}' · maaşın {o['b_oran']} kadarı kenara
+Ekran kancası için doğru ortak durum: '{ac_on(a, b)}' → ekran_kanca '{ac_on(a, b)} kim daha rahat?' gibi olsun.
 Maaş okunuşları: A '{o['a_maas']}', B '{o['b_maas']}'. Kenara 0 ise o kişi için açığı söyle. Okunuşları HARFİ HARFİNE kullan, rakam yazma.
 Kimseyi küçümseme; asgari ücretliyle dalga geçme. Mesaj: bütçe yöntemi maaştan önemli.
 Son kancalar (tekrar etme): {json.dumps(oku('para-son-kancalar.json', [])[-8:], ensure_ascii=False)}
@@ -202,7 +215,9 @@ def gorsel(a: dict, b: dict, pa: dict, pb: dict, s: dict, gun: int) -> dict:
     fark = abs(pa["kenara_yil"] - pb["kenara_yil"])
     sonuc = (f'<div class="etiket"><i></i>🅰 {e(_etiket(a, b))} · 🅱 {e(_etiket(b, a))}</div><div class="sayac-ust">Yıllık fark</div>'
              f'<div class="sayac" id="sayac" data-v="{fark}">0 ₺</div><div class="uyari">Genel bütçe önerisidir, yatırım tavsiyesi değildir.</div>')
-    return {"kanca": f'<div class="etiket dolu" id="kanca-et"><i></i>{e(et)}</div>{bal}{cip}', "teshis": teshis, "gruplar": satir,
+    return {"kanca": f'<div class="etiket dolu" id="kanca-et"><i></i>{e(et)}</div>{bal}{cip}', "teshis": teshis,
+            "kanca_parca": [f'<div class="etiket dolu" id="kanca-et"><i></i>{e(et)}</div>', bal, cip], "gruplar": satir,
+            "ac_on": ac_on(a, b), "ac_soru": "kim daha rahat?",
             "kalem_etiket": "🅰 solda · 🅱 sağda", "sonuc": sonuc, "cta": ("Sıradaki kapışma", "seninle!"), "yorum_yazi": "Maaş + kira + şehir",
             "marka_alt": "Her gün bir kapışma", "ifadeler": [("0", "sok"), ("T0", "hesap"), ("K0", "hesap"), ("I0", "kirp"), ("S0", "mutlu"), ("C", "mutlu")],
             "paralar": [("0", 2), ("S0", 4), ("C", 3)], "log": f"kapışma {a['maas']} vs {b['maas']}"}

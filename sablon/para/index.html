@@ -94,6 +94,16 @@
       #marka { position: absolute; left: 90px; top: 790px; width: 900px; display: flex; flex-direction: column; gap: 6px; }
       #marka b { font-family: Guclu, Inter, sans-serif; font-size: 96px; font-weight: 800; color: var(--yesil2); }
       #marka span { font-size: 42px; font-weight: 700; color: #6d7a72; }
+      /* 2026-12-24 açılış standardı: 0. karede dev kanca + tutar çipleri + maskot (hat/acilis.py, YORUMDAN_ACILIS=0 ile kapanır) */
+      .ac-kanca { margin-top: 22px; font-family: Guclu, Inter, sans-serif; font-weight: 800; line-height: 1.02; color: var(--yesil); letter-spacing: -0.01em; }
+      .ac-kanca .kv { color: var(--mercan); font-weight: 800; }
+      .ac-ust .cipler { margin-top: 26px; }
+      .ac-bal .balon { margin-top: 24px; padding: 18px 24px; border-radius: 28px; border-width: 3px; gap: 16px; box-shadow: 0 10px 0 rgba(13, 59, 42, 0.12); }
+      .ac-bal .avatar { width: 60px; height: 60px; padding: 4px; }
+      .ac-bal .avatar span { font-size: 24px; border-width: 3px; }
+      .ac-bal .balon-kim { font-size: 24px; margin-bottom: 4px; }
+      .ac-bal .balon-metin { font-size: 32px; line-height: 1.18; }
+      .ac-bal .kalp { font-size: 24px; } .ac-bal .kalp b { font-size: 30px; }
       #flas { position: absolute; inset: 0; background: #fff; opacity: 0; }
     </style>
   </head>
@@ -136,6 +146,8 @@
             else if (tur === "panel") tl.fromTo(g[0], { yPercent: 100 }, Object.assign({ yPercent: 0, duration: 0.55, ease: "expo.out" }, ir), s);
             else if (tur === "solgun") tl.fromTo(g[0], { opacity: 0, y: 24 }, Object.assign({ opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, ir), s);
             else if (tur === "salla") tl.fromTo(g[0], { x: 0 }, Object.assign({ keyframes: { x: [0, -16, 13, -9, 5, 0] }, duration: 0.4, ease: "none" }, ir), s);
+            else if (tur === "oturt") tl.fromTo(g[0], { scale: 1.07 }, Object.assign({ scale: 1, duration: 0.6, ease: "expo.out", transformOrigin: "0% 50%" }, ir), s);   // 0. karede tam görünür
+            else if (tur === "nabiz") tl.fromTo(g[0], { scale: 1 }, Object.assign({ keyframes: { scale: [1, 1.08, 1] }, duration: 0.45, ease: "none", transformOrigin: "50% 50%" }, ir), s);   // söylenirken vurgulanır, hep görünür
             else if (tur === "zipzip") tl.fromTo(g[0], { y: -8 }, Object.assign({ y: 8, duration: 0.3, yoyo: true, repeat: 9, ease: "sine.inOut" }, ir), s);
             else if (tur === "dolgu") tl.fromTo(g[0], { scaleX: 0 }, Object.assign({ scaleX: 1, duration: 1.1, ease: "power2.out", transformOrigin: "0% 50%" }, ir), s);
             else if (tur === "para") tl.fromTo(g[0], { y: -260, opacity: 0, rotation: -30 }, Object.assign({ keyframes: { y: [-260, 380, 560], opacity: [0, 1, 0], rotation: [-30, 20, 40] }, duration: 1.4, ease: "none" }, ir), s);
