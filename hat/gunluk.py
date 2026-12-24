@@ -15,7 +15,7 @@ import traceback
 
 import acilis
 import banka
-import bilgi
+import bilgi as bilgi_seri
 import kartvizit
 import panel
 import platform_ayar
@@ -307,13 +307,13 @@ def bolum_bilgi(s: dict, canli: bool, kd: str, kayit: list, gun: int, h: dict, a
     tur = "web"
     tarih = dt.datetime.now().strftime("%Y%m%d-%H%M")
     cikti = CIKTI / f"{tur}-gun{gun:03d}-{tarih}.mp4"
-    r = bilgi.yap(s, IS / f"{tur}-{tarih}", cikti)
+    r = bilgi_seri.yap(s, IS / f"{tur}-{tarih}", cikti)
     sorun = kalite(cikti, r["sure"])
     if sorun:
         gunluk(f"{tur}: kalite denetimi geçmedi {sorun} → paylaşılmadı ({cikti})")
         return None
     ak = acilis.denetle(cikti, s, tur, gunluk, r["ekran_kanca"])
-    metin = bilgi.aciklama(s, bool(ay.get("ai_etiketi")))
+    metin = bilgi_seri.aciklama(s, bool(ay.get("ai_etiketi")))
     cikti.with_suffix(".txt").write_text(metin)
     satir = {"gun": gun, "tarih": tarih, "firma": s["ekran_kanca"], "sektor": f"Esnafa bilgi {s['_sira']}/{s['_toplam']}", "yildiz": None, "bicim": "bilgi",
              "bilgi_id": s["id"], "video": str(cikti), "senaryo_kaynak": "banka", "kaynak": "bilgi", "kullanici": None, "medya_id": None,
@@ -346,7 +346,7 @@ def bolum(tur: str, deneme: bool, bicim: str = "butce") -> dict | None:
         gunluk(f"{tur}: panelde tüm platformlar kapalı, bugün bölüm üretilmedi"); return None
     gun = len([k for k in kayit if platform_ayar.paylasildi(k) or deneme or not canli]) + 1
     if tur == "web":
-        bg = bilgi.bugunku(dt.date.fromisoformat(os.environ["BILGI_TARIH"]) if deneme and os.environ.get("BILGI_TARIH") else None)
+        bg = bilgi_seri.bugunku(dt.date.fromisoformat(os.environ["BILGI_TARIH"]) if deneme and os.environ.get("BILGI_TARIH") else None)
         if bg:   # seri bitince (bilgi.json "bitis") buraya girilmez, hat eski biçimde sürer
             return bolum_bilgi(bg, canli, kd, kayit, gun, h, ay)
     medya, ylar = yorumlar.topla(tur, deneme=deneme or not Instagram(tur).hazir)
