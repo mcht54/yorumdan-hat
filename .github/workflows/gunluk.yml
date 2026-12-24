@@ -19,6 +19,7 @@ on:
       hesap: {description: "kartvizit | web | para", default: "para"}
       bicim: {description: "butce | aliskanlik | kapisma (yalnız para)", default: "butce"}
       deneme: {description: "true = paylaşmadan dene", default: "true"}
+      tarih: {description: "yalnız deneme: Siteci bilgi serisinin günü (YYYY-MM-DD)", default: ""}
 permissions:
   contents: read
 jobs:
@@ -61,6 +62,7 @@ jobs:
       IG_WEB_TOKEN: ${{ secrets.IG_WEB_TOKEN }}
       META_WEB_PAGE_ID: ${{ secrets.META_WEB_PAGE_ID }}
       SITE_MUCIDI: ${{ github.workspace }}/.sm
+      BILGI_TARIH: ${{ inputs.tarih }}
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}

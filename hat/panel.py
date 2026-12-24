@@ -175,9 +175,14 @@ def _bolum(tur: str, k: dict, ig: str) -> dict:
 
 
 def _plan(tur: str, ig: str, gun: dt.date, saat_: str, durum: str, hata: str | None = None) -> dict:
+    bg = None
+    if tur == "web":   # 2 haftalık bilgi serisinde planda günün konusu görünür
+        import bilgi
+        bg = bilgi.bugunku(gun)
     return {
-        "id": f"{tur}-{gun:%Y%m%d}-plan", "gun": gun.isoformat(), "saat": saat_, "baslik": "Yorumlardan seçilecek maaş" if tur == "para" else "Yorumlardan seçilecek firma", "bolum_no": None,
-        "sektor": "", "konu": f"@{ig}", "durum": durum,
+        "id": f"{tur}-{gun:%Y%m%d}-plan", "gun": gun.isoformat(), "saat": saat_,
+        "baslik": bg["ekran_kanca"] if bg else "Yorumlardan seçilecek maaş" if tur == "para" else "Yorumlardan seçilecek firma", "bolum_no": None,
+        "sektor": f"Esnafa bilgi {bg['_sira']}/{bg['_toplam']}" if bg else "", "konu": f"@{ig}", "durum": durum,
         "platformlar": [*([{"anahtar": "instagram", "ad": "Instagram Reels", "durum": "hata" if durum == "hata" else "bekliyor", "link": None}]
                           if platform_ayar.acik(tur, "instagram") else []),   # panelde kapalı platform planda gösterilmez
                         *([{"anahtar": "facebook", "ad": "Facebook Reels", "durum": "bekliyor", "link": None}]

@@ -1,0 +1,2086 @@
+{
+ "baslangic": "2026-12-25",
+ "bitis": "2027-01-07",
+ "aciklama": "Siteci Abi 2 haftalık bilgi serisi (kullanıcı isteği 2026-12-24). Bitiş tarihinden sonra hat kendiliğinden eski 'yorumdan site' biçimine döner.",
+ "videolar": [
+  {
+   "tarih": "2026-12-25",
+   "id": "tatil-saati",
+   "arka": "firin-raf",
+   "kanca_adaylari": [
+    "Yılbaşında dükkânın Google'da açık mı görünüyor?",
+    "Yılbaşında kapına gelen müşteri kapalı kepenk görürse suçlu kim?",
+    "Bir Ocak'ta açıksan bunu müşteriden başka kim biliyor?",
+    "Tek bir ayar yüzünden yılbaşında bir yıldız yiyebilirsin.",
+    "Şu an telefonundan bak: yılbaşı saatin ne yazıyor?"
+   ],
+   "kanca": "Yılbaşında dükkânın Google'da açık mı görünüyor?",
+   "kanca_nedeni": "Doğrudan soru; bir hafta sonrasının tarihi olduğu için dükkân sahibi hemen kendi saatini merak ediyor.",
+   "ekran_kanca": "Yılbaşında dükkânın açık mı görünüyor?",
+   "acilis_ekran": {
+    "tip": "isletme",
+    "foto": "firin-raf",
+    "ad": "Yıldız Fırın",
+    "sektor": "Fırın",
+    "puan": 4.6,
+    "yorum": 128,
+    "durum": "acik",
+    "durum_metin": "Açık · Kapanış 21.00",
+    "satirlar": [
+     [
+      "saat",
+      "1 Ocak Cuma  08.00 – 21.00"
+     ]
+    ]
+   },
+   "sahneler": [
+    {
+     "metin": "Tatil saatini girmediysen müşteri her günkü saatini görür.",
+     "baslik": "Google her günkü saatini gösterir",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "1 Ocak Cuma",
+      "satirlar": [
+       {
+        "ad": "Google'da yazan",
+        "deger": "08.00 – 21.00",
+        "ton": ""
+       },
+       {
+        "ad": "Gerçekte",
+        "deger": "Kapalı",
+        "ton": "kotu"
+       }
+      ]
+     }
+    },
+    {
+     "metin": "Kalkıp gelir, kepenge bakar, dönüşte de bir yıldız bırakır.",
+     "baslik": "Sonra bu yorum gelir",
+     "ekran": {
+      "tip": "yorum",
+      "ad": "Kapıda kalan müşteri",
+      "yildiz": 1,
+      "metin": "Açık yazıyordu, geldik kapalıydı. Boşuna yol geldik.",
+      "yanit": null
+     }
+    },
+    {
+     "metin": "Düzeltmesi iki dakika. Google'da kendi işletmeni aç, çalışma saatlerine gir.",
+     "baslik": "1. Çalışma saatlerine gir",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "Profili düzenle",
+      "satirlar": [
+       {
+        "ad": "İşletme adı",
+        "deger": "Yıldız Fırın",
+        "ton": ""
+       },
+       {
+        "ad": "Telefon",
+        "deger": "0264 000 00 00",
+        "ton": ""
+       },
+       {
+        "ad": "Çalışma saatleri",
+        "deger": "Düzenle",
+        "ton": "secili"
+       }
+      ]
+     }
+    },
+    {
+     "metin": "Orada özel çalışma saatleri yazar. Bir Ocak'ı ekle.",
+     "baslik": "2. Özel saat ekle",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "Özel çalışma saatleri",
+      "satirlar": [
+       {
+        "ad": "31 Aralık Perşembe",
+        "deger": "08.00 – 18.00",
+        "ton": ""
+       },
+       {
+        "ad": "1 Ocak Cuma",
+        "deger": "Tarih ekle",
+        "ton": "secili"
+       }
+      ]
+     }
+    },
+    {
+     "metin": "Kapalıysan kapalı işaretle, açıksan saatini yaz, kaydet.",
+     "baslik": "3. Kapalı mı, açık mı? Yaz",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "Özel çalışma saatleri",
+      "satirlar": [
+       {
+        "ad": "31 Aralık Perşembe",
+        "deger": "08.00 – 18.00",
+        "ton": "iyi"
+       },
+       {
+        "ad": "1 Ocak Cuma",
+        "deger": "Kapalı",
+        "ton": "iyi"
+       },
+       {
+        "ad": "2 Ocak Cumartesi",
+        "deger": "08.00 – 21.00",
+        "ton": "iyi"
+       }
+      ]
+     },
+     "damga": "Kaydedildi"
+    }
+   ],
+   "liste_baslik": "Yılbaşı saat ayarı",
+   "liste": [
+    "Google'da işletmeni aç",
+    "Çalışma saatleri → Özel saatler",
+    "31 Aralık ve 1 Ocak'ı gir",
+    "Kaydet, telefondan kontrol et"
+   ],
+   "kapanis": "Yılbaşında dükkân açacak bir esnaf tanıyorsan bu videoyu ona şimdi gönder.",
+   "soru": "Yılbaşında açık mısın, kapalı mı?",
+   "ilk_yorum": "Yılbaşında açık mısın, kapalı mı? Mesleğinle birlikte yaz.",
+   "aciklama": "Yılbaşında dükkânın Google'da açık mı görünüyor?\n\nTatil saatini ayrıca girmezsen müşteri her günkü saatini görür. Google'da işletmeni aç, Çalışma saatleri bölümünden Özel çalışma saatleri'ne gir, 31 Aralık ve 1 Ocak'ı yaz. İki dakikalık iş.",
+   "etiketler": [
+    "#esnaf",
+    "#googleişletme",
+    "#yılbaşı",
+    "#küçükişletme",
+    "#siteciabi"
+   ],
+   "ekran_vurgu": "açık mı"
+  },
+  {
+   "tarih": "2026-12-26",
+   "id": "fazla-para",
+   "arka": "pastane",
+   "kanca_adaylari": [
+    "Yanlışlıkla fazla para gönderdim, iade eder misin?",
+    "Hesabına bin beş yüz yerine on beş bin gelirse ne yaparsın?",
+    "Bu dekontu gören esnaf kendi parasını gönderdi.",
+    "Sipariş gerçek, dekont sahte, giden para senin.",
+    "Esnafı bu ay en çok bu mesaj soyuyor."
+   ],
+   "kanca": "Yanlışlıkla fazla para gönderdim, iade eder misin?",
+   "kanca_nedeni": "Dolandırıcının cümlesiyle açılıyor; bu mesajı alan ya da alabilecek herkes devamını dinlemek zorunda kalıyor.",
+   "ekran_kanca": "Fazla para gönderdim, iade eder misin?",
+   "acilis_ekran": {
+    "tip": "sohbet",
+    "kim": "Yeni müşteri",
+    "alt": "çevrimiçi",
+    "balon": [
+     [
+      "o",
+      "Abi 1.500 TL'lik siparişim vardı."
+     ],
+     [
+      "o",
+      "Yanlışlıkla 15.000 TL göndermişim!"
+     ],
+     [
+      "o",
+      "Dekont: 15.000,00 TL"
+     ],
+     [
+      "o",
+      "Fazlasını iade eder misin? Acil."
+     ]
+    ]
+   },
+   "sahneler": [
+    {
+     "metin": "Mesajın altında bir de dekont var. Tutar doğru, isim doğru.",
+     "baslik": "Dekont gerçek gibi durur",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "Havale dekontu",
+      "satirlar": [
+       {
+        "ad": "Alıcı",
+        "deger": "Senin adın",
+        "ton": ""
+       },
+       {
+        "ad": "Tutar",
+        "deger": "15.000,00 TL",
+        "ton": ""
+       },
+       {
+        "ad": "Durum",
+        "deger": "Gönderildi",
+        "ton": ""
+       }
+      ]
+     }
+    },
+    {
+     "metin": "Ama dekont bir resim. Resmi herkes yapabilir.",
+     "baslik": "Dekont para değil, resim",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "Senin hesabın",
+      "satirlar": [
+       {
+        "ad": "Bugün gelen",
+        "deger": "0,00 TL",
+        "ton": "kotu"
+       },
+       {
+        "ad": "Bakiye",
+        "deger": "Değişmedi",
+        "ton": "kotu"
+       }
+      ]
+     },
+     "damga": "SAHTE"
+    },
+    {
+     "metin": "Sen iyi niyetle fazlasını yollarsın, giden kendi paran olur.",
+     "baslik": "İade ettiğin, kendi paran",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "Giden havale",
+      "satirlar": [
+       {
+        "ad": "Alıcı",
+        "deger": "Tanımadığın biri",
+        "ton": ""
+       },
+       {
+        "ad": "Tutar",
+        "deger": "-13.500,00 TL",
+        "ton": "kotu"
+       }
+      ]
+     }
+    },
+    {
+     "metin": "Kural tek: dekonta bakma, banka uygulamanı aç, hesap hareketine bak.",
+     "baslik": "Banka uygulamanı aç, bak",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "Hesap hareketleri",
+      "satirlar": [
+       {
+        "ad": "Beklenen",
+        "deger": "15.000,00 TL",
+        "ton": ""
+       },
+       {
+        "ad": "Hesaba geçen",
+        "deger": "Yok",
+        "ton": "kotu"
+       },
+       {
+        "ad": "Karar",
+        "deger": "Mal ve para çıkmaz",
+        "ton": "iyi"
+       }
+      ]
+     }
+    },
+    {
+     "metin": "Gerçekten fazla geldiyse iadeyi bankanla konuşarak yap.",
+     "baslik": "Para geldiyse bankana sor",
+     "ekran": {
+      "tip": "liste",
+      "baslik": "Doğrusu",
+      "madde": [
+       [
+        "+",
+        "Önce hesap hareketine bak"
+       ],
+       [
+        "+",
+        "İade için bankanı ara"
+       ],
+       [
+        "-",
+        "Gelen IBAN'a acele para atma"
+       ]
+      ]
+     }
+    }
+   ],
+   "liste_baslik": "Dekont gelince",
+   "liste": [
+    "Resme değil hesabına bak",
+    "Para geçmeden mal verme",
+    "İadeyi bankana sorarak yap",
+    "Acele ettiriyorsa dur"
+   ],
+   "kapanis": "Bu mesaj yarın tanıdığın bir esnafa gelebilir. Videoyu ona bugünden gönder.",
+   "soru": "Sana hiç sahte dekont geldi mi?",
+   "ilk_yorum": "Sana ya da tanıdığına sahte dekont geldi mi? Nasıl olduğunu yaz, başkası düşmesin.",
+   "aciklama": "\"Yanlışlıkla fazla para gönderdim, iade eder misin?\" mesajına dikkat.\n\nDekont bir resimdir, para değildir. Banka uygulamanı açıp hesap hareketine bakmadan mal da para da çıkmasın. Fazla para gerçekten geldiyse iadeyi bankana danışarak yap.",
+   "etiketler": [
+    "#esnaf",
+    "#dolandırıcılık",
+    "#sahtedekont",
+    "#küçükişletme",
+    "#siteciabi"
+   ],
+   "ekran_vurgu": "iade"
+  },
+  {
+   "tarih": "2026-12-27",
+   "id": "kotu-yorum",
+   "arka": "kafe-ic",
+   "kanca_adaylari": [
+    "Bir yıldız veren müşteriye bunu yaz.",
+    "Kötü yoruma verdiğin cevabı aslında kim okuyor?",
+    "Bu cevap bir yıldızdan daha çok müşteri kaçırır.",
+    "Bir yıldız geldi, sinirlendin. Sakın hemen yazma.",
+    "Kötü yorumu silemezsin ama lehine çevirebilirsin."
+   ],
+   "kanca": "Bir yıldız veren müşteriye bunu yaz.",
+   "kanca_nedeni": "Hazır kalıp vaat ediyor; izleyici kopyalayacağı cümleyi görmek için kalıyor, sonra da kaydediyor.",
+   "ekran_kanca": "Bir yıldız veren müşteriye bunu yaz",
+   "acilis_ekran": {
+    "tip": "yorum",
+    "ad": "Kızgın müşteri",
+    "yildiz": 1,
+    "metin": "Yarım saat bekledik, ilgilenen olmadı.",
+    "yanit": null
+   },
+   "sahneler": [
+    {
+     "metin": "Çoğu esnaf sinirle cevap verir: Sen zaten hiç gelmedin.",
+     "baslik": "Sinirle yazılan cevap",
+     "ekran": {
+      "tip": "yorum",
+      "ad": "Kızgın müşteri",
+      "yildiz": 1,
+      "metin": "Yarım saat bekledik, ilgilenen olmadı.",
+      "yanit": "Yalan! Sen zaten hiç gelmedin."
+     },
+     "damga": "YAPMA"
+    },
+    {
+     "metin": "O cevabı kızan kişi için yazmıyorsun. Seni yeni bulan müşteri okuyor.",
+     "baslik": "Bu cevabı yeni müşteri okur",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "Bu yorumu kim görür?",
+      "satirlar": [
+       {
+        "ad": "Yazan kişi",
+        "deger": "1 kişi",
+        "ton": ""
+       },
+       {
+        "ad": "Seni Google'da bulan",
+        "deger": "Herkes",
+        "ton": "secili"
+       }
+      ]
+     }
+    },
+    {
+     "metin": "Kalıp üç cümle. Önce teşekkür et ve üzüldüğünü söyle.",
+     "baslik": "1. Teşekkür et",
+     "ekran": {
+      "tip": "yorum",
+      "ad": "Kızgın müşteri",
+      "yildiz": 1,
+      "metin": "Yarım saat bekledik, ilgilenen olmadı.",
+      "yanit": "Yazdığınız için teşekkürler, beklettiğimiz için üzgünüz."
+     }
+    },
+    {
+     "metin": "Sonra ne düzelttiğini yaz: O saatlere bir kişi daha koyduk.",
+     "baslik": "2. Neyi düzelttiğini yaz",
+     "ekran": {
+      "tip": "yorum",
+      "ad": "Kızgın müşteri",
+      "yildiz": 1,
+      "metin": "Yarım saat bekledik, ilgilenen olmadı.",
+      "yanit": "Yazdığınız için teşekkürler, beklettiğimiz için üzgünüz. O saatlere bir kişi daha koyduk."
+     }
+    },
+    {
+     "metin": "En sona telefonunu ekle, konuyu oradan çöz.",
+     "baslik": "3. Telefona davet et",
+     "ekran": {
+      "tip": "yorum",
+      "ad": "Kızgın müşteri",
+      "yildiz": 1,
+      "metin": "Yarım saat bekledik, ilgilenen olmadı.",
+      "yanit": "Yazdığınız için teşekkürler, beklettiğimiz için üzgünüz. O saatlere bir kişi daha koyduk. Bizi arayın, telafi edelim."
+     }
+    }
+   ],
+   "liste_baslik": "Kötü yoruma cevap",
+   "liste": [
+    "Teşekkürler, üzgünüz.",
+    "Şunu düzelttik: …",
+    "Bizi arayın, telafi edelim.",
+    "Sinirliyken yazma, bir saat bekle"
+   ],
+   "kapanis": "Ekranı kaydet, lazım olacak. Yorumlara kızan bir esnaf arkadaşın varsa ona da gönder.",
+   "soru": "Kötü yoruma cevap yazar mısın, susar mısın?",
+   "ilk_yorum": "Aldığın en haksız yorumu yaz, cevabını birlikte bulalım.",
+   "aciklama": "Bir yıldız veren müşteriye ne yazmalı?\n\n1. Yazdığınız için teşekkürler, üzgünüz.\n2. Şunu düzelttik: …\n3. Bizi arayın, telafi edelim.\n\nCevabını kızan kişiden çok, seni Google'da yeni bulan müşteri okuyor.",
+   "etiketler": [
+    "#esnaf",
+    "#googleyorum",
+    "#müşterihizmetleri",
+    "#küçükişletme",
+    "#siteciabi"
+   ],
+   "ekran_vurgu": "bunu yaz"
+  },
+  {
+   "tarih": "2026-12-28",
+   "id": "google-ariyor",
+   "arka": "tuhafiye",
+   "kanca_adaylari": [
+    "Google'dan arıyoruz diyen kişi Google değil.",
+    "Sizi Google'da ilk sıraya alalım. Bu cümleyi duyunca kapat.",
+    "Google sırası satan adama tek soru sor.",
+    "İşletmeniz Google'dan silinecek derlerse ne yapacaksın?",
+    "Bu telefon her esnafa en az bir kez geliyor."
+   ],
+   "kanca": "Sizi Google'da ilk sıraya alalım. Bu cümleyi duyunca kapat.",
+   "kanca_nedeni": "Esnafın bizzat duyduğu cümle; tanıdık anla başlayıp net bir talimat veriyor, sebebi videonun içinde.",
+   "ekran_kanca": "“Sizi ilk sıraya alalım” derlerse kapat",
+   "acilis_ekran": {
+    "tip": "cagri",
+    "kim": "Google Türkiye (?)",
+    "alt": "Bilinmeyen numara"
+   },
+   "sahneler": [
+    {
+     "metin": "Arayan kişi Google'danım der, sonra sıra satar ya da silmekle korkutur.",
+     "baslik": "Ya sıra satar ya korkutur",
+     "ekran": {
+      "tip": "sohbet",
+      "kim": "Arayan",
+      "alt": "telefonda",
+      "balon": [
+       [
+        "o",
+        "Sizi Google'da birinci yapalım."
+       ],
+       [
+        "o",
+        "Ödeme yapmazsanız kaydınız silinir."
+       ]
+      ]
+     }
+    },
+    {
+     "metin": "Google'ın kendi yardım sayfası açık yazıyor: Yerel sıralama parayla yükselmez.",
+     "baslik": "Google: sıra parayla alınmaz",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "Google'da yerel sıra",
+      "satirlar": [
+       {
+        "ad": "Alaka",
+        "deger": "Ne yaptığın",
+        "ton": ""
+       },
+       {
+        "ad": "Mesafe",
+        "deger": "Nerede olduğun",
+        "ton": ""
+       },
+       {
+        "ad": "Bilinirlik",
+        "deger": "Ne kadar tanındığın",
+        "ton": ""
+       },
+       {
+        "ad": "Para",
+        "deger": "Etkisi yok",
+        "ton": "kotu"
+       }
+      ]
+     }
+    },
+    {
+     "metin": "Google telefonda ödeme bilgisi de istemez, sıra garantisi de vermez.",
+     "baslik": "Kart isteyen Google değil",
+     "ekran": {
+      "tip": "liste",
+      "baslik": "Google telefonda",
+      "madde": [
+       [
+        "-",
+        "Kart bilgisi istemez"
+       ],
+       [
+        "-",
+        "Sıra garantisi vermez"
+       ]
+      ]
+     }
+    },
+    {
+     "metin": "Reklam ayrı şey. Orada para verirsin ama üstünde sponsorlu yazar.",
+     "baslik": "Reklam ayrı: “Sponsorlu” yazar",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "Arama sonucu",
+      "satirlar": [
+       {
+        "ad": "Reklam",
+        "deger": "Sponsorlu",
+        "ton": "secili"
+       },
+       {
+        "ad": "Haritadaki sıra",
+        "deger": "Satılmaz",
+        "ton": "iyi"
+       }
+      ]
+     }
+    },
+    {
+     "metin": "Sana gelen kodu da kimseye okuma. O kodla profilini alabilirler.",
+     "baslik": "Gelen kodu okuma",
+     "ekran": {
+      "tip": "sohbet",
+      "kim": "Doğrulama",
+      "alt": "kısa mesaj",
+      "balon": [
+       [
+        "o",
+        "Doğrulama kodunuz: ••••••"
+       ],
+       [
+        "b",
+        "Kimseyle paylaşmıyorum."
+       ]
+      ]
+     }
+    }
+   ],
+   "liste_baslik": "Google diye ararlarsa",
+   "liste": [
+    "Sıra satıyorsa kapat",
+    "Kart bilgisi verme",
+    "Gelen kodu okuma",
+    "Profiline kendin girip bak"
+   ],
+   "kapanis": "Annen baban dükkân işletiyorsa bu videoyu önce onlara gönder.",
+   "soru": "Seni de aradılar mı?",
+   "ilk_yorum": "Seni de Google'dan arıyoruz diye aradılar mı? Ne dediler, yaz.",
+   "aciklama": "\"Sizi Google'da ilk sıraya alalım\" diyen telefona dikkat.\n\nGoogle'ın yardım sayfasına göre yerel sıralama parayla yükseltilemez. Google telefonda ödeme bilgisi istemez, sıra garantisi vermez. Gelen doğrulama kodunu da kimseye okuma.",
+   "etiketler": [
+    "#esnaf",
+    "#googleharitalar",
+    "#dolandırıcılık",
+    "#küçükişletme",
+    "#siteciabi"
+   ],
+   "ekran_vurgu": "kapat"
+  },
+  {
+   "tarih": "2026-12-29",
+   "id": "uc-foto",
+   "arka": "cicekci-dukkan",
+   "kanca_adaylari": [
+    "Müşteri dükkânının önünden geçip seni bulamıyor.",
+    "Google'daki dükkân fotoğrafını en son kim çekti?",
+    "Dükkânının önünden üç adım geri git ve çek.",
+    "Fotoğrafçıya para verme, bu üç kareyi telefonunla çek.",
+    "Kapak fotoğrafın yıllar öncesinden kalmış olabilir."
+   ],
+   "kanca": "Müşteri dükkânının önünden geçip seni bulamıyor.",
+   "kanca_nedeni": "Somut ve can sıkıcı bir an; sebebinin fotoğraf olduğunu söylemeden merak bırakıyor.",
+   "ekran_kanca": "Müşteri önünden geçiyor, seni bulamıyor",
+   "acilis_ekran": {
+    "tip": "isletme",
+    "foto": "oto-tamir",
+    "ad": "Çınar Çiçek",
+    "sektor": "Çiçekçi",
+    "puan": 4.7,
+    "yorum": 64,
+    "durum": "acik",
+    "durum_metin": "Açık · Kapanış 20.00",
+    "satirlar": [
+     [
+      "konum",
+      "Yol tarifi: 4 dk"
+     ]
+    ]
+   },
+   "sahneler": [
+    {
+     "metin": "Çünkü Google'da ya yanlış fotoğrafın var ya da hiç yok.",
+     "baslik": "Fotoğraf dükkâna benzemiyor",
+     "ekran": {
+      "tip": "isletme",
+      "foto": "oto-tamir",
+      "ad": "Çınar Çiçek",
+      "sektor": "Çiçekçi",
+      "puan": 4.7,
+      "yorum": 64,
+      "durum": "acik",
+      "durum_metin": "Açık",
+      "satirlar": []
+     },
+     "damga": "BU KİM?"
+    },
+    {
+     "metin": "Telefonunu al, üç kare çek. Birincisi dışarıdan, karşı kaldırımdan, tabela görünsün.",
+     "baslik": "1. Karşıdan, tabelayla",
+     "ekran": {
+      "tip": "galeri",
+      "fotolar": [
+       [
+        "cicekci-dukkan",
+        "Dışarıdan"
+       ]
+      ]
+     }
+    },
+    {
+     "metin": "İkincisi içeriden. Müşteri girince ne görecekse onu çek.",
+     "baslik": "2. Kapıdan içeri",
+     "ekran": {
+      "tip": "galeri",
+      "fotolar": [
+       [
+        "cicekci-dukkan",
+        "Dışarıdan"
+       ],
+       [
+        "cicekci-kiosk",
+        "İçeriden"
+       ]
+      ]
+     }
+    },
+    {
+     "metin": "Üçüncüsü en çok sattığın ürün ya da sen iş başında.",
+     "baslik": "3. En çok satan ürün",
+     "ekran": {
+      "tip": "galeri",
+      "fotolar": [
+       [
+        "cicekci-dukkan",
+        "Dışarıdan"
+       ],
+       [
+        "cicekci-kiosk",
+        "İçeriden"
+       ],
+       [
+        "cicek-kova",
+        "Ürün"
+       ]
+      ]
+     }
+    },
+    {
+     "metin": "Gündüz çek, filtre koyma, Google profiline ekle.",
+     "baslik": "Gündüz çek, filtresiz yükle",
+     "ekran": {
+      "tip": "isletme",
+      "foto": "cicekci-dukkan",
+      "ad": "Çınar Çiçek",
+      "sektor": "Çiçekçi",
+      "puan": 4.7,
+      "yorum": 64,
+      "durum": "acik",
+      "durum_metin": "Açık · Kapanış 20.00",
+      "satirlar": [
+       [
+        "konum",
+        "Yol tarifi: 4 dk"
+       ]
+      ]
+     }
+    }
+   ],
+   "liste_baslik": "Telefonla üç kare",
+   "liste": [
+    "Karşı kaldırımdan, tabelayla",
+    "Kapıdan içeri",
+    "En çok satan ürün",
+    "Gündüz, filtresiz"
+   ],
+   "kapanis": "Dükkânını zor bulduğun bir esnaf varsa bu videoyu ona gönder.",
+   "soru": "Google'daki fotoğrafın kaç yıllık?",
+   "ilk_yorum": "Google'daki dükkân fotoğrafın kaç yıllık? Bak ve yaz.",
+   "aciklama": "Müşteri önünden geçip seni bulamıyorsa fotoğrafına bak.\n\nTelefonla üç kare yeter: karşı kaldırımdan tabelayla, kapıdan içeri ve en çok satan ürün. Gündüz çek, filtre koyma, Google profiline ekle.",
+   "etiketler": [
+    "#esnaf",
+    "#googleharitalar",
+    "#dükkan",
+    "#küçükişletme",
+    "#siteciabi"
+   ],
+   "ekran_vurgu": "bulamıyor"
+  },
+  {
+   "tarih": "2026-12-30",
+   "id": "uzakta-mesaji",
+   "arka": "kahve",
+   "kanca_adaylari": [
+    "Gece on birde yazan müşteri sabaha kadar beklemez.",
+    "Sen uyurken müşterine kim cevap veriyor?",
+    "Bu mesajı bir kere yaz, her gece kendisi gitsin.",
+    "Müşteri yazdı, sen kapalıydın, o da yan dükkâna yazdı.",
+    "WhatsApp'taki bu ayarı esnafın çoğu hiç açmamış."
+   ],
+   "kanca": "Gece on birde yazan müşteri sabaha kadar beklemez.",
+   "kanca_nedeni": "Herkesin yaşadığı kayıp anı; saat somut, kaybın nasıl önleneceği açık kalıyor.",
+   "ekran_kanca": "Gece 23.00'te yazan müşteri beklemez",
+   "acilis_ekran": {
+    "tip": "sohbet",
+    "kim": "Müşteri",
+    "alt": "23.04",
+    "balon": [
+     [
+      "o",
+      "İyi akşamlar, yarına 20 kişilik pasta olur mu?"
+     ],
+     [
+      "o",
+      "Alo?"
+     ]
+    ]
+   },
+   "sahneler": [
+    {
+     "metin": "Cevap gelmeyince bir sonraki dükkâna yazar.",
+     "baslik": "Cevap yoksa başkasına yazar",
+     "ekran": {
+      "tip": "sohbet",
+      "kim": "Müşteri",
+      "alt": "23.19",
+      "balon": [
+       [
+        "o",
+        "İyi akşamlar, yarına 20 kişilik pasta olur mu?"
+       ],
+       [
+        "o",
+        "Alo?"
+       ],
+       [
+        "o",
+        "Neyse, başka yer buldum."
+       ]
+      ]
+     },
+     "damga": "KAÇTI"
+    },
+    {
+     "metin": "WhatsApp Business'ta uzakta mesajı diye bir ayar var, ücretsiz.",
+     "baslik": "WhatsApp Business: Uzakta mesajı",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "İşletme araçları",
+      "satirlar": [
+       {
+        "ad": "Karşılama mesajı",
+        "deger": "Kapalı",
+        "ton": ""
+       },
+       {
+        "ad": "Uzakta mesajı",
+        "deger": "Aç",
+        "ton": "secili"
+       },
+       {
+        "ad": "Hızlı yanıtlar",
+        "deger": "",
+        "ton": ""
+       }
+      ]
+     }
+    },
+    {
+     "metin": "Çalışma saatlerinin dışını seç, mesajını bir kere yaz.",
+     "baslik": "Çalışma saatleri dışında gitsin",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "Uzakta mesajı",
+      "satirlar": [
+       {
+        "ad": "Uzakta mesajı gönder",
+        "deger": "Açık",
+        "ton": "iyi"
+       },
+       {
+        "ad": "Program",
+        "deger": "Çalışma saatleri dışında",
+        "ton": "iyi"
+       }
+      ]
+     }
+    },
+    {
+     "metin": "İçine üç şey koy: ne zaman döneceksin, ne lazım, acilse ne yapsın.",
+     "baslik": "Mesajda üç şey olsun",
+     "ekran": {
+      "tip": "sohbet",
+      "kim": "Müşteri",
+      "alt": "23.04",
+      "balon": [
+       [
+        "o",
+        "Yarına 20 kişilik pasta olur mu?"
+       ],
+       [
+        "b",
+        "Şu an kapalıyız, sabah 9'da ilk size döneceğiz. Kaç kişilik ve saat kaçta lazım, yazın. Acilse arayın."
+       ]
+      ]
+     }
+    },
+    {
+     "metin": "Sabah dükkânı açtığında sipariş hazır bekler.",
+     "baslik": "Sabaha sipariş hazır",
+     "ekran": {
+      "tip": "sohbet",
+      "kim": "Müşteri",
+      "alt": "23.06",
+      "balon": [
+       [
+        "b",
+        "Şu an kapalıyız, sabah 9'da ilk size döneceğiz."
+       ],
+       [
+        "o",
+        "20 kişilik, saat 15.00'e. Bekliyorum."
+       ]
+      ]
+     }
+    }
+   ],
+   "liste_baslik": "Uzakta mesajı",
+   "liste": [
+    "WhatsApp Business → Uzakta mesajı",
+    "Çalışma saatleri dışında",
+    "Ne zaman döneceğini yaz",
+    "Ne lazım olduğunu sor"
+   ],
+   "kapanis": "Mesajlara gece yarısı cevap yetiştiren bir esnaf tanıyorsan bunu ona gönder.",
+   "soru": "Müşterin en geç kaçta yazdı?",
+   "ilk_yorum": "Müşterin sana en geç kaçta yazdı? Saati yaz.",
+   "aciklama": "Gece yazan müşteri sabaha kadar beklemez.\n\nHazır metin: \"Şu an kapalıyız, sabah 9'da ilk size döneceğiz. Ne lazım ve ne zamana, yazın. Acilse arayın.\"\n\nWhatsApp Business'ta Uzakta mesajı ayarını aç, çalışma saatleri dışını seç. Menünün yeri telefona göre değişebilir.",
+   "etiketler": [
+    "#esnaf",
+    "#whatsappbusiness",
+    "#müşteri",
+    "#küçükişletme",
+    "#siteciabi"
+   ],
+   "ekran_vurgu": "beklemez"
+  },
+  {
+   "tarih": "2026-12-31",
+   "id": "telif-mesaji",
+   "arka": "kafe-kalabalik",
+   "kanca_adaylari": [
+    "Hesabınız kırk sekiz saat içinde kapatılacak.",
+    "Telif ihlali mesajı geldiyse sakın linke basma.",
+    "Dükkânın Instagram hesabı tek bir linkle gidiyor.",
+    "Yılların emeği hesabı bir formla kaptırıyorlar.",
+    "Mavi tik mesajı geldiyse sevinme, dur."
+   ],
+   "kanca": "Hesabınız kırk sekiz saat içinde kapatılacak.",
+   "kanca_nedeni": "Gelen mesajın aynısıyla açılıyor; o korkuyu yaşayan herkes gerçek mi diye bakmak istiyor.",
+   "ekran_kanca": "“Hesabınız 48 saat içinde kapatılacak”",
+   "acilis_ekran": {
+    "tip": "sohbet",
+    "kim": "Destek Ekibi (?)",
+    "alt": "mesaj isteği",
+    "balon": [
+     [
+      "o",
+      "Telif hakkı ihlali tespit edildi."
+     ],
+     [
+      "o",
+      "Hesabınız 48 saat içinde kapatılacak."
+     ],
+     [
+      "o",
+      "İtiraz için: hesap-destek-form…"
+     ]
+    ]
+   },
+   "sahneler": [
+    {
+     "metin": "Panikle linke basarsın, karşına Instagram'a benzeyen bir sayfa çıkar.",
+     "baslik": "Sayfa gerçeğine çok benzer",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "İtiraz formu",
+      "satirlar": [
+       {
+        "ad": "Kullanıcı adı",
+        "deger": "…",
+        "ton": ""
+       },
+       {
+        "ad": "Şifre",
+        "deger": "••••••••",
+        "ton": "kotu"
+       }
+      ]
+     },
+     "damga": "SAHTE"
+    },
+    {
+     "metin": "Şifreni yazdığın an hesap artık onlarda.",
+     "baslik": "Şifreyi yazdın, hesap gitti",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "Hesap bilgisi",
+      "satirlar": [
+       {
+        "ad": "E-posta",
+        "deger": "Değiştirildi",
+        "ton": "kotu"
+       },
+       {
+        "ad": "Telefon",
+        "deger": "Değiştirildi",
+        "ton": "kotu"
+       }
+      ]
+     }
+    },
+    {
+     "metin": "Gerçek mi diye bakmanın yolu var. Ayarlara gir, Instagram'dan e-postalar diye ara.",
+     "baslik": "Ayarlarda ara, kontrol et",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "Ayarlar",
+      "satirlar": [
+       {
+        "ad": "Ara",
+        "deger": "Instagram'dan e-postalar",
+        "ton": "secili"
+       },
+       {
+        "ad": "Son güvenlik e-postası",
+        "deger": "Yok",
+        "ton": "iyi"
+       }
+      ]
+     }
+    },
+    {
+     "metin": "Orada görünmüyorsa o mesaj Instagram'dan gelmemiştir.",
+     "baslik": "Orada yoksa sahtedir",
+     "ekran": {
+      "tip": "sohbet",
+      "kim": "Destek Ekibi (?)",
+      "alt": "mesaj isteği",
+      "balon": [
+       [
+        "o",
+        "Hesabınız 48 saat içinde kapatılacak."
+       ],
+       [
+        "b",
+        "Engellendi ve şikâyet edildi."
+       ]
+      ]
+     }
+    },
+    {
+     "metin": "Bugün iki adımlı doğrulamayı da aç. Şifren gitse bile hesap kalır.",
+     "baslik": "İki adımlı doğrulamayı aç",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "Güvenlik",
+      "satirlar": [
+       {
+        "ad": "İki adımlı doğrulama",
+        "deger": "Açık",
+        "ton": "iyi"
+       },
+       {
+        "ad": "Yedek kodlar",
+        "deger": "Kaydedildi",
+        "ton": "iyi"
+       }
+      ]
+     }
+    }
+   ],
+   "liste_baslik": "Hesabını koru",
+   "liste": [
+    "Mesajdaki linke basma",
+    "Ayarlarda “Instagram'dan e-postalar”",
+    "İki adımlı doğrulamayı aç",
+    "Şifreni kimseye yazma"
+   ],
+   "kapanis": "Dükkânın hesabını kim yönetiyorsa bu videoyu ona gönder.",
+   "soru": "Bu mesaj sana da geldi mi?",
+   "ilk_yorum": "Bu mesaj sana da geldi mi? Evet ya da hayır yaz.",
+   "aciklama": "\"Hesabınız 48 saat içinde kapatılacak\" mesajı geldiyse linke basma.\n\nAyarlarda \"Instagram'dan e-postalar\" diye ara, gerçek uyarılar orada görünür. Sonra iki adımlı doğrulamayı aç.",
+   "etiketler": [
+    "#esnaf",
+    "#instagramgüvenlik",
+    "#dolandırıcılık",
+    "#küçükişletme",
+    "#siteciabi"
+   ],
+   "ekran_vurgu": "kapatılacak"
+  },
+  {
+   "tarih": "2027-01-01",
+   "id": "on-dakika",
+   "arka": "cicek-kova",
+   "kanca_adaylari": [
+    "Yeni yılın ilk on dakikasını dükkânına ayır.",
+    "Bu beş şeye en son ne zaman baktın?",
+    "Yeni yıla eski telefon numarasıyla girme.",
+    "Bugün dükkân kapalıyken yapılacak en kârlı iş.",
+    "Bu listede beşte beş yapan esnaf çok az."
+   ],
+   "kanca": "Bu beş şeye en son ne zaman baktın?",
+   "kanca_nedeni": "Kendini sınama merakı; izleyici beş maddeyi kendi dükkânıyla karşılaştırmak için sona kadar bakıyor.",
+   "ekran_kanca": "Bu 5 şeye en son ne zaman baktın?",
+   "acilis_ekran": {
+    "tip": "liste",
+    "baslik": "Dükkânın 5 kontrolü",
+    "madde": [
+     [
+      "?",
+      "Telefon numarası"
+     ],
+     [
+      "?",
+      "Çalışma saatleri"
+     ],
+     [
+      "?",
+      "Fotoğraflar"
+     ],
+     [
+      "?",
+      "Cevapsız yorumlar"
+     ],
+     [
+      "?",
+      "Şifreler"
+     ]
+    ]
+   },
+   "sahneler": [
+    {
+     "metin": "Bir: Google'da yazan telefonu ara. Çalıyor mu, sana mı düşüyor?",
+     "baslik": "1. Numaranı kendin ara",
+     "ekran": {
+      "tip": "cagri",
+      "kim": "Kendi dükkânın",
+      "alt": "0264 000 00 00"
+     }
+    },
+    {
+     "metin": "İki: saatlerin doğru mu? Kışın erken kapatıyorsan yaz saati kalmış olabilir.",
+     "baslik": "2. Yaz saati kalmasın",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "Çalışma saatleri",
+      "satirlar": [
+       {
+        "ad": "Google'da",
+        "deger": "09.00 – 22.00",
+        "ton": "kotu"
+       },
+       {
+        "ad": "Kışın gerçek",
+        "deger": "09.00 – 19.00",
+        "ton": "iyi"
+       }
+      ]
+     }
+    },
+    {
+     "metin": "Üç: fotoğraflar. Taşındıysan, tabela değiştiyse yenisini koy.",
+     "baslik": "3. Eski tabela durmasın",
+     "ekran": {
+      "tip": "galeri",
+      "fotolar": [
+       [
+        "cicekci-dukkan",
+        "Yeni tabela"
+       ],
+       [
+        "cicek-kova",
+        "Yeni ürün"
+       ]
+      ]
+     }
+    },
+    {
+     "metin": "Dört: cevap yazmadığın yorumlar. Bir teşekkür bile yeter.",
+     "baslik": "4. Yorumlara teşekkür",
+     "ekran": {
+      "tip": "yorum",
+      "ad": "Memnun müşteri",
+      "yildiz": 5,
+      "metin": "Çiçekler bir hafta taptaze kaldı.",
+      "yanit": "Teşekkür ederiz, yine bekleriz."
+     }
+    },
+    {
+     "metin": "Beş: şifreler. İşten ayrılan birinin bildiği şifreyi bugün değiştir.",
+     "baslik": "5. Eski şifreyi değiştir",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "Şifreler",
+      "satirlar": [
+       {
+        "ad": "Instagram",
+        "deger": "Değişti",
+        "ton": "iyi"
+       },
+       {
+        "ad": "E-posta",
+        "deger": "Değişti",
+        "ton": "iyi"
+       },
+       {
+        "ad": "Google profili",
+        "deger": "Kontrol edildi",
+        "ton": "iyi"
+       }
+      ]
+     }
+    }
+   ],
+   "liste_baslik": "Yeni yıl kontrolü",
+   "liste": [
+    "Numaranı kendin ara",
+    "Kış saatini yaz",
+    "Yeni fotoğraf koy",
+    "Yorumlara teşekkür et",
+    "Eski şifreleri değiştir"
+   ],
+   "kapanis": "Bunu kaydet, bir de yeni yılda dükkânına çekidüzen verecek arkadaşına gönder.",
+   "soru": "Beşte kaç yaptın?",
+   "ilk_yorum": "Beşte kaç yaptın? Dürüstçe yaz.",
+   "aciklama": "Yeni yılın ilk 10 dakikasını dükkânına ayır.\n\n1. Numaranı kendin ara\n2. Kış saatini yaz\n3. Yeni fotoğraf koy\n4. Yorumlara teşekkür et\n5. Eski şifreleri değiştir",
+   "etiketler": [
+    "#esnaf",
+    "#yeniyıl",
+    "#dükkan",
+    "#küçükişletme",
+    "#siteciabi"
+   ],
+   "ekran_vurgu": "ne zaman"
+  },
+  {
+   "tarih": "2027-01-02",
+   "id": "yabanci-gibi-ara",
+   "arka": "berber",
+   "kanca_adaylari": [
+    "Kendi dükkânını hiç yabancı biri gibi aradın mı?",
+    "Müşterinin gördüğü ekranı sen hiç görmedin.",
+    "Google sana başka, müşterine başka sonuç gösteriyor.",
+    "Berberim diye aratınca sen çıkıyorsun ama müşterin görmüyor.",
+    "Gizli sekmeyi aç, gerçeği gör."
+   ],
+   "kanca": "Google sana başka, müşterine başka sonuç gösteriyor.",
+   "kanca_nedeni": "Beklenmedik ama doğru bir gerçek; esnaf kendi telefonunda hep üstte çıktığı için inanmayıp nedenini bekliyor.",
+   "ekran_kanca": "Google sana başka, müşterine başka gösterir",
+   "acilis_ekran": {
+    "tip": "ayar",
+    "baslik": "“berber” araması",
+    "satirlar": [
+     {
+      "ad": "Senin telefonunda",
+      "deger": "1. sıradasın",
+      "ton": "iyi"
+     },
+     {
+      "ad": "Müşterinin telefonunda",
+      "deger": "?",
+      "ton": "secili"
+     }
+    ]
+   },
+   "sahneler": [
+    {
+     "metin": "Sen kendi sayfana sık girdiğin için kendini yukarıda görebilirsin.",
+     "baslik": "Telefonun seni tanıyor",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "Senin telefonun",
+      "satirlar": [
+       {
+        "ad": "Geçmiş",
+        "deger": "Hep kendi sayfan",
+        "ton": ""
+       },
+       {
+        "ad": "Konum",
+        "deger": "Dükkânın içi",
+        "ton": ""
+       },
+       {
+        "ad": "Sonuç",
+        "deger": "Yanıltıcı",
+        "ton": "kotu"
+       }
+      ]
+     }
+    },
+    {
+     "metin": "Doğrusunu görmek için tarayıcıda gizli sekme aç.",
+     "baslik": "1. Gizli sekme aç",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "Tarayıcı",
+      "satirlar": [
+       {
+        "ad": "Yeni sekme",
+        "deger": "",
+        "ton": ""
+       },
+       {
+        "ad": "Yeni gizli sekme",
+        "deger": "Aç",
+        "ton": "secili"
+       }
+      ]
+     }
+    },
+    {
+     "metin": "Önce dükkânının adını yaz. Telefon, adres, saat doğru mu?",
+     "baslik": "2. Adını ara, bilgiye bak",
+     "ekran": {
+      "tip": "isletme",
+      "foto": "berber",
+      "ad": "Usta Berber",
+      "sektor": "Berber",
+      "puan": 4.8,
+      "yorum": 212,
+      "durum": "acik",
+      "durum_metin": "Açık · Kapanış 20.00",
+      "satirlar": [
+       [
+        "telefon",
+        "0264 000 00 00"
+       ],
+       [
+        "konum",
+        "Merkez Mah. No: 5"
+       ]
+      ]
+     }
+    },
+    {
+     "metin": "Sonra adını değil işini yaz: Berber ve mahallenin adı.",
+     "baslik": "3. İşini ve mahalleni ara",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "“berber merkez mahallesi”",
+      "satirlar": [
+       {
+        "ad": "1",
+        "deger": "Başka berber",
+        "ton": ""
+       },
+       {
+        "ad": "2",
+        "deger": "Başka berber",
+        "ton": ""
+       },
+       {
+        "ad": "3",
+        "deger": "Usta Berber",
+        "ton": "secili"
+       }
+      ]
+     }
+    },
+    {
+     "metin": "Üstünde çıkanların profiline bak. Sende eksik ne varsa listeni buldun.",
+     "baslik": "4. Üsttekilere bak",
+     "ekran": {
+      "tip": "liste",
+      "baslik": "Onlarda var, sende?",
+      "madde": [
+       [
+        "?",
+        "Yeni fotoğraf"
+       ],
+       [
+        "?",
+        "Cevaplanmış yorum"
+       ],
+       [
+        "?",
+        "Doğru saat"
+       ],
+       [
+        "?",
+        "Hizmet listesi"
+       ]
+      ]
+     }
+    }
+   ],
+   "liste_baslik": "Yabancı gibi ara",
+   "liste": [
+    "Gizli sekme aç",
+    "Adını ara, bilgileri kontrol et",
+    "İş + mahalle yaz",
+    "Üsttekilerle kendini karşılaştır"
+   ],
+   "kapanis": "Ben zaten birinci çıkıyorum diyen bir arkadaşın var ya, bunu ona gönder.",
+   "soru": "Kaçıncı çıktın?",
+   "ilk_yorum": "Gizli sekmede işini ve mahalleni yaz. Kaçıncı çıktın?",
+   "aciklama": "Kendi telefonunda birinci çıkman müşterinin de seni gördüğü anlamına gelmez.\n\nGizli sekme aç, önce adını, sonra işini ve mahalleni ara. Üstünde çıkanlarda olup sende olmayanı not et. Konum yine etki eder, mümkünse dükkândan uzakta da dene.",
+   "etiketler": [
+    "#esnaf",
+    "#googleharitalar",
+    "#berber",
+    "#küçükişletme",
+    "#siteciabi"
+   ],
+   "ekran_vurgu": "başka gösterir"
+  },
+  {
+   "tarih": "2027-01-03",
+   "id": "yoruma-hediye",
+   "arka": "pastane",
+   "kanca_adaylari": [
+    "Yorum yapana çay bedava yazısını hemen indir.",
+    "Beş yıldız verene indirim yapıyorsan dikkat.",
+    "İyi niyetle verdiğin çay yorumlarını sildirebilir.",
+    "Google bu kampanyayı kesinlikle yasaklıyor.",
+    "Yorum istemenin serbest olan tek bir yolu var."
+   ],
+   "kanca": "Yorum yapana çay bedava yazısını hemen indir.",
+   "kanca_nedeni": "Duvarında bu yazı olan çok dükkân var; doğrudan emir veriyor ama sebebini söylemiyor.",
+   "ekran_kanca": "“Yorum yapana çay bedava” yazısını indir",
+   "acilis_ekran": {
+    "tip": "afis",
+    "ust": "YORUM YAPANA",
+    "buyuk": "ÇAY BEDAVA",
+    "alt": "Google'da 5 yıldız ver, göster"
+   },
+   "sahneler": [
+    {
+     "metin": "Niyetin iyi ama Google bunu sahte etkileşim sayıyor.",
+     "baslik": "Google: “sahte etkileşim”",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "Google yorum kuralı",
+      "satirlar": [
+       {
+        "ad": "Yorum karşılığı hediye",
+        "deger": "Yasak",
+        "ton": "kotu"
+       },
+       {
+        "ad": "Yorum karşılığı indirim",
+        "deger": "Yasak",
+        "ton": "kotu"
+       },
+       {
+        "ad": "Kötü yorumu sildirmek için hediye",
+        "deger": "Yasak",
+        "ton": "kotu"
+       }
+      ]
+     }
+    },
+    {
+     "metin": "Bu yolla gelen yorumlar kaldırılabilir. Emeğin de çayın da boşa gider.",
+     "baslik": "Yorumlar kaldırılabilir",
+     "ekran": {
+      "tip": "yorum",
+      "ad": "Çay içen müşteri",
+      "yildiz": 5,
+      "metin": "Çay için yazdım :)",
+      "yanit": null
+     },
+     "damga": "SİLİNEBİLİR"
+    },
+    {
+     "metin": "Yorum istemek ise serbest, yeter ki karşılığında bir şey verme.",
+     "baslik": "İstemek serbest",
+     "ekran": {
+      "tip": "liste",
+      "baslik": "Yorum isterken",
+      "madde": [
+       [
+        "+",
+        "Herkesten iste"
+       ],
+       [
+        "+",
+        "Karşılıksız iste"
+       ],
+       [
+        "-",
+        "Hediye, indirim verme"
+       ]
+      ]
+     }
+    },
+    {
+     "metin": "Google'dan yorum bağlantını al, kare kodunu kasaya koy.",
+     "baslik": "Kare kodu kasaya koy",
+     "ekran": {
+      "tip": "afis",
+      "ust": "Memnun kaldıysanız",
+      "buyuk": "YORUM YAZIN",
+      "alt": "Kameranızı kare koda tutun",
+      "qr": true
+     }
+    },
+    {
+     "metin": "Müşteri teşekkür ettiği anda söyle: Bunu Google'a da yazar mısınız?",
+     "baslik": "Doğru an: teşekkür ettiğinde",
+     "ekran": {
+      "tip": "sohbet",
+      "kim": "Müşteri",
+      "alt": "kasada",
+      "balon": [
+       [
+        "o",
+        "Elinize sağlık, çok güzeldi."
+       ],
+       [
+        "b",
+        "Afiyet olsun. Bunu Google'a da yazar mısınız?"
+       ]
+      ]
+     }
+    }
+   ],
+   "liste_baslik": "Kurala uygun yorum",
+   "liste": [
+    "Hediye ve indirim yok",
+    "Herkesten iste",
+    "Kare kodu kasaya koy",
+    "Teşekkür ettiği an sor"
+   ],
+   "kapanis": "Duvarında bu yazı olan bir dükkân biliyorsan videoyu sahibine gönder.",
+   "soru": "Bu yazıyı en son nerede gördün?",
+   "ilk_yorum": "Bu yazıyı en son nasıl bir dükkânda gördün? İsim vermeden yaz.",
+   "aciklama": "\"Yorum yapana çay bedava\" iyi niyetli ama Google kurallarına aykırı.\n\nYorum karşılığı hediye ya da indirim sahte etkileşim sayılıyor ve bu yorumlar kaldırılabiliyor. Karşılıksız istemek serbest: kare kodu kasaya koy, müşteri teşekkür ettiği anda sor.",
+   "etiketler": [
+    "#esnaf",
+    "#googleyorum",
+    "#kafe",
+    "#küçükişletme",
+    "#siteciabi"
+   ],
+   "ekran_vurgu": "indir"
+  },
+  {
+   "tarih": "2027-01-04",
+   "id": "alan-adi",
+   "arka": "kasap",
+   "kanca_adaylari": [
+    "Sitenin adresi senin üstüne mi, yapanın üstüne mi?",
+    "Site senin ama adresi başkasının olabilir.",
+    "Siteyi yapan telefonu açmazsa ne olacak?",
+    "Bu sorguyu yap, sitenin gerçek sahibini gör.",
+    "Yıllardır kullandığın adres bir günde gidebilir."
+   ],
+   "kanca": "Sitenin adresi senin üstüne mi, yapanın üstüne mi?",
+   "kanca_nedeni": "İki ihtimalli net soru; cevabını bilmeyen sahibi tedirgin ediyor ve nasıl bakılacağını bekletiyor.",
+   "ekran_kanca": "Sitenin adresi kimin üstüne?",
+   "acilis_ekran": {
+    "tip": "ayar",
+    "baslik": "dukkanim.com.tr",
+    "satirlar": [
+     {
+      "ad": "Dükkânın sahibi",
+      "deger": "Sen",
+      "ton": "iyi"
+     },
+     {
+      "ad": "Adresin sahibi",
+      "deger": "?",
+      "ton": "secili"
+     }
+    ]
+   },
+   "sahneler": [
+    {
+     "metin": "Siteyi biri yaptı, adresi de kendi adına aldıysa anahtar ondadır.",
+     "baslik": "Anahtar kimde?",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "Alan adı kaydı",
+      "satirlar": [
+       {
+        "ad": "Alan adı",
+        "deger": "dukkanim.com.tr",
+        "ton": ""
+       },
+       {
+        "ad": "Kayıt sahibi",
+        "deger": "Siteyi yapan kişi",
+        "ton": "kotu"
+       }
+      ]
+     }
+    },
+    {
+     "metin": "Aranız bozulursa ya da yenilemeyi unutursa siten kapanır.",
+     "baslik": "Yenilenmezse kapanır",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "dukkanim.com.tr",
+      "satirlar": [
+       {
+        "ad": "Bitiş tarihi",
+        "deger": "Dün",
+        "ton": "kotu"
+       },
+       {
+        "ad": "Site",
+        "deger": "Açılmıyor",
+        "ton": "kotu"
+       }
+      ]
+     }
+    },
+    {
+     "metin": "Kontrolü kolay. Sonu tr ile bitiyorsa trabis sitesindeki alan adı sorguya yaz.",
+     "baslik": ".tr için: trabis.gov.tr",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "Alan adı sorgu",
+      "satirlar": [
+       {
+        "ad": "Adres",
+        "deger": "dukkanim.com.tr",
+        "ton": "secili"
+       },
+       {
+        "ad": "Bak",
+        "deger": "Kayıt sahibi",
+        "ton": ""
+       },
+       {
+        "ad": "Bak",
+        "deger": "Bitiş tarihi",
+        "ton": ""
+       }
+      ]
+     }
+    },
+    {
+     "metin": "Şahıs adları gizli çıkabilir. O zaman siteyi yapandan yazılı iste.",
+     "baslik": "İsim gizliyse yazılı sor",
+     "ekran": {
+      "tip": "sohbet",
+      "kim": "Siteyi yapan",
+      "alt": "çevrimiçi",
+      "balon": [
+       [
+        "b",
+        "Alan adı kimin üstüne kayıtlı? Panel bilgilerini alabilir miyim?"
+       ],
+       [
+        "o",
+        "Tabii, gönderiyorum."
+       ]
+      ]
+     }
+    },
+    {
+     "metin": "Üstüne aldır, bitiş tarihini de takvimine yaz.",
+     "baslik": "Üstüne al, tarihi not et",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "Alan adı kaydı",
+      "satirlar": [
+       {
+        "ad": "Kayıt sahibi",
+        "deger": "Sen",
+        "ton": "iyi"
+       },
+       {
+        "ad": "Bitiş tarihi",
+        "deger": "Takvimde",
+        "ton": "iyi"
+       },
+       {
+        "ad": "Panel şifresi",
+        "deger": "Sende",
+        "ton": "iyi"
+       }
+      ]
+     }
+    }
+   ],
+   "liste_baslik": "Adresin senin mi?",
+   "liste": [
+    "Kayıt sahibine bak",
+    "Bitiş tarihini not et",
+    "Panel şifresini iste",
+    "Üstünde değilse devrini iste"
+   ],
+   "kapanis": "Sitesini tanıdığına yaptırmış bir arkadaşın varsa bunu ona gönder.",
+   "soru": "Baktın mı, kimin üstüne çıktı?",
+   "ilk_yorum": "Baktın mı? Senin üstüne mi, yapanın üstüne mi çıktı?",
+   "aciklama": "Site senin olabilir ama adresi başkasının üstüne kayıtlıysa anahtar onda demektir.\n\nSonu .tr ile bitiyorsa trabis.gov.tr'deki Alan Adı Sorgu'dan bak. Kayıt sahibini, bitiş tarihini ve panel şifresinin kimde olduğunu öğren.",
+   "etiketler": [
+    "#esnaf",
+    "#alanadı",
+    "#websitesi",
+    "#küçükişletme",
+    "#siteciabi"
+   ],
+   "ekran_vurgu": "kimin üstüne?"
+  },
+  {
+   "tarih": "2027-01-05",
+   "id": "numaraya-dokun",
+   "arka": "oto-tamir",
+   "kanca_adaylari": [
+    "Sitendeki numaraya dokun. Arıyor mu?",
+    "Yolda kalan müşteri numaranı ezberleyemez.",
+    "Müşteri aramak istedi, siten izin vermedi.",
+    "Tek dokunuşluk bu testi şimdi yap.",
+    "Numaran sitende yazıyor ama çalışmıyor olabilir."
+   ],
+   "kanca": "Sitendeki numaraya dokun. Arıyor mu?",
+   "kanca_nedeni": "Beş saniyede yapılacak bir test; izleyen telefonu elindeyken deneyip sonucu görmek istiyor.",
+   "ekran_kanca": "Sitendeki numaraya dokun. Arıyor mu?",
+   "acilis_ekran": {
+    "tip": "site",
+    "ad": "Kardeşler Oto",
+    "foto": "oto-tamir",
+    "numara": "0264 000 00 00",
+    "dugme": false
+   },
+   "sahneler": [
+    {
+     "metin": "Müşterinin arabası yolda kaldı, tek eliyle telefona bakıyor.",
+     "baslik": "Müşteri yolda, acelesi var",
+     "ekran": {
+      "tip": "sohbet",
+      "kim": "Müşteri",
+      "alt": "yol kenarında",
+      "balon": [
+       [
+        "o",
+        "Araba çalışmıyor, en yakın tamirci?"
+       ]
+      ]
+     }
+    },
+    {
+     "metin": "Numaraya bastı, hiçbir şey olmadı. Kopyalamakla uğraşmaz, geri çıkar.",
+     "baslik": "Bastı, bir şey olmadı",
+     "ekran": {
+      "tip": "site",
+      "ad": "Kardeşler Oto",
+      "foto": "oto-tamir",
+      "numara": "0264 000 00 00",
+      "dugme": false
+     },
+     "damga": "ARAMIYOR"
+    },
+    {
+     "metin": "Sebebi basit: numara resmin içinde ya da düz yazı kalmış.",
+     "baslik": "Numara resim olmasın",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "Numara nasıl yazılmış?",
+      "satirlar": [
+       {
+        "ad": "Resmin içinde",
+        "deger": "Aranmaz",
+        "ton": "kotu"
+       },
+       {
+        "ad": "Bağlantı olarak",
+        "deger": "Dokununca arar",
+        "ton": "iyi"
+       }
+      ]
+     }
+    },
+    {
+     "metin": "Siteni kim yaptıysa ona şunu yaz: Numarayı tıklanınca arasın yap.",
+     "baslik": "Siteciye bunu yaz",
+     "ekran": {
+      "tip": "sohbet",
+      "kim": "Siteyi yapan",
+      "alt": "çevrimiçi",
+      "balon": [
+       [
+        "b",
+        "Numaraya dokununca arasın, WhatsApp düğmesi de olsun."
+       ],
+       [
+        "o",
+        "Beş dakikalık iş, hemen."
+       ]
+      ]
+     }
+    },
+    {
+     "metin": "Bir de altta hep duran bir ara düğmesi olsun.",
+     "baslik": "Ara düğmesi hep görünsün",
+     "ekran": {
+      "tip": "site",
+      "ad": "Kardeşler Oto",
+      "foto": "oto-tamir",
+      "numara": "0264 000 00 00",
+      "dugme": true
+     }
+    }
+   ],
+   "liste_baslik": "Beş saniyelik test",
+   "liste": [
+    "Siteni telefondan aç",
+    "Numaraya dokun",
+    "Aramıyorsa bağlantı yaptır",
+    "Ara düğmesi altta dursun"
+   ],
+   "kapanis": "Şimdi dene. Çalışmıyorsa siteni yapan kişiye bu videoyu gönder.",
+   "soru": "Aradı mı, aramadı mı?",
+   "ilk_yorum": "Denedin mi? Aradı mı, aramadı mı?",
+   "aciklama": "Sitendeki numaraya telefondan dokun: arıyor mu?\n\nNumara resmin içindeyse ya da düz yazıysa müşteri kopyalamakla uğraşmaz. Siteni yapana \"numaraya dokununca arasın, ara düğmesi altta dursun\" de.",
+   "etiketler": [
+    "#esnaf",
+    "#websitesi",
+    "#ototamir",
+    "#küçükişletme",
+    "#siteciabi"
+   ],
+   "ekran_vurgu": "Arıyor mu?"
+  },
+  {
+   "tarih": "2027-01-06",
+   "id": "hizli-yanit",
+   "arka": "ekmek",
+   "kanca_adaylari": [
+    "Günde kaç kere konum atıyorsun?",
+    "Aynı cevabı yüz kere yazmayı bugün bırak.",
+    "WhatsApp'ta eğik çizgiye basınca ne oluyor biliyor musun?",
+    "Fiyat ne kadar sorusuna iki saniyede cevap ver.",
+    "Bu kısayolu bilen esnaf akşama yorulmuyor."
+   ],
+   "kanca": "WhatsApp'ta eğik çizgiye basınca ne oluyor biliyor musun?",
+   "kanca_nedeni": "Küçük bir sır veriyor; denemesi kolay olduğu için cevabı duymadan geçmek zor.",
+   "ekran_kanca": "WhatsApp'ta / işaretine basınca ne olur?",
+   "acilis_ekran": {
+    "tip": "sohbet",
+    "kim": "Müşteri",
+    "alt": "çevrimiçi",
+    "balon": [
+     [
+      "o",
+      "Konum atar mısınız?"
+     ],
+     [
+      "o",
+      "Kaça kadar açıksınız?"
+     ],
+     [
+      "o",
+      "IBAN alabilir miyim?"
+     ],
+     [
+      "b",
+      "/"
+     ]
+    ]
+   },
+   "sahneler": [
+    {
+     "metin": "Müşteriler hep aynı üç şeyi sorar: konum, saat, fiyat.",
+     "baslik": "Hep aynı üç soru",
+     "ekran": {
+      "tip": "liste",
+      "baslik": "Bugün kaç kere yazdın?",
+      "madde": [
+       [
+        "?",
+        "Konumumuz…"
+       ],
+       [
+        "?",
+        "Akşam yediye kadar açığız"
+       ],
+       [
+        "?",
+        "Fiyat listemiz…"
+       ]
+      ]
+     }
+    },
+    {
+     "metin": "WhatsApp Business'ta bunları bir kere yazıp saklıyorsun. Adı hızlı yanıt.",
+     "baslik": "WhatsApp Business: Hızlı yanıt",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "Hızlı yanıtlar",
+      "satirlar": [
+       {
+        "ad": "Yeni ekle",
+        "deger": "+",
+        "ton": "secili"
+       }
+      ]
+     }
+    },
+    {
+     "metin": "Mesajı yaz, yanına kısa bir ad ver. Mesela konum.",
+     "baslik": "Mesajı yaz, kısa ad ver",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "Hızlı yanıt ekle",
+      "satirlar": [
+       {
+        "ad": "Mesaj",
+        "deger": "Merkez Mah. No: 5, fırının yanı",
+        "ton": ""
+       },
+       {
+        "ad": "Kısayol",
+        "deger": "/konum",
+        "ton": "iyi"
+       }
+      ]
+     }
+    },
+    {
+     "metin": "Artık sohbette eğik çizgi koyup konum yazman yetiyor.",
+     "baslik": "Sohbette /konum yaz",
+     "ekran": {
+      "tip": "sohbet",
+      "kim": "Müşteri",
+      "alt": "çevrimiçi",
+      "balon": [
+       [
+        "o",
+        "Konum atar mısınız?"
+       ],
+       [
+        "b",
+        "/konum"
+       ],
+       [
+        "b",
+        "Merkez Mah. No: 5, fırının yanı. Akşam 7'ye kadar açığız."
+       ]
+      ]
+     }
+    },
+    {
+     "metin": "Aynısını saat ve fiyat için de yap. Üç kısayol günü kurtarır.",
+     "baslik": "Üç kısayol yeter",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "Hızlı yanıtlar",
+      "satirlar": [
+       {
+        "ad": "/konum",
+        "deger": "Hazır",
+        "ton": "iyi"
+       },
+       {
+        "ad": "/saat",
+        "deger": "Hazır",
+        "ton": "iyi"
+       },
+       {
+        "ad": "/fiyat",
+        "deger": "Hazır",
+        "ton": "iyi"
+       }
+      ]
+     }
+    }
+   ],
+   "liste_baslik": "Üç kısayol",
+   "liste": [
+    "/konum → adres ve tarif",
+    "/saat → çalışma saatleri",
+    "/fiyat → fiyat listesi",
+    "Yalnız WhatsApp Business'ta"
+   ],
+   "kapanis": "Sürekli aynı mesajı yazan bir esnaf tanıyorsan bunu ona gönder, dua etsin.",
+   "soru": "En çok hangi soruyu alıyorsun?",
+   "ilk_yorum": "Müşterin en çok neyi soruyor? Yaz, kısayolunu ben önereyim.",
+   "aciklama": "WhatsApp Business'ta / işaretine basınca hazır cevapların çıkıyor.\n\nHızlı yanıtlar bölümüne üç kısayol ekle: /konum, /saat, /fiyat. Bir kere yaz, her gün kullan. Bazı telefonlarda adı \"Hızlı cevaplar\" ya da \"Hazır yanıtlar\" olarak geçiyor.",
+   "etiketler": [
+    "#esnaf",
+    "#whatsappbusiness",
+    "#pratikbilgi",
+    "#küçükişletme",
+    "#siteciabi"
+   ],
+   "ekran_vurgu": "ne olur?"
+  },
+  {
+   "tarih": "2027-01-07",
+   "id": "ikinci-sahip",
+   "arka": "cicekci-kiosk",
+   "kanca_adaylari": [
+    "Telefonun bozulsa dükkânın Google'dan gider mi?",
+    "Google profilin tek bir e-postaya mı bağlı?",
+    "Yeğenin açtığı o hesabın şifresi kimde?",
+    "İşten ayrılan çalışan dükkânının sahibi olabilir.",
+    "Bu ismi eklemezsen yüzlerce yorumu kaybedebilirsin."
+   ],
+   "kanca": "Yeğenin açtığı o hesabın şifresi kimde?",
+   "kanca_nedeni": "Türk esnafının çok tanıdık hâli; hem gülümsetiyor hem de cevabı bilmediğini fark ettiriyor.",
+   "ekran_kanca": "Yeğenin açtığı hesabın şifresi kimde?",
+   "acilis_ekran": {
+    "tip": "isletme",
+    "foto": "cicekci-kiosk",
+    "ad": "Gül Çiçekçilik",
+    "sektor": "Çiçekçi",
+    "puan": 4.9,
+    "yorum": 340,
+    "durum": "acik",
+    "durum_metin": "Açık · Kapanış 21.00",
+    "satirlar": [
+     [
+      "kisi",
+      "Sahibi: yegen54@…"
+     ]
+    ]
+   },
+   "sahneler": [
+    {
+     "metin": "Profili yeğen açtı, sonra askere gitti. Şifreyi kimse bilmiyor.",
+     "baslik": "Yeğen gitti, şifre gitti",
+     "ekran": {
+      "tip": "sohbet",
+      "kim": "Yeğen",
+      "alt": "son görülme dün",
+      "balon": [
+       [
+        "b",
+        "Google'ın şifresi neydi?"
+       ],
+       [
+        "o",
+        "Hatırlamıyorum ki abi."
+       ]
+      ]
+     }
+    },
+    {
+     "metin": "Saatini değiştiremezsin, kötü yoruma cevap yazamazsın.",
+     "baslik": "Kendi dükkânına giremezsin",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "Giriş yapılamıyor",
+      "satirlar": [
+       {
+        "ad": "Saat değiştir",
+        "deger": "Yetkin yok",
+        "ton": "kotu"
+       },
+       {
+        "ad": "Yoruma cevap",
+        "deger": "Yetkin yok",
+        "ton": "kotu"
+       }
+      ]
+     }
+    },
+    {
+     "metin": "Hâlâ girebilen biri varsa bugün şunu yapsın: Profil ayarlarına, kişiler ve erişime girsin.",
+     "baslik": "Kişiler ve erişim'e gir",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "İşletme Profili ayarları",
+      "satirlar": [
+       {
+        "ad": "Gelişmiş ayarlar",
+        "deger": "",
+        "ton": ""
+       },
+       {
+        "ad": "Kişiler ve erişim",
+        "deger": "Aç",
+        "ton": "secili"
+       }
+      ]
+     }
+    },
+    {
+     "metin": "Senin e-postanı sahip olarak eklesin. Çalışana yönetici yetkisi yeter.",
+     "baslik": "Sen sahip, çalışan yönetici",
+     "ekran": {
+      "tip": "ayar",
+      "baslik": "Kişiler ve erişim",
+      "satirlar": [
+       {
+        "ad": "Sen",
+        "deger": "Sahip",
+        "ton": "iyi"
+       },
+       {
+        "ad": "Çalışan",
+        "deger": "Yönetici",
+        "ton": "iyi"
+       }
+      ]
+     }
+    },
+    {
+     "metin": "Yönetici işini yapar ama profili silemez, başkasını ekleyemez.",
+     "baslik": "Yönetici profili silemez",
+     "ekran": {
+      "tip": "liste",
+      "baslik": "Yönetici",
+      "madde": [
+       [
+        "+",
+        "Saat, fotoğraf, yorum"
+       ],
+       [
+        "-",
+        "Profili silemez"
+       ],
+       [
+        "-",
+        "Kişi ekleyemez"
+       ]
+      ]
+     }
+    }
+   ],
+   "liste_baslik": "Hesap sende kalsın",
+   "liste": [
+    "Profil ayarları → Kişiler ve erişim",
+    "Kendini “Sahip” ekle",
+    "Çalışana “Yönetici” ver",
+    "Ayrılanı hemen çıkar"
+   ],
+   "kapanis": "Dükkânının hesabını yeğeni açan herkese bu videoyu gönder.",
+   "soru": "Seninkini kim açtı?",
+   "ilk_yorum": "Dükkânının Google hesabını kim açtı? Yeğen mi, arkadaş mı, sen mi?",
+   "aciklama": "Dükkânının Google profilini başkası açtıysa bugün kendini sahip olarak eklet.\n\nİşletme Profili ayarları → Kişiler ve erişim. Sen Sahip ol, çalışana Yönetici yetkisi ver. Yönetici profili silemez, kişi ekleyemez.",
+   "etiketler": [
+    "#esnaf",
+    "#googleişletme",
+    "#dükkan",
+    "#küçükişletme",
+    "#siteciabi"
+   ],
+   "ekran_vurgu": "kimde?"
+  }
+ ]
+}

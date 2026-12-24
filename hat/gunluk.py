@@ -15,6 +15,7 @@ import traceback
 
 import acilis
 import banka
+import bilgi
 import kartvizit
 import panel
 import platform_ayar
@@ -301,6 +302,37 @@ def bolum_para(deneme: bool, bicim: str = "butce") -> dict | None:
     return satir
 
 
+def bolum_bilgi(s: dict, canli: bool, kd: str, kayit: list, gun: int, h: dict, ay: dict) -> dict | None:
+    """Siteci Abi 2 haftalık esnafa bilgi serisi (2026-12-25 → 2027-01-07, hat/bilgi.py). Yorum seçimi, site üretimi ve Gemini metni yok."""
+    tur = "web"
+    tarih = dt.datetime.now().strftime("%Y%m%d-%H%M")
+    cikti = CIKTI / f"{tur}-gun{gun:03d}-{tarih}.mp4"
+    r = bilgi.yap(s, IS / f"{tur}-{tarih}", cikti)
+    sorun = kalite(cikti, r["sure"])
+    if sorun:
+        gunluk(f"{tur}: kalite denetimi geçmedi {sorun} → paylaşılmadı ({cikti})")
+        return None
+    ak = acilis.denetle(cikti, s, tur, gunluk, r["ekran_kanca"])
+    metin = bilgi.aciklama(s, bool(ay.get("ai_etiketi")))
+    cikti.with_suffix(".txt").write_text(metin)
+    satir = {"gun": gun, "tarih": tarih, "firma": s["ekran_kanca"], "sektor": f"Esnafa bilgi {s['_sira']}/{s['_toplam']}", "yildiz": None, "bicim": "bilgi",
+             "bilgi_id": s["id"], "video": str(cikti), "senaryo_kaynak": "banka", "kaynak": "bilgi", "kullanici": None, "medya_id": None,
+             "acilis_puan": (ak or {}).get("puan"), "acilis_gecti": (ak or {}).get("gecti")}
+    if canli:
+        b = _platformlara_paylas(tur, kd, kayit, satir, cikti, metin, list(h.get("ortak", [])),
+                                 ay.get("facebook_reels", True), ay.get("youtube", True), h.get("ig_kullanici", ""))
+        try:
+            if b is not None:
+                Instagram(tur).yorum_yaz(b["id"], s["ilk_yorum"])
+        except Exception as e:  # noqa: BLE001
+            gunluk(f"{tur}: ilk yorum yazılamadı: {e}")
+    else:
+        gunluk(f"{tur}: DENEME modu, paylaşılmadı → {cikti}")
+    kayit.append(satir); yaz(kd, kayit)
+    kc = oku(f"{tur}-son-kancalar.json", []); kc.append(s["kanca"][:140]); yaz(f"{tur}-son-kancalar.json", kc[-20:])
+    return satir
+
+
 def bolum(tur: str, deneme: bool, bicim: str = "butce") -> dict | None:
     if tur == "para":
         return bolum_para(deneme, bicim)
@@ -313,6 +345,10 @@ def bolum(tur: str, deneme: bool, bicim: str = "butce") -> dict | None:
     if canli and len(platform_ayar.kapalilar(tur)) == len(platform_ayar.PLATFORMLAR):
         gunluk(f"{tur}: panelde tüm platformlar kapalı, bugün bölüm üretilmedi"); return None
     gun = len([k for k in kayit if platform_ayar.paylasildi(k) or deneme or not canli]) + 1
+    if tur == "web":
+        bg = bilgi.bugunku(dt.date.fromisoformat(os.environ["BILGI_TARIH"]) if deneme and os.environ.get("BILGI_TARIH") else None)
+        if bg:   # seri bitince (bilgi.json "bitis") buraya girilmez, hat eski biçimde sürer
+            return bolum_bilgi(bg, canli, kd, kayit, gun, h, ay)
     medya, ylar = yorumlar.topla(tur, deneme=deneme or not Instagram(tur).hazir)
     firma, fikir_id = None, None
     # tek seferlik zorunlu firma (durum deposunda zorla-<tur>.json): hatalı bölüm silinip aynı firma/yorumla yeniden üretilecekse
