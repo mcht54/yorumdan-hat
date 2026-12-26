@@ -201,6 +201,12 @@ Sorun ceza değil, ilk saniyede kaydırılma. Ekranda 0. karede bitmiş tasarım
 11. **Oyun kancası yok:** "Sonuna kadar bakın", "… yakalayabilecek misiniz?", "son cümleye dikkat", "o ayrıntıyı bulun" gibi izleyiciye görev veren/bekleten kanca kurulmaz. "ekran_kanca", ekranda zaten yazan bilgiyi (firma adı, telefon, rakam) yalnızca büyütüp tekrar etmez.
 12. **Gönderme nedeni + en güçlü somut bilgi önde:** her video izleyicinin bir tanıdığına göndereceği bir neden taşır (işe yarar tasarım bilgisi, fark ettiren hata, kendini bulacağı esnaf durumu; bkz. "İlk saniye ve gönderme anı"); yalnız "arkadaşına gönder" çağrısı yetmez. Yorumun gerçek rakamı (beğeni sayısı gibi verilen veri) varsa kanca onu öne çıkarır ve birebir yazar; uydurulmaz.
 
+## Önce tepki ve fikir (2026-12-26, kullanıcı onayı)
+- TEPKİ ÖNCE: yazmaya başlamadan bu videonun uyandıracağı TEK tepkiyi seç: ikiye bölen ("ben olsam…") | duygulandıran ya da kızdıran an | herkesin yaşayıp söyleyemediği | ezber bozan. Hiçbirine girmeyen fikir yazılmaz; yalnız "bilgi verir" bir tepki değildir.
+- ÖNCE 3 FİKİR, SONRA KANCA: kancadan önce 3 farklı fikir düşün (farklı an, farklı çatışma, farklı son). En çok yorum ve arkadaşa gönderme getirecek olanı seç, kancaları yalnız onun için yaz.
+- KILIĞI DEĞİŞEN VİDEO YENİ FİKİR DEĞİL: yalnız firması, sektörü, rengi ya da rakamı değişen video eskisinin kopyasıdır. Son videolardan en az ikisi değişmeli: yaşanan an, espri mekanizması, son.
+- Soru sorulacaksa izleyiciyi iki saygın seçenekten birine yerleştirsin ("Adres önde mi dursun, arkada mı?"). Evet/hayır sorusu ve "siz ne dersiniz" yok.
+
 ## Ne tutuyor (otomatik, son güncelleme 2026-12-24) — @kartvizitci.tr
 Öğrenme döngüsü (Pzt/Per) bu bölümü hesabın kendi ölçümünden yeniden yazar — elle düzenleme. Veri: son 60 günün 26 olgun Reels'i (24 saati geçmiş), ölçüt: görüntülenme. Marka kurallarıyla çelişirse marka kuralları geçerli; örnek cümleleri KOPYALAMA, işe yarayan mekanizmayı kullan.
 

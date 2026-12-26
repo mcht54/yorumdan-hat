@@ -328,7 +328,7 @@ def yap(k: dict, p: dict | None, s: dict, gun: int, is_dir: pathlib.Path, cikti:
     # 2026-12-14 Düzelt Ustası: 8 zarf satırı (kira+ev+fatura+…+keyif) altyazı bandına (top 1150) iniyordu → check content_overlap,
     # bölüm düşüyordu (01.12, 10.12, 14.12 bütçe). 8+ satırda zarflar sıkışık dizilir.
     kat("kalemler", K0, I0, f'<div class="etiket"><i></i>{e(G["kalem_etiket"])}</div><div class="yigin">{yigin}</div><div class="zarflar{" sik" if len(satir) >= 8 else ""}">{"".join(satir)}</div>', "ust")
-    kat("ipucu", I0, S0, f'<div class="etiket dolu"><i></i>Hocanın ipucu</div><div class="ipkart" id="ipkart"><span class="ampul">💡</span><span>{e(s.get("ipucu_kisa") or "")}</span></div>', "ust")
+    kat("ipucu", I0, S0, f'<div class="etiket dolu"><i></i>{e(G.get("ipucu_etiket") or "Hocanın ipucu")}</div><div class="ipkart" id="ipkart"><span class="ampul">💡</span><span>{e(s.get("ipucu_kisa") or "")}</span></div>', "ust")
     sonuc_html = G["sonuc"]
     m_ = re.search(r'id="sayac" data-v="(\d+)"', sonuc_html)
     if m_:   # 6+ haneli tutar 220px'te taşar (kalite denetimi text_box_overflow)
@@ -339,7 +339,7 @@ def yap(k: dict, p: dict | None, s: dict, gun: int, is_dir: pathlib.Path, cikti:
     kat("cta-panel", C, SON, "", iz=11)
     kat("cta", C + 0.2, SON, f'<div class="baslik beyaz" id="cb1">{e(G["cta"][0])}</div><div class="baslik beyaz" id="cb2"><b>{e(G["cta"][1])}</b></div>', "ust ust-cta", iz=12)
     kat("yorum-kutu", C + 2.2, SON, '<div class="av"></div><div id="yorum-yazi"><span id="yorum-ic"></span><span id="imlec"></span></div><div id="okb">↓</div>', iz=12)
-    kat("cta-not", C + 4.6, SON, "En çok beğeni alan <b>kazanır!</b>", iz=13)
+    kat("cta-not", C + 4.6, SON, G.get("cta_not") or "En çok beğeni alan <b>kazanır!</b>", iz=13)
     kat("marka", C + 0.6, SON, f'<b>Cüzdan Hocası</b><span>{e(G["marka_alt"])}</span>', iz=13)
     for i in range(7):
         t0 = S0 + 0.5 + 0.22 * i

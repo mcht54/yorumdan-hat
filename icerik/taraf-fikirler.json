@@ -1,0 +1,1941 @@
+[
+ {
+  "id": "kira-gelire-gore",
+  "tip": "bolen",
+  "taraf": [
+   "Eşit",
+   "Gelire göre"
+  ],
+  "ekran_kanca": "Kira eşit mi bölünür, gelire göre mi?",
+  "kanca": "İki ev arkadaşı, tek kira. Eşit mi bölünür, gelire göre mi?",
+  "konu": "İki ev arkadaşı, aynı ev, farklı maaş",
+  "girdi": {
+   "kira": 24000,
+   "maas_a": 40000,
+   "maas_b": 80000
+  },
+  "turet": {
+   "esit": "kira/2",
+   "pay_a": "kira*maas_a/(maas_a+maas_b)",
+   "pay_b": "kira*maas_b/(maas_a+maas_b)",
+   "fark": "esit-pay_a",
+   "yil": "(esit-pay_a)*12"
+  },
+  "teshis_et": "Aynı evde iki maaş",
+  "tb": [
+   "Kira",
+   "{kira}"
+  ],
+  "teshis": [
+   "Diyelim ki kira {kira}. Biri {maas_a} kazanıyor, öteki {maas_b}.",
+   "Buzdolabı ortak, maaş değil."
+  ],
+  "kalem_etiket": "İki hesap yan yana",
+  "kalemler": [
+   [
+    "Eşit bölünürse herkes {esit} öder.",
+    [
+     [
+      "🤝",
+      "Eşit: herkes",
+      "esit"
+     ]
+    ]
+   ],
+   [
+    "Gelire göre bölünürse az kazanan {pay_a}, çok kazanan {pay_b} verir.",
+    [
+     [
+      "🙂",
+      "Az kazanan",
+      "pay_a"
+     ],
+     [
+      "😎",
+      "Çok kazanan",
+      "pay_b"
+     ]
+    ]
+   ]
+  ],
+  "ipucu": [
+   "Eşit diyen, oda da aynı oda diyor.",
+   "Gelire göre diyen, yük de adil olsun diyor."
+  ],
+  "ipucu_kisa": "İkisi de haklı gibi",
+  "sonuc": "Az kazanan için fark ayda {fark}. Yılda {yil}.",
+  "sayac": [
+   "Az kazanan için",
+   "yil",
+   "Bir yıllık fark"
+  ],
+  "kapanis": "Sen olsan hangisi: eşit mi, gelire göre mi? Yorumlara tek kelime yaz.",
+  "soru": "Eşit mi, gelire göre mi?",
+  "ilk_satir": "Ev arkadaşından iki kat fazla kazanıyorsun. Kira yine yarı yarıya mı?",
+  "aciklama": "Aynı ev, farklı maaş: iki hesabı yan yana koyduk.",
+  "gonder": "Ev arkadaşına gönder, bakalım aynı cevabı mı verecek.",
+  "etiketler": [
+   "#evarkadaşı",
+   "#kira",
+   "#bütçe",
+   "#paratasarrufu",
+   "#cüzdanhocası"
+  ]
+ },
+ {
+  "id": "hesap-bolunur",
+  "tip": "bolen",
+  "taraf": [
+   "Bölünür",
+   "Kendi hesabı"
+  ],
+  "ekran_kanca": "Sen salata yedin, hesap bölünür mü?",
+  "kanca": "Sen salata yedin, onlar kebap. Hesap bölünür mü?",
+  "konu": "Masada dört kişi, bir salata, üç kebap",
+  "girdi": {
+   "toplam": 3200,
+   "sen": 350,
+   "kisi": 4
+  },
+  "turet": {
+   "pay": "toplam/kisi",
+   "fark": "pay-sen",
+   "yil": "fark*12"
+  },
+  "teshis_et": "Hesap geldi",
+  "tb": [
+   "Toplam",
+   "{toplam}"
+  ],
+  "teshis": [
+   "Hesap geldi: {toplam}. Masada {kisi:say} kişisiniz.",
+   "Herkes telefona baktı, çünkü o an herkesin mesajı gelir."
+  ],
+  "kalem_etiket": "İki yol var",
+  "kalemler": [
+   [
+    "Bölünürse sana düşen {pay}.",
+    [
+     [
+      "➗",
+      "Bölünürse",
+      "pay"
+     ]
+    ]
+   ],
+   [
+    "Kendi yediğini ödersen {sen}.",
+    [
+     [
+      "🥗",
+      "Kendi yediğin",
+      "sen"
+     ]
+    ]
+   ],
+   [
+    "Aradaki fark {fark}, bir salata daha eder.",
+    [
+     [
+      "😶",
+      "Yutkunduğun fark",
+      "fark"
+     ]
+    ]
+   ]
+  ],
+  "ipucu": [
+   "Bölünsün diyen, dostlukta kuruş sayılmaz diyor.",
+   "Herkes kendininkini diyen, sessizce ödediğini hatırlıyor."
+  ],
+  "ipucu_kisa": "Kimse söylemez, herkes düşünür",
+  "sonuc": "Bu ayda bir kez olsa, yılda {yil} eder.",
+  "sayac": [
+   "Ayda bir olsa",
+   "yil",
+   "Bir yılda"
+  ],
+  "kapanis": "Sence hesap bölünür mü, yoksa herkes kendi hesabını mı öder? Tek kelime yaz.",
+  "soru": "Bölünür mü, herkes kendi hesabını mı öder?",
+  "ilk_satir": "Sen salata yedin, onlar kebap. Hesap ortadan bölündü.",
+  "aciklama": "O masada sessiz kalan kimdi, o da belli olsun.",
+  "gonder": "O masadaki arkadaşlarına gönder.",
+  "etiketler": [
+   "#arkadaşlık",
+   "#hesap",
+   "#dışarıdayemek",
+   "#bütçe",
+   "#cüzdanhocası"
+  ]
+ },
+ {
+  "id": "borc-kagit",
+  "tip": "bolen",
+  "taraf": [
+   "Söz yeter",
+   "Yazılı olsun"
+  ],
+  "ekran_kanca": "Arkadaşa borç verirken yazı istenir mi?",
+  "kanca": "En yakın arkadaşın borç istedi. Yazı istenir mi, söz yeter mi?",
+  "konu": "En yakın arkadaşın borç istiyor",
+  "girdi": {
+   "borc": 20000,
+   "ay": 10
+  },
+  "turet": {
+   "taksit": "borc/ay",
+   "kalan": "borc-taksit*3"
+  },
+  "teshis_et": "Mesaj geldi",
+  "tb": [
+   "Tutar",
+   "{borc}"
+  ],
+  "teshis": [
+   "Diyelim ki tutar {borc}. Her ay {taksit} verecek.",
+   "İlk ay günü gününe geldi, içim rahatladı."
+  ],
+  "kalem_etiket": "Sonra ne oldu?",
+  "kalemler": [
+   [
+    "Üç ay ödedi, sonra mesajlar kısaldı.",
+    [
+     [
+      "✅",
+      "Aylık ödeme",
+      "taksit"
+     ]
+    ]
+   ],
+   [
+    "Geriye {kalan} kaldı, bir de garip bir sessizlik.",
+    [
+     [
+      "⏳",
+      "Kalan",
+      "kalan"
+     ],
+     [
+      "💬",
+      "Son mesaj",
+      "Görüldü"
+     ]
+    ]
+   ]
+  ],
+  "ipucu": [
+   "Söz yeter diyen, güvenin kâğıdı olmaz diyor.",
+   "Yazılı olsun diyen, kâğıt dostluğu korur diyor."
+  ],
+  "ipucu_kisa": "Kâğıt mı soğutur, sessizlik mi?",
+  "sonuc": "Ortada {kalan} ve bir arkadaşlık var.",
+  "sayac": [
+   "Ortada kalan",
+   "kalan",
+   "İstemeye utandığın"
+  ],
+  "kapanis": "Sen olsan: söz yeter mi, yazılı mı olsun? Yorumlara tek kelime yaz.",
+  "soru": "Söz yeter mi, yazılı mı olsun?",
+  "ilk_satir": "En yakın arkadaşın borç istedi. Yazılı bir şey ister misin?",
+  "aciklama": "Güven mi, kâğıt mı? İki tarafın da haklı bir sebebi var.",
+  "gonder": "Borç verdiğin arkadaşına değil, sana hak verecek birine gönder.",
+  "etiketler": [
+   "#borç",
+   "#arkadaşlık",
+   "#para",
+   "#bütçe",
+   "#cüzdanhocası"
+  ]
+ },
+ {
+  "id": "davet-eden",
+  "tip": "bolen",
+  "taraf": [
+   "Davet eden",
+   "Herkes kendi"
+  ],
+  "ekran_kanca": "Doğum gününde hesabı kim öder?",
+  "kanca": "Doğum gününe çağırdı, masa kalabalık. Hesabı kim öder?",
+  "konu": "Doğum günü yemeği, on kişilik masa",
+  "girdi": {
+   "kisi": 10,
+   "basi": 900,
+   "hediye": 600
+  },
+  "turet": {
+   "toplam": "kisi*basi",
+   "senin": "basi+hediye"
+  },
+  "teshis_et": "Pasta kesildi, hesap geldi",
+  "tb": [
+   "Masa",
+   "{toplam}"
+  ],
+  "teshis": [
+   "Masada {kisi:say} kişi var, kişi başı {basi}.",
+   "Mumlar üflendi, gülümsemeler dondu."
+  ],
+  "kalem_etiket": "Kimin hesabı?",
+  "kalemler": [
+   [
+    "Davet eden öderse tek kişiye {toplam} yazar.",
+    [
+     [
+      "🎂",
+      "Davet eden öderse",
+      "toplam"
+     ]
+    ]
+   ],
+   [
+    "Herkes öderse sen {basi} verirsin.",
+    [
+     [
+      "🍽️",
+      "Senin yemeğin",
+      "basi"
+     ],
+     [
+      "🎁",
+      "Aldığın hediye",
+      "hediye"
+     ]
+    ]
+   ]
+  ],
+  "ipucu": [
+   "Davet eden öder diyen, çağıran ağırlar diyor.",
+   "Herkes kendi öder diyen, doğum günü olana fatura çıkmaz diyor."
+  ],
+  "ipucu_kisa": "Davet mi, ortak kutlama mı?",
+  "sonuc": "Hediyeyle birlikte sana maliyeti {senin}.",
+  "sayac": [
+   "Hediye dahil",
+   "senin",
+   "Sana maliyeti"
+  ],
+  "kapanis": "Kim ödemeli: davet eden mi, herkes kendi mi? Yorumlara yaz.",
+  "soru": "Davet eden mi öder, herkes kendi mi?",
+  "ilk_satir": "Doğum gününe çağırdı, hesap gelince herkes birbirine baktı.",
+  "aciklama": "Davet edilen masada hesap kimin? Herkesin ailesi farklı öğretmiş.",
+  "gonder": "Doğum günü yaklaşan arkadaşına gönder.",
+  "etiketler": [
+   "#doğumgünü",
+   "#arkadaşlık",
+   "#hesap",
+   "#bütçe",
+   "#cüzdanhocası"
+  ]
+ },
+ {
+  "id": "ortak-kasa",
+  "tip": "bolen",
+  "taraf": [
+   "Tek kasa",
+   "Ayrı kasa"
+  ],
+  "ekran_kanca": "Evlilikte tek kasa mı, ayrı mı?",
+  "kanca": "Evlendiniz, iki maaş var. Tek kasa mı, ayrı mı?",
+  "konu": "Evde iki maaş var",
+  "girdi": {
+   "a": 45000,
+   "b": 35000,
+   "gider": 56000
+  },
+  "turet": {
+   "toplam": "a+b",
+   "kalan": "toplam-gider",
+   "pay": "gider/2",
+   "kalan_a": "a-pay",
+   "kalan_b": "b-pay"
+  },
+  "teshis_et": "Aynı ev, iki hesap",
+  "tb": [
+   "Eve giren",
+   "{toplam}"
+  ],
+  "teshis": [
+   "Diyelim ki maaşlar {a} ve {b}. Evin gideri {gider}.",
+   "Hesap basit, konuşması zor."
+  ],
+  "kalem_etiket": "İki düzen",
+  "kalemler": [
+   [
+    "Tek kasada geriye ortak {kalan} kalır.",
+    [
+     [
+      "👛",
+      "Ortak kalan",
+      "kalan"
+     ]
+    ]
+   ],
+   [
+    "Gider ortadan bölünürse birine {kalan_a}, ötekine {kalan_b} kalır.",
+    [
+     [
+      "👜",
+      "Birine kalan",
+      "kalan_a"
+     ],
+     [
+      "🎒",
+      "Ötekine kalan",
+      "kalan_b"
+     ]
+    ]
+   ]
+  ],
+  "ipucu": [
+   "Tek kasa diyen, aynı evde iki bütçe olmaz diyor.",
+   "Ayrı kasa diyen, hediyeni kendi parandan al diyor."
+  ],
+  "ipucu_kisa": "İki düzen de yürüyor",
+  "sonuc": "Toplam değişmiyor: ikisinde de evde {kalan} kalıyor.",
+  "sayac": [
+   "Değişmeyen tek şey",
+   "kalan",
+   "İki düzende de kalan"
+  ],
+  "kapanis": "Sizin evde hangisi: tek kasa mı, ayrı kasa mı? Tek kelime yaz.",
+  "soru": "Tek kasa mı, ayrı kasa mı?",
+  "ilk_satir": "İki maaş, bir ev: para tek kasada mı toplanmalı?",
+  "aciklama": "Toplam aynı, düzen farklı. Tartışma da burada başlıyor.",
+  "gonder": "Eşine gönder, cevabını yorumda görelim.",
+  "etiketler": [
+   "#evlilik",
+   "#evbütçesi",
+   "#birikim",
+   "#bütçe",
+   "#cüzdanhocası"
+  ]
+ },
+ {
+  "id": "cocuk-harclik",
+  "tip": "bolen",
+  "taraf": [
+   "Verilir",
+   "Verilmez"
+  ],
+  "ekran_kanca": "Ev işi yapan çocuğa para verilir mi?",
+  "kanca": "Çocuk odasını topladı, elini uzattı. Ev işine para verilir mi?",
+  "konu": "Odasını topladı, harçlık istiyor",
+  "girdi": {
+   "hafta": 200
+  },
+  "turet": {
+   "ay": "hafta*4",
+   "yil": "hafta*52"
+  },
+  "teshis_et": "Küçük patron geldi",
+  "tb": [
+   "Haftalık",
+   "{hafta}"
+  ],
+  "teshis": [
+   "Diyelim ki haftada {hafta} istiyor.",
+   "Pazarlığı benden iyi yapıyor, itiraf edeyim."
+  ],
+  "kalem_etiket": "Hesap büyüyor",
+  "kalemler": [
+   [
+    "Ayda {ay} eder.",
+    [
+     [
+      "🧹",
+      "Bir ayda",
+      "ay"
+     ]
+    ]
+   ],
+   [
+    "Yılda {yil}, kumbaraya sığmaz.",
+    [
+     [
+      "🐷",
+      "Bir yılda",
+      "yil"
+     ],
+     [
+      "🍽️",
+      "Sofrayı kurma",
+      "Pazarlıkta"
+     ]
+    ]
+   ]
+  ],
+  "ipucu": [
+   "Verilir diyen, emeğin değerini öğrensin diyor.",
+   "Verilmez diyen, ev hepimizin diyor."
+  ],
+  "ipucu_kisa": "Emek mi, sorumluluk mu?",
+  "sonuc": "Yılda {yil}. Öğrettiği şey ise paha biçilmez.",
+  "sayac": [
+   "Küçük patronun",
+   "yil",
+   "Yıllık kazancı"
+  ],
+  "kapanis": "Sence verilir mi, verilmez mi? Yorumlara tek kelime yaz.",
+  "soru": "Verilir mi, verilmez mi?",
+  "ilk_satir": "Odasını topladı, sonra elini uzattı. Verir misin?",
+  "aciklama": "Çocuğa parayı öğretmenin iki yolu, iki haklı taraf.",
+  "gonder": "Aynı pazarlığı yaşayan bir anne babaya gönder.",
+  "etiketler": [
+   "#çocuk",
+   "#harçlık",
+   "#ebeveyn",
+   "#bütçe",
+   "#cüzdanhocası"
+  ]
+ },
+ {
+  "id": "ailesiyle-yasayan",
+  "tip": "bolen",
+  "taraf": [
+   "Versin",
+   "Biriktirsin"
+  ],
+  "ekran_kanca": "Ailesiyle yaşayan çalışan, eve para versin mi?",
+  "kanca": "Çalışıyor ama ailesiyle yaşıyor. Eve para versin mi, biriktirsin mi?",
+  "konu": "Maaşı var, hâlâ baba evinde",
+  "girdi": {
+   "katki": 8000
+  },
+  "turet": {
+   "yil": "katki*12",
+   "uc": "yil*3"
+  },
+  "teshis_et": "Baba evinde ilk maaş",
+  "tb": [
+   "Ayda",
+   "{katki}"
+  ],
+  "teshis": [
+   "Diyelim ki eve her ay {katki} verebilir.",
+   "Anne almam diyor ama market poşeti ağır."
+  ],
+  "kalem_etiket": "Aynı para, iki yer",
+  "kalemler": [
+   [
+    "Eve verirse yılda {yil} katkı olur.",
+    [
+     [
+      "🏠",
+      "Eve katkı, yılda",
+      "yil"
+     ]
+    ]
+   ],
+   [
+    "Biriktirirse üç yılda {uc} olur.",
+    [
+     [
+      "🐷",
+      "Biriktirse, 3 yılda",
+      "uc"
+     ],
+     [
+      "🫶",
+      "Annenin cevabı",
+      "Almam"
+     ]
+    ]
+   ]
+  ],
+  "ipucu": [
+   "Versin diyen, büyüdüysen ucundan tut diyor.",
+   "Biriktirsin diyen, aile bunun için var diyor."
+  ],
+  "ipucu_kisa": "İki cevap da aileden",
+  "sonuc": "Üç yılda {uc}. Ev de olur, vefa da.",
+  "sayac": [
+   "Üç yılda",
+   "uc",
+   "Aynı paranın toplamı"
+  ],
+  "kapanis": "Sen ne dersin: versin mi, biriktirsin mi? Tek kelime yaz.",
+  "soru": "Eve mi versin, biriktirsin mi?",
+  "ilk_satir": "Çalışıyor, ailesiyle yaşıyor. Eve para vermeli mi?",
+  "aciklama": "Aynı para ya eve katkı olur ya kendi evinin ilk adımı.",
+  "gonder": "Hâlâ baba evinde olan bir arkadaşına gönder.",
+  "etiketler": [
+   "#aile",
+   "#ilkmaaş",
+   "#birikim",
+   "#bütçe",
+   "#cüzdanhocası"
+  ]
+ },
+ {
+  "id": "maas-soylenir",
+  "tip": "bolen",
+  "taraf": [
+   "Söylenir",
+   "Söylenmez"
+  ],
+  "ekran_kanca": "İş arkadaşına maaşın söylenir mi?",
+  "kanca": "İş arkadaşın maaşını sordu. Söylenir mi, söylenmez mi?",
+  "konu": "Aynı iş, aynı masa, farklı maaş",
+  "girdi": {
+   "a": 40000,
+   "b": 48000
+  },
+  "turet": {
+   "fark": "b-a",
+   "yil": "fark*12"
+  },
+  "teshis_et": "Çay molasında gelen soru",
+  "tb": [
+   "Fark",
+   "{fark}"
+  ],
+  "teshis": [
+   "Diyelim ki sen {a} alıyorsun, o {b}.",
+   "Çayım birden soğudu."
+  ],
+  "kalem_etiket": "Bilsen ne olur?",
+  "kalemler": [
+   [
+    "Ayda {fark} fark var, işiniz aynı.",
+    [
+     [
+      "🙂",
+      "Sen",
+      "a"
+     ],
+     [
+      "😅",
+      "Yan masa",
+      "b"
+     ]
+    ]
+   ],
+   [
+    "Yılda {yil} eder.",
+    [
+     [
+      "📆",
+      "Yıllık fark",
+      "yil"
+     ]
+    ]
+   ]
+  ],
+  "ipucu": [
+   "Söylenir diyen, konuşulmayan maaş artmaz diyor.",
+   "Söylenmez diyen, o masanın huzuru kaçmasın diyor."
+  ],
+  "ipucu_kisa": "Bilmek mi, huzur mu?",
+  "sonuc": "Bilmediğin fark yılda {yil}.",
+  "sayac": [
+   "Bilmediğin fark",
+   "yil",
+   "Bir yılda"
+  ],
+  "kapanis": "Sence maaş söylenir mi, söylenmez mi? Yorumlara tek kelime yaz.",
+  "soru": "Söylenir mi, söylenmez mi?",
+  "ilk_satir": "Yan masadaki aynı işi yapıyor, senden fazla alıyor. Bilmek ister miydin?",
+  "aciklama": "Maaş konuşmak ayıp mı, hak mı? Ofisi ikiye bölen soru.",
+  "gonder": "Yan masandaki arkadaşına gönder, cesaretin varsa.",
+  "etiketler": [
+   "#maaş",
+   "#işhayatı",
+   "#ofis",
+   "#bütçe",
+   "#cüzdanhocası"
+  ]
+ },
+ {
+  "id": "yakin-uzak-ev",
+  "tip": "bolen",
+  "taraf": [
+   "Yakın ev",
+   "Uzak ev"
+  ],
+  "ekran_kanca": "İşe yakın ev mi, uzak ev mi?",
+  "kanca": "Ev arıyorsun. İşe yakın pahalı ev mi, uzak ucuz ev mi?",
+  "konu": "Aynı oda sayısı, farklı mesafe",
+  "girdi": {
+   "yakin": 28000,
+   "uzak": 19000,
+   "yol": 3500,
+   "saat": 2,
+   "is_gunu": 22
+  },
+  "turet": {
+   "uzak_t": "uzak+yol",
+   "fark": "yakin-uzak_t",
+   "ay_saat": "saat*is_gunu",
+   "yil": "fark*12"
+  },
+  "teshis_et": "Kira mı, yol mu?",
+  "tb": [
+   "Yakın",
+   "{yakin}"
+  ],
+  "teshis": [
+   "Yakın ev {yakin}. Uzak ev {uzak}, üstüne {yol} yol.",
+   "Biri cüzdanı yoruyor, öteki seni."
+  ],
+  "kalem_etiket": "Hesaba saati de kat",
+  "kalemler": [
+   [
+    "Uzak ev yol dahil {uzak_t} tutuyor.",
+    [
+     [
+      "🏙️",
+      "Yakın ev",
+      "yakin"
+     ],
+     [
+      "🚌",
+      "Uzak ev + yol",
+      "uzak_t"
+     ]
+    ]
+   ],
+   [
+    "Ama ayda {ay_saat:say} saatin yolda geçiyor.",
+    [
+     [
+      "⏰",
+      "Yolda geçen",
+      "{ay_saat:say} saat"
+     ]
+    ]
+   ]
+  ],
+  "ipucu": [
+   "Yakın diyen, zamanımı satmam diyor.",
+   "Uzak diyen, o parayla kenara koyarım diyor."
+  ],
+  "ipucu_kisa": "Para mı, saat mi?",
+  "sonuc": "Uzak ev yılda {yil} cebinde bırakıyor.",
+  "sayac": [
+   "Uzak ev seçilirse",
+   "yil",
+   "Yılda cebinde kalan"
+  ],
+  "kapanis": "Sen hangisi: yakın ev mi, uzak ev mi? Yorumlara tek kelime yaz.",
+  "soru": "Yakın ev mi, uzak ev mi?",
+  "ilk_satir": "Kiradan kazandığını yolda mı kaybediyorsun?",
+  "aciklama": "Kira, yol parası ve saat aynı tabloda.",
+  "gonder": "Her sabah iki saat yol giden arkadaşına gönder.",
+  "etiketler": [
+   "#kira",
+   "#ev",
+   "#işhayatı",
+   "#bütçe",
+   "#cüzdanhocası"
+  ]
+ },
+ {
+  "id": "dugun-ev",
+  "tip": "bolen",
+  "taraf": [
+   "Düğün",
+   "Ev"
+  ],
+  "ekran_kanca": "Aynı para: büyük düğün mü, ev mi?",
+  "kanca": "Evleniyorsunuz, para belli. Büyük düğün mü, ev mi?",
+  "konu": "Bir para var, iki hayal",
+  "girdi": {
+   "dugun": 450000,
+   "kira": 25000
+  },
+  "turet": {
+   "ay": "dugun/kira",
+   "sade": "dugun/3",
+   "kalan": "dugun-sade"
+  },
+  "teshis_et": "Davetiye bile basılmadı",
+  "tb": [
+   "Bütçe",
+   "{dugun}"
+  ],
+  "teshis": [
+   "Diyelim ki düğün {dugun}. Kira {kira}.",
+   "Halay başı hazır, bütçe değil."
+  ],
+  "kalem_etiket": "Aynı para ne eder?",
+  "kalemler": [
+   [
+    "Bu para {ay:say} aylık kira demek.",
+    [
+     [
+      "💍",
+      "Büyük düğün",
+      "dugun"
+     ],
+     [
+      "🏠",
+      "Kaç aylık kira",
+      "{ay:say} ay"
+     ]
+    ]
+   ],
+   [
+    "Sade bir nikâh {sade} olsa, eve {kalan} kalır.",
+    [
+     [
+      "🛋️",
+      "Eve kalan",
+      "kalan"
+     ]
+    ]
+   ]
+  ],
+  "ipucu": [
+   "Düğün diyen, o gün bir kere yaşanır diyor.",
+   "Ev diyen, ertesi sabah da hayat var diyor."
+  ],
+  "ipucu_kisa": "Bir gün mü, her gün mü?",
+  "sonuc": "Aradaki fark {kalan}.",
+  "sayac": [
+   "Sade olsaydı",
+   "kalan",
+   "Eve kalacak para"
+  ],
+  "kapanis": "Sen hangi taraftasın: düğün mü, ev mi? Tek kelime yaz.",
+  "soru": "Düğün mü, ev mi?",
+  "ilk_satir": "Aynı para: bir gecelik düğün ya da aylarca kira.",
+  "aciklama": "İki aile, iki hayal, tek bütçe.",
+  "gonder": "Yeni nişanlanan bir çifte gönder.",
+  "etiketler": [
+   "#düğün",
+   "#evlilik",
+   "#kira",
+   "#bütçe",
+   "#cüzdanhocası"
+  ]
+ },
+ {
+  "id": "sifir-ikinciel",
+  "tip": "bolen",
+  "taraf": [
+   "Sıfır",
+   "İkinci el"
+  ],
+  "ekran_kanca": "Telefon: sıfır mı, ikinci el mi?",
+  "kanca": "Telefonun bozuldu. Sıfır mı alırsın, ikinci el mi?",
+  "konu": "Eski telefon pes etti",
+  "girdi": {
+   "sifir": 48000,
+   "ikinci": 27000,
+   "yil": 3
+  },
+  "turet": {
+   "fark": "sifir-ikinci",
+   "aylik": "sifir/(yil*12)",
+   "aylik2": "ikinci/(yil*12)"
+  },
+  "teshis_et": "Aynı iş, iki etiket",
+  "tb": [
+   "Sıfırı",
+   "{sifir}"
+  ],
+  "teshis": [
+   "Sıfırı {sifir}, ikinci eli {ikinci} diyelim.",
+   "İkisi de alarmla aynı saatte uyandırıyor."
+  ],
+  "kalem_etiket": "Üç yıl kullansan",
+  "kalemler": [
+   [
+    "Sıfır ayda {aylik} yazar.",
+    [
+     [
+      "📦",
+      "Sıfır, ayda",
+      "aylik"
+     ]
+    ]
+   ],
+   [
+    "İkinci el ayda {aylik2}.",
+    [
+     [
+      "🔄",
+      "İkinci el, ayda",
+      "aylik2"
+     ],
+     [
+      "🔋",
+      "Pil sürprizi",
+      "Belli olmaz"
+     ]
+    ]
+   ]
+  ],
+  "ipucu": [
+   "Sıfır diyen, içim rahat olsun diyor.",
+   "İkinci el diyen, kutunun parasını vermem diyor."
+  ],
+  "ipucu_kisa": "Huzur mu, fark mı?",
+  "sonuc": "Aradaki fark {fark}.",
+  "sayac": [
+   "Kutunun bedeli",
+   "fark",
+   "İkisi arasındaki fark"
+  ],
+  "kapanis": "Sen hangisi: sıfır mı, ikinci el mi? Yorumlara yaz.",
+  "soru": "Sıfır mı, ikinci el mi?",
+  "ilk_satir": "Telefonun kutusunu açmanın bedeli ne kadar?",
+  "aciklama": "Aynı iş, iki etiket. Farkı üç yıla böldük.",
+  "gonder": "Telefon bakan arkadaşına gönder.",
+  "etiketler": [
+   "#telefon",
+   "#ikinciel",
+   "#paratasarrufu",
+   "#bütçe",
+   "#cüzdanhocası"
+  ]
+ },
+ {
+  "id": "taksit-tatil",
+  "tip": "bolen",
+  "taraf": [
+   "Gidilir",
+   "Gidilmez"
+  ],
+  "ekran_kanca": "Taksitle tatile gidilir mi?",
+  "kanca": "Para yok ama taksit var. Taksitle tatile gidilir mi?",
+  "konu": "Beş gün deniz, on iki ay taksit",
+  "girdi": {
+   "tatil": 60000,
+   "gun": 5,
+   "ay": 12
+  },
+  "turet": {
+   "taksit": "tatil/ay",
+   "gunluk": "tatil/gun"
+  },
+  "teshis_et": "Bavul hazır, bakiye değil",
+  "tb": [
+   "Tatil",
+   "{tatil}"
+  ],
+  "teshis": [
+   "Diyelim ki tatil {tatil}, {gun:say} gün.",
+   "Güneş kremi sürdüm, fermuarım yine yandı."
+  ],
+  "kalem_etiket": "Denizden sonra",
+  "kalemler": [
+   [
+    "Bir günü {gunluk} ediyor.",
+    [
+     [
+      "🏖️",
+      "Bir gün deniz",
+      "gunluk"
+     ]
+    ]
+   ],
+   [
+    "Dönünce {ay:say} ay boyunca {taksit}.",
+    [
+     [
+      "📅",
+      "Her ay taksit",
+      "taksit"
+     ],
+     [
+      "🧳",
+      "Son taksit",
+      "Öteki yaz"
+     ]
+    ]
+   ]
+  ],
+  "ipucu": [
+   "Gidilir diyen, dinlenmenin bedeli olur diyor.",
+   "Gidilmez diyen, kışın denizi ödemem diyor."
+  ],
+  "ipucu_kisa": "Anı mı, taksit mi?",
+  "sonuc": "Bronzluk iki haftada geçer, taksit {taksit} olarak kalır.",
+  "sayac": [
+   "Bronzluk geçince",
+   "taksit",
+   "Her ay kalan"
+  ],
+  "kapanis": "Sence gidilir mi, gidilmez mi? Yorumlara tek kelime yaz.",
+  "soru": "Gidilir mi, gidilmez mi?",
+  "ilk_satir": "Beş gün deniz, on iki ay taksit. Değer mi?",
+  "aciklama": "Tatil anısı mı ağır basar, her ayın taksiti mi?",
+  "gonder": "Tatil grubuna gönder, oylayın.",
+  "etiketler": [
+   "#tatil",
+   "#taksit",
+   "#kredikartı",
+   "#bütçe",
+   "#cüzdanhocası"
+  ]
+ },
+ {
+  "id": "maas-uc-gun",
+  "tip": "herkes",
+  "taraf": [
+   "İlk hafta",
+   "Ay sonu"
+  ],
+  "ekran_kanca": "Maaşın kaçıncı gün bitiyor?",
+  "kanca": "Maaş yattı, üç gün geçti, hesap boş. Seninki kaçıncı gün bitiyor?",
+  "konu": "Maaş günü ile bugün arası",
+  "girdi": {
+   "maas": 45000,
+   "kira": 18000,
+   "kart": 14500,
+   "market": 7000,
+   "gun": 27
+  },
+  "turet": {
+   "kalan": "maas-kira-kart-market",
+   "gunluk": "kalan/gun"
+  },
+  "teshis_et": "İlk üç gün",
+  "tb": [
+   "Yatan",
+   "{maas}"
+  ],
+  "teshis": [
+   "Sabah {maas} yattı, kendimi zengin sandım.",
+   "Bu his öğlene kadar sürdü."
+  ],
+  "kalem_etiket": "Üç günün özeti",
+  "kalemler": [
+   [
+    "Birinci gün kira, {kira}.",
+    [
+     [
+      "🏠",
+      "1. gün: kira",
+      "kira"
+     ]
+    ]
+   ],
+   [
+    "İkinci gün kart, {kart}.",
+    [
+     [
+      "💳",
+      "2. gün: kart",
+      "kart"
+     ]
+    ]
+   ],
+   [
+    "Üçüncü gün market ve fatura, {market}.",
+    [
+     [
+      "🛒",
+      "3. gün: market",
+      "market"
+     ]
+    ]
+   ]
+  ],
+  "ipucu": [
+   "Geriye {kalan} ve {gun:say} gün kaldı.",
+   "Makarna, yine baş başayız."
+  ],
+  "ipucu_kisa": "Ayın yirmisi değil, daha üçü",
+  "sonuc": "Günde {gunluk} ile ay sonuna yürüyoruz.",
+  "sayac": [
+   "Ay sonuna kadar",
+   "gunluk",
+   "Günde kalan"
+  ],
+  "kapanis": "Seninki ilk hafta mı bitiyor, ay sonunu görüyor mu? Yorumlara gününü yaz.",
+  "soru": "Maaşın kaçıncı gün bitiyor?",
+  "ilk_satir": "Maaş yattı. Üç gün sonra hesap: {kalan}.",
+  "aciklama": "Bunu yaşayan yalnız sen değilsin. Üç günün dökümü burada.",
+  "gonder": "Maaş günü aynı gruba mesaj atan arkadaşına gönder.",
+  "etiketler": [
+   "#maaş",
+   "#aysonu",
+   "#bütçe",
+   "#birikim",
+   "#cüzdanhocası"
+  ],
+  "cip": [
+   [
+    "Yatan",
+    "{maas}"
+   ],
+   [
+    "3 gün sonra",
+    "{kalan}"
+   ]
+  ],
+  "yorum_yazi": "3. gün",
+  "cta_not": "Seninki <b>kaçıncı gün</b> bitiyor? Gününü yaz"
+ },
+ {
+  "id": "borc-isteyemem",
+  "tip": "herkes",
+  "taraf": [
+   "İsterim",
+   "İsteyemem"
+  ],
+  "ekran_kanca": "Verdiğin borcu nasıl geri istersin?",
+  "kanca": "Borcu sen verdin, utanan yine sensin. Nasıl geri istersin?",
+  "konu": "O sana borçlu, sen ona mahcup",
+  "girdi": {
+   "borc": 5000,
+   "ay": 4
+  },
+  "turet": {
+   "toplam": "borc*2"
+  },
+  "teshis_et": "Dört ay oldu",
+  "tb": [
+   "Borç",
+   "{borc}"
+  ],
+  "teshis": [
+   "Arkadaşına {borc} verdin, {ay:say} ay oldu.",
+   "Hikâyesinde yeni ayakkabı var, gördüm."
+  ],
+  "kalem_etiket": "Yazıp sildiğin mesajlar",
+  "kalemler": [
+   [
+    "Bir ara o konuyu… Sildin.",
+    [
+     [
+      "✍️",
+      "1. mesaj",
+      "Silindi"
+     ]
+    ]
+   ],
+   [
+    "Naber, nasılsın? Gönderdin, konuya giremedin.",
+    [
+     [
+      "💬",
+      "2. mesaj",
+      "Naber?"
+     ]
+    ]
+   ],
+   [
+    "Sonunda sen ona kahve ısmarladın.",
+    [
+     [
+      "☕",
+      "Kahveyi ısmarlayan",
+      "Sen"
+     ]
+    ]
+   ]
+  ],
+  "ipucu": [
+   "Veren mahcup, alan rahat. Garip bir düzen.",
+   "Oysa isteyen ayıp etmiyor, unutan ediyor."
+  ],
+  "ipucu_kisa": "Alacaklı olan niye utanır?",
+  "sonuc": "Ortada hâlâ {borc} var. Bir de kahve.",
+  "sayac": [
+   "Hâlâ gelmeyen",
+   "borc",
+   "Senin paran"
+  ],
+  "kapanis": "Sen olsan ister misin, isteyemez misin? Yorumlara tek kelime yaz: isterim ya da isteyemem.",
+  "soru": "İsterim mi dersin, isteyemem mi?",
+  "ilk_satir": "Borcu sen verdin ama utanan yine sensin.",
+  "aciklama": "Yazıp sildiğin o mesajı hepimiz yazdık.",
+  "gonder": "Sana borcu olan birine gönder, o anlar.",
+  "etiketler": [
+   "#borç",
+   "#arkadaşlık",
+   "#para",
+   "#bütçe",
+   "#cüzdanhocası"
+  ]
+ },
+ {
+  "id": "indirim-kazanc",
+  "tip": "herkes",
+  "taraf": [
+   "Kazanç",
+   "Harcama"
+  ],
+  "ekran_kanca": "İndirimden aldın: kazanç mı, harcama mı?",
+  "kanca": "İndirimden aldın, lazım değildi. Kazanç mı, harcama mı?",
+  "konu": "Etiketin üstü çizili",
+  "girdi": {
+   "eski": 2000,
+   "yeni": 1200
+  },
+  "turet": {
+   "fark": "eski-yeni",
+   "yil": "yeni*12"
+  },
+  "teshis_et": "Üstü çizili etiket",
+  "tb": [
+   "Eski fiyat",
+   "{eski}"
+  ],
+  "teshis": [
+   "Etiket {eski} diyordu, kasada {yeni} oldu.",
+   "Poşet elimde, gurur yüzümde."
+  ],
+  "kalem_etiket": "Eve gelince",
+  "kalemler": [
+   [
+    "Ben {fark} kazandım dedim.",
+    [
+     [
+      "🎉",
+      "Kazandım dediğin",
+      "fark"
+     ]
+    ]
+   ],
+   [
+    "Hesaptan {yeni} çıkmış.",
+    [
+     [
+      "💸",
+      "Hesaptan çıkan",
+      "yeni"
+     ],
+     [
+      "👟",
+      "Dolapta bekleyen",
+      "Aynısı var"
+     ]
+    ]
+   ]
+  ],
+  "ipucu": [
+   "İndirim, lazım olanı ucuza almaktır.",
+   "Lazım olmayan ise ucuza alınmış pahalı bir şeydir."
+  ],
+  "ipucu_kisa": "Lazım mıydı, ucuz muydu?",
+  "sonuc": "Bu ayda bir olsa yılda {yil}.",
+  "sayac": [
+   "Ayda bir indirim",
+   "yil",
+   "Yılda hesaptan çıkan"
+  ],
+  "kapanis": "Sen ne dersin: kazanç mı, harcama mı? Yorumlara tek kelime yaz.",
+  "soru": "Kazanç mı, harcama mı?",
+  "ilk_satir": "{eski} yerine {yeni} ödedin. Kazandın mı, harcadın mı?",
+  "aciklama": "Evde etiketi üstünde duran bir şey varsa bu video senin.",
+  "gonder": "İndirim bildirimi açık olan arkadaşına gönder.",
+  "etiketler": [
+   "#indirim",
+   "#alışveriş",
+   "#paratasarrufu",
+   "#bütçe",
+   "#cüzdanhocası"
+  ],
+  "cip": [
+   [
+    "Eski fiyat",
+    "{eski}"
+   ],
+   [
+    "Kasada",
+    "{yeni}"
+   ]
+  ]
+ },
+ {
+  "id": "ekmek-alma",
+  "tip": "herkes",
+  "taraf": [
+   "Listeyle",
+   "Listesiz"
+  ],
+  "ekran_kanca": "Ekmek almaya girdin, neyle çıktın?",
+  "kanca": "Markete ekmek almaya girdin. Peki neyle çıktın?",
+  "konu": "Liste: bir ekmek",
+  "girdi": {
+   "ekmek": 20,
+   "fis": 860,
+   "kez": 4
+  },
+  "turet": {
+   "fazla": "fis-ekmek",
+   "ay": "fazla*kez",
+   "yil": "ay*12"
+  },
+  "teshis_et": "Sadece ekmek alacaktın",
+  "tb": [
+   "Fiş",
+   "{fis}"
+  ],
+  "teshis": [
+   "Ekmek {ekmek}. Kasadaki fiş {fis}.",
+   "Ben içeride bir şey görmedim, araba kendi doldu."
+  ],
+  "kalem_etiket": "Fişte ne var?",
+  "kalemler": [
+   [
+    "İndirimdeki peçete, çünkü lazım olur.",
+    [
+     [
+      "🧻",
+      "Lazım olur",
+      "Peçete"
+     ]
+    ]
+   ],
+   [
+    "Kasanın yanındaki çikolata, çünkü baktı bana.",
+    [
+     [
+      "🍫",
+      "Bana baktı",
+      "Çikolata"
+     ]
+    ]
+   ],
+   [
+    "Ekmek dışında {fazla} gitmiş.",
+    [
+     [
+      "🧾",
+      "Ekmek dışı",
+      "fazla"
+     ]
+    ]
+   ]
+  ],
+  "ipucu": [
+   "Aç karnına markete girilmez, ben girdim biliyorum.",
+   "Liste yapanın poşeti hafif, cüzdanı dolu olur."
+  ],
+  "ipucu_kisa": "Ekmek hâlâ alınmadı",
+  "sonuc": "Haftada bir olsa ayda {ay}, yılda {yil}.",
+  "sayac": [
+   "Haftada bir olsa",
+   "yil",
+   "Yılda ekmek dışı"
+  ],
+  "kapanis": "Sen markete listeyle mi girersin, listesiz mi? Yorumlara tek kelime yaz.",
+  "soru": "Listeyle mi, listesiz mi?",
+  "ilk_satir": "Bir ekmek için girdin, {fis} ile çıktın.",
+  "aciklama": "En kötüsü de ekmeği unutup eve dönmek.",
+  "gonder": "Markete birlikte gittiğin kişiye gönder.",
+  "etiketler": [
+   "#market",
+   "#alışveriş",
+   "#tasarruf",
+   "#bütçe",
+   "#cüzdanhocası"
+  ],
+  "cip": [
+   [
+    "Ekmek",
+    "{ekmek}"
+   ],
+   [
+    "Fiş",
+    "{fis}"
+   ]
+  ]
+ },
+ {
+  "id": "spor-salonu",
+  "tip": "herkes",
+  "taraf": [
+   "Gidiyorum",
+   "Ödüyorum"
+  ],
+  "ekran_kanca": "Salona gidiyor musun, sadece ödüyor musun?",
+  "kanca": "Ocakta yazıldın, şubatta unuttun. Salona gidiyor musun, sadece ödüyor musun?",
+  "konu": "Yeni yıl, yeni ben, eski ben",
+  "girdi": {
+   "ay": 1500,
+   "gidis": 2
+  },
+  "turet": {
+   "tek": "ay/gidis",
+   "yil": "ay*12"
+  },
+  "teshis_et": "Yeni yıl kararı",
+  "tb": [
+   "Ayda",
+   "{ay}"
+  ],
+  "teshis": [
+   "Üyelik ayda {ay}. Bu ay {gidis:say} kez gittin.",
+   "Birinde de duş almaya."
+  ],
+  "kalem_etiket": "Hareketin fiyatı",
+  "kalemler": [
+   [
+    "Bir gidiş {tek} tutmuş.",
+    [
+     [
+      "🏋️",
+      "Bir gidiş",
+      "tek"
+     ]
+    ]
+   ],
+   [
+    "Spor çantası kapının yanında, dekor oldu.",
+    [
+     [
+      "🎒",
+      "Spor çantası",
+      "Dekor"
+     ],
+     [
+      "📱",
+      "Üyelik mesajı",
+      "Okundu"
+     ]
+    ]
+   ]
+  ],
+  "ipucu": [
+   "Yıllık yazılmadan önce bir ay dene.",
+   "Ben cüzdanım, en iyi zayıflayan benim zaten."
+  ],
+  "ipucu_kisa": "Önce bir ay dene",
+  "sonuc": "Yılda {yil}. En çok ben zayıfladım.",
+  "sayac": [
+   "Yıllık üyelik",
+   "yil",
+   "Yılda ödenen"
+  ],
+  "kapanis": "Dürüst ol: gidiyorum mu, ödüyorum mu? Yorumlara tek kelime yaz.",
+  "soru": "Gidiyorum mu, ödüyorum mu?",
+  "ilk_satir": "Ocakta yazılıp şubatta kaybolanlar burada mı?",
+  "aciklama": "Kimse söylemiyor ama hesap ortada.",
+  "gonder": "Yazılıp gitmeyen arkadaşına gönder, o kendini bilir.",
+  "etiketler": [
+   "#sporsalonu",
+   "#yeniyıl",
+   "#tasarruf",
+   "#bütçe",
+   "#cüzdanhocası"
+  ]
+ },
+ {
+  "id": "kargo-bedava",
+  "tip": "herkes",
+  "taraf": [
+   "Eklerim",
+   "Kargo öderim"
+  ],
+  "ekran_kanca": "Kargo bedava olsun diye ne ekledin?",
+  "kanca": "Kargo bedava olsun diye sepete bir şey daha ekledin. Ne ekledin?",
+  "konu": "Sepet az kaldı diyor",
+  "girdi": {
+   "sepet": 420,
+   "kargo": 60,
+   "ek": 140
+  },
+  "turet": {
+   "bir": "sepet+kargo",
+   "iki": "sepet+ek",
+   "fark": "iki-bir",
+   "yil": "fark*24"
+  },
+  "teshis_et": "Az kaldı!",
+  "tb": [
+   "Kargo",
+   "{kargo}"
+  ],
+  "teshis": [
+   "Sepet {sepet}, kargo {kargo}.",
+   "Kargoya para mı verilir, dedim."
+  ],
+  "kalem_etiket": "Zafer hesabı",
+  "kalemler": [
+   [
+    "Kargoyu ödesen {bir} olacaktı.",
+    [
+     [
+      "📦",
+      "Kargoyu ödesen",
+      "bir"
+     ]
+    ]
+   ],
+   [
+    "Ürün ekledin, {iki} oldu.",
+    [
+     [
+      "🧦",
+      "Ürün ekleyince",
+      "iki"
+     ],
+     [
+      "🏆",
+      "Kargo",
+      "Bedava!"
+     ]
+    ]
+   ]
+  ],
+  "ipucu": [
+   "Kargoyu yendim, sepet beni yendi.",
+   "Evde altı çift çorap var, hepsi kargo bedava."
+  ],
+  "ipucu_kisa": "Kargoyu yendin, sepet seni",
+  "sonuc": "Fark {fark}. Ayda iki sepette yılda {yil}.",
+  "sayac": [
+   "Ayda iki sepet",
+   "yil",
+   "Bedava kargonun bedeli"
+  ],
+  "kapanis": "Sen eklerim mi dersin, kargo öderim mi? Yorumlara yaz.",
+  "soru": "Eklerim mi, kargo öderim mi?",
+  "ilk_satir": "Kargo {kargo}. Ödememek için {ek} harcadın.",
+  "aciklama": "Sepete en son eklediğin o şeyi hatırla.",
+  "gonder": "Sepeti hep dolu olan arkadaşına gönder.",
+  "etiketler": [
+   "#alışveriş",
+   "#kargo",
+   "#tasarruf",
+   "#bütçe",
+   "#cüzdanhocası"
+  ],
+  "cip": [
+   [
+    "Kargo",
+    "{kargo}"
+   ],
+   [
+    "Eklediğin",
+    "{ek}"
+   ]
+  ]
+ },
+ {
+  "id": "dokuzyuzcuk",
+  "tip": "herkes",
+  "taraf": [
+   "Bilirim",
+   "Bilmem"
+  ],
+  "ekran_kanca": "Toplam taksitin ne kadar, biliyor musun?",
+  "kanca": "Ayda azıcık, ayda azıcık. Toplam taksitin ne kadar, biliyor musun?",
+  "konu": "Hepsi tek tek küçüktü",
+  "girdi": {
+   "tak": 900,
+   "adet": 7
+  },
+  "turet": {
+   "toplam": "tak*adet",
+   "yil": "toplam*12"
+  },
+  "teshis_et": "Tek tek masum",
+  "tb": [
+   "Ayda",
+   "{tak}"
+  ],
+  "teshis": [
+   "Hepsi ayda {tak} gibi. Ne var ki bunda?",
+   "Var bir şey: hepsi aynı gün geliyor."
+  ],
+  "kalem_etiket": "Ekstreyi açtık",
+  "kalemler": [
+   [
+    "Kulaklık, ayakkabı, süpürge, yüzük…",
+    [
+     [
+      "🎧",
+      "Kulaklık",
+      "tak"
+     ],
+     [
+      "🧹",
+      "Süpürge",
+      "tak"
+     ]
+    ]
+   ],
+   [
+    "Toplam {adet:say} taksit olmuş.",
+    [
+     [
+      "🧾",
+      "Taksit sayısı",
+      "{adet:say} tane"
+     ]
+    ]
+   ],
+   [
+    "Hepsi birden ayda {toplam}.",
+    [
+     [
+      "💳",
+      "Hepsi birden",
+      "toplam"
+     ]
+    ]
+   ]
+  ],
+  "ipucu": [
+   "Yeni taksitten önce eskilerin toplamına bak.",
+   "Küçük taksit yoktur, kalabalık taksit vardır."
+  ],
+  "ipucu_kisa": "Tek tek küçük, toplamda kira",
+  "sonuc": "Ayda {toplam}. Bu artık ikinci bir kira.",
+  "sayac": [
+   "Ayda azıcık",
+   "toplam",
+   "Hepsi birden"
+  ],
+  "kapanis": "Dürüst ol: toplamı biliyor musun, bilmiyor musun? Bilirim ya da bilmem yaz.",
+  "soru": "Bilirim mi, bilmem mi?",
+  "ilk_satir": "Ayda {tak} dediklerin birleşince ne oluyor?",
+  "aciklama": "Ekstreyi açıp toplamına bakmaya cesaretin var mı?",
+  "gonder": "Taksit gelir taksit gider diyen arkadaşına gönder.",
+  "etiketler": [
+   "#taksit",
+   "#kredikartı",
+   "#borç",
+   "#bütçe",
+   "#cüzdanhocası"
+  ],
+  "cip": [
+   [
+    "Tek tek",
+    "{tak}"
+   ],
+   [
+    "Hepsi",
+    "{toplam}"
+   ]
+  ]
+ },
+ {
+  "id": "ofis-toplama",
+  "tip": "herkes",
+  "taraf": [
+   "Veririm",
+   "Kaçarım"
+  ],
+  "ekran_kanca": "Ofiste para toplanınca ne yaparsın?",
+  "kanca": "Ofiste yine para toplanıyor. Zarf gelince ne yaparsın?",
+  "konu": "Zarf masaları geziyor",
+  "girdi": {
+   "pay": 300,
+   "kez": 3
+  },
+  "turet": {
+   "ay": "pay*kez",
+   "yil": "ay*12"
+  },
+  "teshis_et": "Zarf masana geldi",
+  "tb": [
+   "Kişi başı",
+   "{pay}"
+  ],
+  "teshis": [
+   "Doğum günü, veda, bebek. Kişi başı {pay}.",
+   "Vedalaşan kişiyle iki kez selamlaştık."
+  ],
+  "kalem_etiket": "Bu ayın zarfları",
+  "kalemler": [
+   [
+    "Bu ay {kez:say} zarf geldi.",
+    [
+     [
+      "🎂",
+      "Doğum günü",
+      "pay"
+     ],
+     [
+      "👋",
+      "Veda",
+      "pay"
+     ],
+     [
+      "👶",
+      "Bebek",
+      "pay"
+     ]
+    ]
+   ],
+   [
+    "Toplam {ay} gitti.",
+    [
+     [
+      "✉️",
+      "Bu ay",
+      "ay"
+     ]
+    ]
+   ]
+  ],
+  "ipucu": [
+   "Senin doğum günün de tatile denk geldi.",
+   "Zarf herkesi hatırlar, bir seni unutur."
+  ],
+  "ipucu_kisa": "Benim zarfım nerede?",
+  "sonuc": "Yılda {yil}. Pastanın bir dilimi buymuş.",
+  "sayac": [
+   "Ofis zarfları",
+   "yil",
+   "Yılda verdiğin"
+  ],
+  "kapanis": "Sen veririm mi dersin, kaçarım mı? Yorumlara tek kelime yaz.",
+  "soru": "Veririm mi, kaçarım mı?",
+  "ilk_satir": "Zarf geliyor. Mutfağa çay almaya gidenler burada mı?",
+  "aciklama": "Tanımadığın birinin vedasına kaç kez para verdin?",
+  "gonder": "Zarfı gezdiren o arkadaşa gönder.",
+  "etiketler": [
+   "#ofis",
+   "#işhayatı",
+   "#işarkadaşı",
+   "#bütçe",
+   "#cüzdanhocası"
+  ]
+ },
+ {
+  "id": "anne-harclik",
+  "tip": "herkes",
+  "taraf": [
+   "Alırım",
+   "Geri koyarım"
+  ],
+  "ekran_kanca": "Annen cebine para koyunca ne yaparsın?",
+  "kanca": "Kaç yaşına geldin, annen hâlâ cebine para koyuyor. Ne yaparsın?",
+  "konu": "Kapıda, ayakkabını giyerken",
+  "girdi": {
+   "para": 1000
+  },
+  "turet": {
+   "yil": "para*12"
+  },
+  "teshis_et": "Kapı önü sahnesi",
+  "tb": [
+   "Cebinde",
+   "{para}"
+  ],
+  "teshis": [
+   "Kapıda montunun cebine {para} koydu.",
+   "Sonra da kimseye söyleme dedi."
+  ],
+  "kalem_etiket": "Kapıdaki pazarlık",
+  "kalemler": [
+   [
+    "Anne, benim maaşım var dedin.",
+    [
+     [
+      "🧥",
+      "Sen",
+      "Olmaz anne"
+     ]
+    ]
+   ],
+   [
+    "Yolda yersin dedi, sustun.",
+    [
+     [
+      "🫶",
+      "Annen",
+      "Yolda yersin"
+     ]
+    ]
+   ],
+   [
+    "Arabada baktın, {para} hâlâ orada.",
+    [
+     [
+      "💛",
+      "Cebinden çıkan",
+      "para"
+     ]
+    ]
+   ]
+  ],
+  "ipucu": [
+   "Ben cüzdanım, çok para gördüm.",
+   "En ağırı annenin koyduğu o katlanmış para."
+  ],
+  "ipucu_kisa": "En ağır para",
+  "sonuc": "O {para} harcanmaz, saklanır.",
+  "sayac": [
+   "Harcayamadığın",
+   "para",
+   "Katlanmış hâliyle"
+  ],
+  "kapanis": "Sen alırım mı dersin, geri koyarım mı? Yorumlara tek kelime yaz.",
+  "soru": "Alırım mı, geri koyarım mı?",
+  "ilk_satir": "Maaşın var ama annen hâlâ cebine para koyuyor.",
+  "aciklama": "O katlanmış parayı harcayabilen var mı?",
+  "gonder": "Annene gönder. Ya da bugün bir ara.",
+  "etiketler": [
+   "#anne",
+   "#aile",
+   "#harçlık",
+   "#bütçe",
+   "#cüzdanhocası"
+  ]
+ },
+ {
+  "id": "unutulan-abonelik",
+  "tip": "herkes",
+  "taraf": [
+   "Bakarım",
+   "Bakmam"
+  ],
+  "ekran_kanca": "Hangi aboneliği iptal etmeyi unuttun?",
+  "kanca": "İlk ay ücretsizdi, sonra unuttun. Hangi aboneliği iptal etmedin?",
+  "konu": "Deneme süresi bitti, sen bitmedin",
+  "girdi": {
+   "a": 250,
+   "b": 180,
+   "c": 320
+  },
+  "turet": {
+   "ay": "a+b+c",
+   "yil": "ay*12"
+  },
+  "teshis_et": "Ücretsiz deneme",
+  "tb": [
+   "İlk ay",
+   "bedelsiz"
+  ],
+  "teshis": [
+   "İlk ay ücretsizdi, sonra iptal ederim dedin.",
+   "Bu cümlenin üstünden bir yaz geçti."
+  ],
+  "kalem_etiket": "Sessiz sedasız çekilenler",
+  "kalemler": [
+   [
+    "Bir dizi, {a}. Son bölümü geçen kıştı.",
+    [
+     [
+      "📺",
+      "Dizi",
+      "a"
+     ]
+    ]
+   ],
+   [
+    "Dil uygulaması, {b}. Hâlâ merhabadasın.",
+    [
+     [
+      "🦉",
+      "Dil uygulaması",
+      "b"
+     ]
+    ]
+   ],
+   [
+    "Bir de depolama, {c}. Bulanık fotoğraflar için.",
+    [
+     [
+      "☁️",
+      "Depolama",
+      "c"
+     ]
+    ]
+   ]
+  ],
+  "ipucu": [
+   "Bu akşam telefonun abonelik listesine bak.",
+   "İki dakikada benden çok kazanırsın."
+  ],
+  "ipucu_kisa": "Bu akşam listeyi aç",
+  "sonuc": "Ayda {ay}, yılda {yil} sessizce gidiyor.",
+  "sayac": [
+   "Sessizce giden",
+   "yil",
+   "Bir yılda"
+  ],
+  "kapanis": "Listeye bakar mısın, bakmaz mısın? Bakarım ya da bakmam yaz.",
+  "soru": "Bakarım mı, bakmam mı?",
+  "ilk_satir": "Ücretsiz deneme bitti. Peki iptal ettin mi?",
+  "aciklama": "Telefonundaki abonelik listesini en son ne zaman açtın?",
+  "gonder": "Bir sürü aboneliği olan arkadaşına gönder.",
+  "etiketler": [
+   "#abonelik",
+   "#tasarruf",
+   "#dijital",
+   "#bütçe",
+   "#cüzdanhocası"
+  ]
+ },
+ {
+  "id": "dugun-mevsimi",
+  "tip": "herkes",
+  "taraf": [
+   "Giderim",
+   "Bahane bulurum"
+  ],
+  "ekran_kanca": "Davetiyeler geldi, hepsine gider misin?",
+  "kanca": "Aynı ayda davetiyeler geldi. Hepsine gider misin?",
+  "konu": "Masada üst üste davetiyeler",
+  "girdi": {
+   "taki": 2500,
+   "yol": 800,
+   "adet": 4
+  },
+  "turet": {
+   "bir": "taki+yol",
+   "toplam": "bir*adet"
+  },
+  "teshis_et": "Düğün mevsimi açıldı",
+  "tb": [
+   "Bir düğün",
+   "{bir}"
+  ],
+  "teshis": [
+   "Takı {taki}, yol ve kıyafet {yol}.",
+   "Halay ücretsiz, tek tesellim bu."
+  ],
+  "kalem_etiket": "Mevsimin faturası",
+  "kalemler": [
+   [
+    "Bir düğün {bir} tutuyor.",
+    [
+     [
+      "💌",
+      "Bir düğün",
+      "bir"
+     ]
+    ]
+   ],
+   [
+    "Bu ay {adet:say} davetiye var.",
+    [
+     [
+      "📆",
+      "Davetiye",
+      "{adet:say} tane"
+     ],
+     [
+      "🕺",
+      "Halay",
+      "Ücretsiz"
+     ]
+    ]
+   ]
+  ],
+  "ipucu": [
+   "Gelmeyene darılırlar, gelene pilav verirler.",
+   "Defterde kimin ne taktığı yazar, unutma."
+  ],
+  "ipucu_kisa": "Takı döner dolaşır",
+  "sonuc": "Ay sonunda {toplam}. Mutluluklar dileriz.",
+  "sayac": [
+   "Aynı ay içinde",
+   "toplam",
+   "Toplam mutluluk"
+  ],
+  "kapanis": "Sen giderim mi dersin, bahane bulurum mu? Yorumlara yaz.",
+  "soru": "Giderim mi, bahane bulurum mu?",
+  "ilk_satir": "Aynı ayda {adet:say} davetiye geldi. Maaş ise bir kere.",
+  "aciklama": "Sevinelim mi, hesap mı yapalım?",
+  "gonder": "Düğünü olan değil, düğüne giden arkadaşına gönder.",
+  "etiketler": [
+   "#düğün",
+   "#takı",
+   "#aile",
+   "#bütçe",
+   "#cüzdanhocası"
+  ]
+ }
+]

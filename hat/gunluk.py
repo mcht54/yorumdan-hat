@@ -193,6 +193,7 @@ def bolum_para(deneme: bool, bicim: str = "butce") -> dict | None:
     import butce
     import karsilastirma
     import para
+    import taraf
     ay = ayarlar(); h = ay["hesaplar"]["para"]; tur = "para"
     canli = ay["mod"] == "canli" and not deneme
     kd = f"{'deneme-' if not canli else ''}{ {'butce': 'para-bolumler.json', 'aliskanlik': aliskanlik.KAYIT, 'kapisma': karsilastirma.KAYIT}[bicim] }"
@@ -201,7 +202,7 @@ def bolum_para(deneme: bool, bicim: str = "butce") -> dict | None:
         gunluk("para: bugün zaten paylaşıldı, atlandı"); return None
     if canli and len(platform_ayar.kapalilar(tur)) == len(platform_ayar.PLATFORMLAR):
         gunluk("para: panelde tüm platformlar kapalı, bugün bölüm üretilmedi"); return None
-    gun = len([k for k in kayit if platform_ayar.paylasildi(k) or deneme or not canli]) + 1
+    gun = len([k for k in kayit if (platform_ayar.paylasildi(k) or deneme or not canli) and k.get("tur") != "taraf"]) + 1   # "Gün N" yalnız serinin kendi bölümlerini sayar
     ig = Instagram(tur)
     ylar = []
     if not deneme and ig.hazir:   # bu biçimin son videosunun yorumları (yoksa hesabın son Reels'i)
@@ -228,8 +229,41 @@ def bolum_para(deneme: bool, bicim: str = "butce") -> dict | None:
         gunluk(f"{hesap_b}: yedek senaryo yerine onaylı banka içeriği → {b_['id']}")
         return b_["senaryo"], {**k_, **(b_.get("kisi") or {})}, ({**(kb_ or {}), **(b_.get("kisi_b") or {})} if kb_ is not None else None)
 
+    # 2026-12-26: günde üç yuvadan biri "taraf tutturan / herkes yaşıyor" fikri olur (sayı ve saat aynı). Yalnız gerçek izleyici yorumu
+    # seçilmediyse; seçildiyse söz verilen bölüm yapılır. YORUMDAN_TARAF=0 → kapalı, YORUMDAN_TARAF=zorla → deneme için hep.
+    zorla_t = deneme and os.environ.get("YORUMDAN_TARAF") == "zorla"
+
+    def _taraf(kisi: dict) -> tuple | None:
+        """(fikir, k, p, s, r) ya da None (eski biçim sürer). Yeni tür asla günün paylaşımını düşürmez."""
+        if not zorla_t and (kisi.get("kaynak") == "yorum" or not taraf.sirada(bicim)):
+            return None
+        f = None
+        try:
+            f = taraf.sec()
+            if not f:
+                return None
+            s_ = taraf.senaryo(f)
+            gunluk(f"para/{bicim}: bugün bu yuva taraf fikri → {f['id']} ({f['tip']})")
+            r_ = para.yap({}, None, s_, gun, is_dir / "taraf", cikti, taraf.gorsel(f, s_))
+            if kalite(cikti, r_["sure"]):
+                raise RuntimeError(f"kalite {kalite(cikti, r_['sure'])}")
+            return f, {"kaynak": "taraf", "kullanici": "", "yorum": ""}, {"durum": f"taraf/{f['tip']}"}, s_, r_
+        except Exception as ex:  # noqa: BLE001
+            gunluk(f"para/taraf: yapılamadı, eski biçim sürüyor: {str(ex)[:300]}")
+            if f and canli:
+                taraf.kullanildi(f, tarih)   # aynı bozuk fikir ertesi gün yeniden seçilmesin
+            return None
+
+    tf = None
     if bicim == "butce":
         k = para.sec(ylar, h.get("ig_kullanici", ""))
+        tf = _taraf(k)
+    elif bicim == "aliskanlik":
+        k = aliskanlik.sec(ylar, h.get("ig_kullanici", ""))
+        tf = _taraf(k)
+    if tf:
+        tf, k, p, s, r = tf
+    elif bicim == "butce":
         p = butce.plan(k["maas"], k.get("kira"), k.get("konut", "kira"), k.get("hane", "bekar"), int(k.get("cocuk") or 0), int(k.get("borc") or 0))
         s = para.yaz_senaryo(k, p, gun)
         if s.get("_kaynak") == "yedek":
@@ -241,15 +275,18 @@ def bolum_para(deneme: bool, bicim: str = "butce") -> dict | None:
             sb = next((x.get("medya_id") for x in reversed(oku("para-bolumler.json", [])) if x.get("medya_id")), None)
             ylar = ig.yorumlar(sb) if sb else []
         ka, kb = karsilastirma.sec(ylar, h.get("ig_kullanici", ""))
-        pa, pb = karsilastirma._plan(ka), karsilastirma._plan(kb)
-        s = karsilastirma.yaz_senaryo(ka, kb, pa, pb, gun)
-        if s.get("_kaynak") == "yedek":
-            s, ka, kb = _yedek_mi(s, ka, kb)
+        tf = _taraf(ka)
+        if tf:
+            tf, k, p, s, r = tf
+        else:
             pa, pb = karsilastirma._plan(ka), karsilastirma._plan(kb)
-        r = para.yap(ka, None, s, gun, is_dir, cikti, karsilastirma.gorsel(ka, kb, pa, pb, s, gun))
-        k, p = {**ka, "yorum_id": ka.get("yorum_id"), "_b": kb}, {"durum": f"{pa['durum']}/{pb['durum']}"}
+            s = karsilastirma.yaz_senaryo(ka, kb, pa, pb, gun)
+            if s.get("_kaynak") == "yedek":
+                s, ka, kb = _yedek_mi(s, ka, kb)
+                pa, pb = karsilastirma._plan(ka), karsilastirma._plan(kb)
+            r = para.yap(ka, None, s, gun, is_dir, cikti, karsilastirma.gorsel(ka, kb, pa, pb, s, gun))
+            k, p = {**ka, "yorum_id": ka.get("yorum_id"), "_b": kb}, {"durum": f"{pa['durum']}/{pb['durum']}"}
     else:
-        k = aliskanlik.sec(ylar, h.get("ig_kullanici", ""))
         p = aliskanlik.hesap(k)
         s = aliskanlik.yaz_senaryo(k, p, gun)
         if s.get("_kaynak") == "yedek":
@@ -260,7 +297,9 @@ def bolum_para(deneme: bool, bicim: str = "butce") -> dict | None:
     if sorun:
         gunluk(f"para: kalite denetimi geçmedi {sorun} → paylaşılmadı ({cikti})"); return None
     ak = acilis.denetle(cikti, s, "para", gunluk, r.get("ekran_kanca"))   # 2026-12-24 açılış ölçümü: yalnız kayıt, yayını durdurmaz
-    if bicim == "butce":
+    if tf:
+        metin = taraf.aciklama(tf, ay.get("ai_etiketi", True))
+    elif bicim == "butce":
         metin = para.aciklama(s, k, ay.get("ai_etiketi", True), p)
     elif bicim == "kapisma":
         metin = karsilastirma.aciklama(s, ka, kb, pa, pb, ay.get("ai_etiketi", True))
@@ -273,17 +312,22 @@ def bolum_para(deneme: bool, bicim: str = "butce") -> dict | None:
     satir = {"gun": gun, "tarih": tarih, "bicim": bicim, "maas": k.get("maas"), "maas_b": (k.get("_b") or {}).get("maas"), "durum": p.get("durum"), "ne": k.get("ne"), "yil": p.get("yil"), "kaynak": k["kaynak"], "kullanici": k.get("kullanici"),
              "yorum_id": k.get("yorum_id"), "senaryo_kaynak": s.get("_kaynak"), "video": str(cikti), "medya_id": None,
              "acilis_puan": (ak or {}).get("puan"), "acilis_gecti": (ak or {}).get("gecti")}
+    if tf:
+        satir.update({"tur": "taraf", "tepki": tf["tip"], "taraf_id": tf["id"], "ne": tf["ekran_kanca"]})
+    if canli and tf:
+        taraf.kullanildi(tf, tarih)
     if canli:
         # P0 (2026-12-01) hata dersi: kullanılan işareti yalnız başarılı paylaşımdan sonra yazılıyordu; Instagram reddedince
         # (29-30.11 ProcessingFailedError) aynı yorum/çift ertesi gün yeniden seçildi. Artık deneme anında işaretlenir.
-        para_denendi(bicim, k, kb if bicim == "kapisma" else None, tarih)
+        if not tf:
+            para_denendi(bicim, k, kb if bicim == "kapisma" else None, tarih)
         banka.kullanildi(hesap_b, s.get("_banka_id"))
         ig = Instagram(tur)
         b = _platformlara_paylas(tur, kd, kayit, satir, cikti, metin, list(h.get("ortak", [])),
                                  ay.get("facebook_reels", True) and bool(env("META_PARA_PAGE_ID")), ay.get("youtube", True), h.get("ig_kullanici", ""))
         try:
             if b is not None:   # Instagram panelde kapalıysa ilk yorum/yanıt yok (hata değil)
-                ig.yorum_yaz(b["id"], {"butce": h.get("ilk_yorum") or para.KAPANIS,
+                ig.yorum_yaz(b["id"], taraf.ilk_yorum(tf) if tf else {"butce": h.get("ilk_yorum") or para.KAPANIS,
                                        "aliskanlik": "Yarının alışkanlığı bu videonun yorumlarından seçilecek: bir alışkanlığını ve fiyatını yaz. En çok beğeni alan kazanır.",
                                        "kapisma": "Yarının kapışması bu videonun yorumlarından: maaşını, kiranı ve şehrini yaz. En çok beğeni alan iki yorum kapışır."}[bicim])
                 if k.get("yorum_id") and k["kaynak"] == "yorum":

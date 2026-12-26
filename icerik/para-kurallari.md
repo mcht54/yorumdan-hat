@@ -86,6 +86,13 @@ Ekranda 0. karede maskot + tutar çipleri + dev kanca yazısı durur; bu yazıy�
 8. **Oyun kancası yok:** "Sonuna kadar bakın", "… yakalayabilecek misiniz?", "son cümleye dikkat", "o ayrıntıyı bulun" gibi izleyiciye görev veren/bekleten kanca kurulmaz. Neyle kıyaslandığı belirsiz karşılaştırma yazılmaz.
 9. **Gönderme nedeni + en güçlü somut bilgi önde:** her video izleyicinin bir tanıdığına göndereceği bir neden taşır ("Paylaştıran an"); yalnız "arkadaşına gönder" çağrısı yetmez. En çarpıcı gerçek tutar kancada sesle öne çıkar (madde 1), hesaplanan/verilen hâliyle birebir; uydurulmaz.
 
+## Önce tepki ve fikir (2026-12-26, kullanıcı onayı)
+- TEPKİ ÖNCE: yazmaya başlamadan bu videonun uyandıracağı TEK tepkiyi seç: ikiye bölen ("ben olsam…") | duygulandıran ya da kızdıran an | herkesin yaşayıp söyleyemediği | ezber bozan. Hiçbirine girmeyen fikir yazılmaz; yalnız "bilgi verir" bir tepki değildir.
+- ÖNCE 3 FİKİR, SONRA KANCA: kancadan önce 3 farklı fikir düşün (farklı an, farklı çatışma, farklı son). En çok yorum ve arkadaşa gönderme getirecek olanı seç, kancaları yalnız onun için yaz.
+- KILIĞI DEĞİŞEN VİDEO YENİ FİKİR DEĞİL: yalnız maaşı, eşyası ya da rakamı değişen video eskisinin kopyasıdır. Son videolardan en az ikisi değişmeli: yaşanan an, çatışma, son.
+- YENİ TÜRLER (günde bir yuva, sırayla; paylaşım sayısı ve saatler aynı): "Hangi taraftasın?" (ikiye bölen: kira gelire göre mi yarı yarıya mı) ve "Bunu yaşamayan var mı?" (herkes yaşıyor: maaş üç gün). Fikirler icerik/taraf-fikirler.json, kod hat/taraf.py. İzleyici yorumu seçildiyse o yuvada söz verilen bölüm yapılır.
+- Taraf videosunda iki seçenek de savunulabilir olmalı; hiçbir taraf haklı ilan edilmez, kimse küçümsenmez. Tutarlar "diyelim ki" ile örnek verilir. Son cümle iki tarafı da söyler ve tek kelimelik yorum ister; evet/hayır sorusu yok.
+
 ## Ne tutuyor (otomatik, son güncelleme 2026-12-24) — @cuzdanhocasi
 Öğrenme döngüsü (Pzt/Per) bu bölümü hesabın kendi ölçümünden yeniden yazar — elle düzenleme. Veri: son 60 günün 67 olgun Reels'i (24 saati geçmiş), ölçüt: görüntülenme. Marka kurallarıyla çelişirse marka kuralları geçerli; örnek cümleleri KOPYALAMA, işe yarayan mekanizmayı kullan.
 

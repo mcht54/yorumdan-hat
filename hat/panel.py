@@ -147,7 +147,10 @@ DURUM_AD = {"iyi": "Bütçe rahat", "orta": "Bütçe dengede", "dar": "Bütçe d
 
 
 def _bolum(tur: str, k: dict, ig: str) -> dict:
-    if tur == "para" and k.get("bicim") == "kapisma":
+    if tur == "para" and k.get("tur") == "taraf":   # 2026-12-26: ikiye bölen / herkes yaşıyor (maaş alanı yok); kimlik öneki yuvanınkiyle aynı
+        k = {**k, "firma": k.get("ne") or "Hangi taraftasın?", "sektor": "Bunu yaşamayan var mı?" if k.get("tepki") == "herkes" else "Hangi taraftasın?",
+             "_on": {"kapisma": "para-k", "aliskanlik": "para-a"}.get(k.get("bicim"), "para")}
+    elif tur == "para" and k.get("bicim") == "kapisma":
         tl_ = lambda v: f"{int(v or 0):,}".replace(",", ".") + " ₺"  # noqa: E731
         k = {**k, "firma": f"{tl_(k.get('maas'))} vs {tl_(k.get('maas_b'))}", "sektor": "Maaş Kapışması", "_on": "para-k"}
     elif tur == "para" and k.get("bicim") == "aliskanlik":   # öğlen biçimi: alışkanlık + yıllık tutar
