@@ -57,7 +57,7 @@ jobs:
         with: {python-version: "3.12"}
       - name: Senkron
         run: |
-          pip install -q requests numpy
+          pip install -q requests numpy segno
           printf '%s' "${{ secrets.PANEL_ANAHTARI }}" > hat/.panel_anahtari && chmod 600 hat/.panel_anahtari
           python hat/panel.py > /dev/null 2> durum/panel-son-hata.log || echo "senkron hata verdi (ayrıntı özel durum deposunda)"
           # yorum/DM → panel (cevap taslağı, müşteri adayı → Gelenler); içerik loga yazılmaz, hata akışı bozmaz

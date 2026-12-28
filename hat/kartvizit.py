@@ -179,7 +179,8 @@ def yap(firma: dict, s: dict, gun: int, yildiz: dict, is_dir: pathlib.Path, cikt
     L = [x.replace('class="clip damga"', 'class="clip damga" data-layout-allow-occlusion') for x in L]   # flaş anında kasıtlı örtüşme
     proje = hazirla("kartvizit", is_dir, {"SURE": f"{SON:.2f}", "KATMANLAR": "\n".join(L), "VERI": json.dumps(V, ensure_ascii=False)})
     ham = is_dir / "ham.mp4"
-    render(proje, ham)
+    # 2026-12-28: 3B çekim GitHub makinesine göre 12-31 dk sürüyor; o gün 35 dk sınırını aştı, 25 dk'lık ikinci deneme de yetmedi → bölüm çıkmadı
+    render(proje, ham, zaman_asimi=3600, ikinci=2700)
     sfx = ([] if yeni else [("vurus", 0.55, .55)]) + [("vuus", Z["T"] - 0.05, .5), ("vuus", Z["F0"] - 0.05, .5), *([("vurus", Z["F1"], .55), ("vurus", Z["R1"], .55)] if yanlis_akis else []),
            ("vuus", Z["R2"] - 0.05, .5), ("vurus", Z["P0"], .6), ("vuus", Z["A0"], .5), ("vurus", Z["M0"], .6), ("vuus", C - 0.05, .5)]
     miks(ham, wav, sfx, SON, cikti, proje / "assets")

@@ -114,8 +114,9 @@ jobs:
           cd .. && printf '%s' "${{ secrets.PANEL_ANAHTARI }}" > hat/.panel_anahtari && chmod 600 hat/.panel_anahtari
           if [ -d .sm ]; then cd .sm && npm install -s --no-audit --no-fund && npx playwright install --with-deps chromium > /dev/null && cd ..; fi
       - name: Bölüm üret ve paylaş
+        id: uret
         run: |
-          python hat/gunluk.py ${{ steps.is.outputs.arg }} > /dev/null 2> durum/actions-son-hata.log || echo "hat hata kodu verdi, ayrıntı özel durum deposunda"
+          python hat/gunluk.py ${{ steps.is.outputs.arg }} > /dev/null 2> durum/actions-son-hata.log || { echo "hat hata kodu verdi, ayrıntı özel durum deposunda"; echo "hata=1" >> $GITHUB_OUTPUT; }
       - name: Durum kaydet (özel depo)
         if: always()
         run: |
@@ -125,3 +126,6 @@ jobs:
         if: always()
         run: |
           tail -n 40 durum/gunluk.log | grep -E "(para|kartvizit)[^ ]*: (sonuç|HATA|kalite|GÜVENLİK|DENEME|bugün zaten)" | sed -E 's/"kullanici": "[^"]*"/"kullanici": "…"/g; s/@[A-Za-z0-9._]+/@…/g' | cut -c1-220 || true
+      - name: Hata varsa kırmızı göster (durum kaydedildikten sonra)
+        if: always() && steps.uret.outputs.hata == '1'
+        run: exit 1

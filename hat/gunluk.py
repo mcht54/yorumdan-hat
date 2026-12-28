@@ -507,6 +507,7 @@ def main():
     if panel.duraklatildi() and not a.deneme:
         gunluk("panelden duraklatıldı: bugün bölüm üretilmedi (panel › İçerik takvimi › Yorumdan Tasarım › Hattı devam ettir)")
         return
+    hatali = False
     try:
         for tur in ([a.hesap] if a.hesap else ["kartvizit", "web"]):
             if not ayarlar()["hesaplar"].get(tur, {}).get("aktif") and not a.deneme:
@@ -518,6 +519,7 @@ def main():
                 gunluk(f"{tur}: sonuç taslak ({t}) — paylaşılmadı")
             except Exception as e:  # noqa: BLE001
                 gunluk(f"{tur}: HATA {e}\n{traceback.format_exc()[-1500:]}")
+                hatali = True
     finally:
         panel.senkron()  # günün sonucu panelde görünsün; asla hata fırlatmaz
         if not os.environ.get("GITHUB_ACTIONS"):   # radar sonucu Mac'teki ops anahtarıyla sunucuya gider; bulutta atlanır
@@ -527,6 +529,8 @@ def main():
             except Exception as e:  # noqa: BLE001
                 gunluk(f"muhit radar atlandı: {e}")
         durum_esitle("ver")
+    if hatali:   # 2026-12-28: hata yutuluyordu, GitHub "başarılı" gösteriyordu; kimse fark etmedi
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

@@ -36,7 +36,7 @@ def hazirla(tur: str, is_dir: pathlib.Path, alanlar: dict, ek_varlik: dict | Non
     return proje
 
 
-def render(proje: pathlib.Path, cikti: pathlib.Path, zaman_asimi: int = 2100) -> pathlib.Path:
+def render(proje: pathlib.Path, cikti: pathlib.Path, zaman_asimi: int = 2100, ikinci: int = 1500) -> pathlib.Path:
     env = {**os.environ, "HYPERFRAMES_NO_TELEMETRY": "1", "DO_NOT_TRACK": "1"}
     k = subprocess.run([str(HF), "check", "--json"], cwd=proje, env=env, capture_output=True, text=True, timeout=600)
     ozet = ""
@@ -58,7 +58,7 @@ def render(proje: pathlib.Path, cikti: pathlib.Path, zaman_asimi: int = 2100) ->
         # 2026-12-02 Siteci Abi: render 40 dk'da takıldı, bölüm hiç çıkmadı → takılan render bir kez baştan denenir
         gunluk(f"render {zaman_asimi // 60} dk'da bitmedi (takıldı) → bir kez baştan deneniyor")
         cikti.unlink(missing_ok=True)
-        r = subprocess.run(komut, cwd=proje, env=env, capture_output=True, text=True, timeout=1500)
+        r = subprocess.run(komut, cwd=proje, env=env, capture_output=True, text=True, timeout=ikinci)
     if r.returncode or not cikti.exists():
         raise RuntimeError("render olmadı: " + (r.stderr or r.stdout)[-1200:])
     try:  # hız teşhisi: "beginframe/screenshot capture · gpu · capture Xs · encode Ys" özet satırı
