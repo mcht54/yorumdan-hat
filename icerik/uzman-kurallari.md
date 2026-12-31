@@ -207,42 +207,49 @@ Sorun ceza değil, ilk saniyede kaydırılma. Ekranda 0. karede bitmiş tasarım
 - KILIĞI DEĞİŞEN VİDEO YENİ FİKİR DEĞİL: yalnız firması, sektörü, rengi ya da rakamı değişen video eskisinin kopyasıdır. Son videolardan en az ikisi değişmeli: yaşanan an, espri mekanizması, son.
 - Soru sorulacaksa izleyiciyi iki saygın seçenekten birine yerleştirsin ("Adres önde mi dursun, arkada mı?"). Evet/hayır sorusu ve "siz ne dersiniz" yok.
 
-## Ne tutuyor (otomatik, son güncelleme 2026-12-28) — @kartvizitci.tr
-Öğrenme döngüsü (Pzt/Per) bu bölümü hesabın kendi ölçümünden yeniden yazar — elle düzenleme. Veri: son 60 günün 30 olgun Reels'i (24 saati geçmiş), ölçüt: görüntülenme. Marka kurallarıyla çelişirse marka kuralları geçerli; örnek cümleleri KOPYALAMA, işe yarayan mekanizmayı kullan.
+## Ne tutuyor (otomatik, son güncelleme 2026-12-31) — @kartvizitci.tr
+Öğrenme döngüsü (Pzt/Per) bu bölümü hesabın kendi ölçümünden yeniden yazar — elle düzenleme. Veri: son 60 günün 33 olgun Reels'i (24 saati geçmiş), ölçüt: görüntülenme. Marka kurallarıyla çelişirse marka kuralları geçerli; örnek cümleleri KOPYALAMA, işe yarayan mekanizmayı kullan.
 
-**En iyiler:** “SEO danışmanı cüzdanda nasıl ilk sıraya çıkar?” (1.261) · “Masada hediyelerin arasında kaybolmayan bir kartvizit tasarladık.” (1.260) · “Başkasına binlerce kart basıp kendi kartını unutan matbaacılara özel bir vitrin kartı hazı” (1.220) · “PaspasBurada Sakarya için çift kalın kartvizit tasarımı – Gün 5” (1.047) · “Sakarya Matbaa için altın varak kartvizit tasarımı – Gün 7” (836) · “Site Mucidi için lokal lak kartvizit tasarımı – Gün 3” (594) · “Dijital dünyanın ustasına özel ışıldayan kartvizit tasarımı.” (531) · “Sakarya Promosyon için kraft kâğıt kartvizit tasarımı – Gün 1” (445)
-**En zayıflar:** “MCHT Mağaza için kabartma kartvizit tasarımı – Gün 11.” (121) · “Her kurumsal markaya parlak yaldız yakışmaz dedik.” (125) · “Kocaeli Davetiye için hazırladığımız oval kesim detayına bakın.” (130) · “MarkaKarnem için oval kesim kartvizit tasarımı – Gün 4” (131) · “Sakarya Promosyon için çift kalın kartvizit tasarımı – Gün 13” (132) · “Cüzdan Hocası için lokal lak kartvizit tasarımı – Gün 8” (136) · “Hesap makineleri susuyor, bütçeyi toparlayan kartvizit geliyor.” (137) · “Dip köşe temizlik yapan esnafın kartviziti iki kat kalın olur.” (138)
+**En iyiler:** “SEO danışmanı cüzdanda nasıl ilk sıraya çıkar?” (1.261) · “Masada hediyelerin arasında kaybolmayan bir kartvizit tasarladık.” (1.260) · “Başkasına binlerce kart basıp kendi kartını unutan matbaacılara özel bir vitrin kartı hazı” (1.220) · “Düğün davetiyecisi için allı pullu olmayan, dokusuyla konuşan bir tasarım hazırladık.” (1.113) · “PaspasBurada Sakarya için çift kalın kartvizit tasarımı – Gün 5” (1.047) · “Sakarya Matbaa için altın varak kartvizit tasarımı – Gün 7” (836) · “Site Mucidi için lokal lak kartvizit tasarımı – Gün 3” (594) · “Dijital dünyanın ustasına özel ışıldayan kartvizit tasarımı.” (531) · “Sakarya Promosyon için kraft kâğıt kartvizit tasarımı – Gün 1” (445)
+**En zayıflar:** “MCHT Mağaza için kabartma kartvizit tasarımı – Gün 11.” (121) · “Her kurumsal markaya parlak yaldız yakışmaz dedik.” (125) · “Kocaeli Davetiye için hazırladığımız oval kesim detayına bakın.” (130) · “MarkaKarnem için oval kesim kartvizit tasarımı – Gün 4” (131) · “Sakarya Promosyon için çift kalın kartvizit tasarımı – Gün 13” (132) · “Cüzdan Hocası için lokal lak kartvizit tasarımı – Gün 8” (136) · “Dip köşe temizlik yapan esnafın kartviziti iki kat kalın olur.” (138) · “Hesap makineleri susuyor, bütçeyi toparlayan kartvizit geliyor.” (139) · “Davetiye kartviziti sade mi kalmalı yoksa parlamalı mı?” (143)
 **İlk 3 saniyede geçilme (düşük iyi; hesabın ortancası %67):** yeni açılışı az geçilenlerin mekanizmasıyla kur, çok geçilenlere benzetme.
-- Az geçilenler: “Masada hediyelerin arasında kaybolmayan bir kartvizit tasarladık.” (%48) · “SEO danışmanı cüzdanda nasıl ilk sıraya çıkar?” (%52) · “Başkasına binlerce kart basıp kendi kartını unutan matbaacılara özel bir vitrin kartı hazı” (%52)
+- Az geçilenler: “Düğün davetiyecisi için allı pullu olmayan, dokusuyla konuşan bir tasarım hazırladık.” (%46) · “Masada hediyelerin arasında kaybolmayan bir kartvizit tasarladık.” (%48) · “SEO danışmanı cüzdanda nasıl ilk sıraya çıkar?” (%52)
 - Çok geçilenler: “Her kurumsal markaya parlak yaldız yakışmaz dedik.” (%82) · “MarkaKarnem için oval kesim kartvizit tasarımı – Gün 4” (%81) · “Davetiyeler için altın varak kartvizit tasarımı – Gün 2” (%80)
 
 **Ne tutuyor:**
-- tür: “Matbaa” (2 video, ort. 1.028)
+- Matbaa türündeki 2 video 1.028 ortalama görüntülenmeye ulaşarak en başarılı kategoriler arasında yer aldı.
+- Öğle saatlerinde (12-16) paylaşılan 31 video, gece paylaşılanlara kıyasla daha yüksek bir ortalama yakaladı.
 **Ne tutmuyor:**
-- tür: “Marka analizi” (2 video, ort. 128)
+- Online matbaa mağazası türündeki 2 video ortalama 134 görüntülenmede kaldı.
+- Gece saat diliminde (21-06) paylaşılan 2 video 184 ortalama görüntülenme ile düşük performans gösterdi.
 **Bu haftanın kuralları (uy):**
-1. Tür: “Matbaa” tercih et (ort. 1.028); “Marka analizi” zayıf kaldı (ort. 128).
-_(çözümleme: kural tabanlı)_
+1. En iyi %25'lik dilimde yer alan videolarda ilk 3 saniyede geçilme oranı %56.9 olarak gerçekleşti; ilk cümlede kullanıcıyı tutacak net ifadeler kullanın.
+2. En kötü %25'lik dilimdeki videoların ortalama izleme süresi 15.2 saniyeydi; senaryolarınızı daha akıcı ve kısa tutun.
+3. En iyi %25'lik grupta ortalama kaydetme sayısı 1.7 oldu; kullanıcıların kaydetmesini sağlayacak özgün tasarım detaylarına yer verin.
+**Zamanlama notu (bilgi; paylaşım saatini plan belirler):** saat dilimi: “öğle (12-16)” olan 31 video ort. 397, “gece (21-06)” olan 2 video ort. 184
+_(çözümleme: gemini:gemini-flash-lite-latest)_
 
-## Ne tutuyor (otomatik, son güncelleme 2026-12-28) — @siteci.abi
-Öğrenme döngüsü (Pzt/Per) bu bölümü hesabın kendi ölçümünden yeniden yazar — elle düzenleme. Veri: son 60 günün 25 olgun Reels'i (24 saati geçmiş), ölçüt: görüntülenme. Marka kurallarıyla çelişirse marka kuralları geçerli; örnek cümleleri KOPYALAMA, işe yarayan mekanizmayı kullan.
+## Ne tutuyor (otomatik, son güncelleme 2026-12-31) — @siteci.abi
+Öğrenme döngüsü (Pzt/Per) bu bölümü hesabın kendi ölçümünden yeniden yazar — elle düzenleme. Veri: son 60 günün 28 olgun Reels'i (24 saati geçmiş), ölçüt: görüntülenme. Marka kurallarıyla çelişirse marka kuralları geçerli; örnek cümleleri KOPYALAMA, işe yarayan mekanizmayı kullan.
 
-**En iyiler:** “Yılbaşında dükkânın Google'da açık mı görünüyor?” (1.352) · “Sakarya İş Elbiseleri için ürün kataloğu web sitesi tasarımı – Gün 1” (444) · “Es hafriyat taş duvar Enes sarı için fotoğraf galerisi web sitesi tasarımı – Gün 2” (320) · “Sakarya SEO vitrininde karmaşık kodları değil, güven veren hikâyeyi öne çıkardık.” (149) · “On Dijital Matbaa için harita ve iletişim web sitesi tasarımı – Gün 3” (146) · “Sakarya Baskı için hazırladığımız dijital vitrin atölye hızında açıldı.” (140) · “Akşama yetişir mi telaşını bitiren dijital süreci hazırladık.” (134)
-**En zayıflar:** “Gece yarısı müşterinin sorduğu o soru artık cevapsız kalmıyor.” (4) · “Kocaeli Davetiye için adım adım süreç web sitesi tasarımı – Gün 6” (7) · “Sakarya Promosyon için ürün kataloğu web sitesi tasarımı – Gün 8” (9) · “Düğün telaşında adres arayan kalmasın diye haritayı öne aldık.” (14) · “15.” (17) · “Fotoğrafta görünenle gerçekte karşılaşılan bungalov aynı mı?” (17) · “"Yanlışlıkla fazla para gönderdim, iade eder misin?" mesajına dikkat.” (17)
-**İlk 3 saniyede geçilme (düşük iyi; hesabın ortancası %82):** yeni açılışı az geçilenlerin mekanizmasıyla kur, çok geçilenlere benzetme.
-- Az geçilenler: “Yılbaşında dükkânın Google'da açık mı görünüyor?” (%46) · “Düğün telaşında adres arayan kalmasın diye haritayı öne aldık.” (%50) · “Esnafın telefonu bir günde 99+ mesaj: "Açık mısınız?", "Konum atar mısın?", "Numaranız ney” (%52)
+**En iyiler:** “Yılbaşında dükkânın Google'da açık mı görünüyor?” (1.363) · “Müşteri önünden geçip seni bulamıyorsa fotoğrafına bak.” (541) · “Sakarya İş Elbiseleri için ürün kataloğu web sitesi tasarımı – Gün 1” (444) · “Es hafriyat taş duvar Enes sarı için fotoğraf galerisi web sitesi tasarımı – Gün 2” (320) · “"Sizi Google'da ilk sıraya alalım." diyen telefona dikkat.” (211) · “Sakarya SEO vitrininde karmaşık kodları değil, güven veren hikâyeyi öne çıkardık.” (152) · “On Dijital Matbaa için harita ve iletişim web sitesi tasarımı – Gün 3” (146)
+**En zayıflar:** “Gece yarısı müşterinin sorduğu o soru artık cevapsız kalmıyor.” (4) · “Kocaeli Davetiye için adım adım süreç web sitesi tasarımı – Gün 6” (10) · “Sakarya Promosyon için ürün kataloğu web sitesi tasarımı – Gün 8” (10) · “Düğün telaşında adres arayan kalmasın diye haritayı öne aldık.” (16) · “15.” (17) · “Fotoğrafta görünenle gerçekte karşılaşılan bungalov aynı mı?” (19) · “"Yanlışlıkla fazla para gönderdim, iade eder misin?" mesajına dikkat.” (23)
+**İlk 3 saniyede geçilme (düşük iyi; hesabın ortancası %80):** yeni açılışı az geçilenlerin mekanizmasıyla kur, çok geçilenlere benzetme.
+- Az geçilenler: “Yılbaşında dükkânın Google'da açık mı görünüyor?” (%46) · “"Yanlışlıkla fazla para gönderdim, iade eder misin?" mesajına dikkat.” (%50) · “Esnafın telefonu bir günde 99+ mesaj: "Açık mısınız?", "Konum atar mısın?", "Numaranız ney” (%52)
 - Çok geçilenler: “Kocaeli Davetiye için adım adım süreç web sitesi tasarımı – Gün 6” (%100) · “Sakarya Promosyon için ürün kataloğu web sitesi tasarımı – Gün 8” (%100) · “Sapanca Güvenilir Bungalov için fotoğraf galerisi web sitesi tasarımı – Gün 5” (%94)
 
 **Ne tutuyor:**
-- Bilgi serisindeki 2 video 684 ortalama görüntülenmeyle öne çıkıyor.
-- Soru ile açılan 4 video 382 ortalama görüntülenmeye ulaştı.
+- Bilgi serisindeki 5 videonun ortalama 434 izlenmesi ve soru açılışlı 5 videonun 315 ortalamaya ulaşması öne çıkıyor.
+- Kısa ilk cümleli (≤8 kelime) 11 video ortalama 257 görüntülenme alarak eğilim gösteriyor.
+- Hafta içi paylaşılan 19 video ortalama 200 izlenme alırken, akşam saatleri avantaj sağlıyor.
 **Ne tutmuyor:**
-- Web formatındaki 22 video 107 ortalamada kaldı.
-- Somut sayı içeren 12 video 116 ortalama izlenme aldı.
+- Web formatlı 22 videonun ortalama 108 izlenmede kalması düşük eğilimi gösteriyor.
+- Somut sayı içeren 12 videonun ortalama 118 izlenmesi, sayılsız 16 videonun gerisinde kalıyor.
+- Orta uzunluktaki (9-15 kelime) ilk cümlelere sahip 17 video ortalama 103 izleniyor.
 **Bu haftanın kuralları (uy):**
-1. İlk cümleyi en fazla 8 kelime tutun; bu gruptaki 8 video 254 ortalama izlenme aldı.
-2. Açılışta soru cümleleri kullanın; soru açılışlı 4 video 382 ortalama görüntülenmeye ulaştı.
-3. Hafta içi paylaşımlar yapın; hafta içindeki 17 video 177 ortalama görüntülenme elde etti.
-**Zamanlama notu (bilgi; paylaşım saatini plan belirler):** saat dilimi: “akşam (16-21)” olan 21 video ort. 163, “gece (21-06)” olan 3 video ort. 67 · gün: “hafta içi” olan 17 video ort. 177, “hafta sonu” olan 8 video ort. 92
-**Seri önerisi (kod değiştirilmez, plan kullanıcı onayıyla):** “bilgi” (2 video, ort. 684) en iyi; “web” (22 video, ort. 107) en zayıf → “bilgi” serisine daha çok gün verilebilir.
+1. İlk cümleyi kısa tut; 11 video veri setinde ≤8 kelimeyle ortalama 257 izlenme elde etti.
+2. Açılışta soru formatını seç; soru içeren 5 video ortalama 315 görüntülenmeye ulaştı.
+3. Bilgi serisine odaklan; bu formatta yer alan 5 video ortalama 434 izlenme aldı.
+**Zamanlama notu (bilgi; paylaşım saatini plan belirler):** saat dilimi: “akşam (16-21)” olan 24 video ort. 177, “gece (21-06)” olan 3 video ort. 70 · gün: “hafta içi” olan 19 video ort. 200, “hafta sonu” olan 9 video ort. 87
+**Seri önerisi (kod değiştirilmez, plan kullanıcı onayıyla):** “bilgi” (5 video, ort. 434) en iyi; “web” (22 video, ort. 108) en zayıf → “bilgi” serisine daha çok gün verilebilir.
 _(çözümleme: gemini:gemini-flash-lite-latest)_
